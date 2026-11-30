@@ -1,7 +1,7 @@
 # NaviGo V2.0 — DIY 6-DOF 3D Navigation Controller
 
-**Print. Build. Navigate.**  
-A completely redesigned, **100% PCB-free** DIY 6-DOF 3D navigation controller powered by the **Waveshare RP2040-Zero**, delivering smooth native viewport control across **8 major CAD, 3D, and game-engine platforms** on **Windows & Linux**.
+**Print. Build. Navigate — For Under $20.**  
+Stop navigating 3D with one hand. **NaviGo V2.0** is a **100% PCB-free** DIY 6-DOF 3D navigation controller powered by the **Waveshare RP2040-Zero**, delivering smooth native viewport control across **8 major CAD, 3D, and game-engine platforms** on **Windows & Linux**—at a fraction of the $150–$400 price of commercial 3D mice.
 
 ![Platform](https://img.shields.io/badge/OS-Windows%20%7C%20Linux-0284C7?style=for-the-badge)
 ![Microcontroller](https://img.shields.io/badge/MCU-RP2040--Zero-141820?style=for-the-badge)
@@ -20,28 +20,28 @@ A completely redesigned, **100% PCB-free** DIY 6-DOF 3D navigation controller po
 
 ## 🚀 Get the Complete DIY Build Package
 
-This repository hosts the **Universal Software Installer & Firmware updates** only.  
-The complete DIY package — including all **3D-printable STL/3MF files (Parts 0–8)** and **2 full illustrated PDF guides** (Mechanical Assembly + Electronics & Wiring) — is available on Gumroad:
+The firmware binaries, Universal Installer, and pinout reference are freely hosted right here to keep updates effortless.  
+To build your own unit, grab the complete **NaviGo V2.0 Digital Maker Pack** — including all **precision 3D-printable STL/3MF files (Parts 0–8)** and **2 full step-by-step illustrated PDF guides** (Mechanical Assembly + Electronics & Wiring):
 
 👉 **[Download NaviGo V2.0 Complete DIY Package on Gumroad](https://eslamslab.gumroad.com/l/navigo-v2/FIRST50)**  
-🔥 **Launch Offer:** Use code **`FIRST50`** at checkout for an exclusive early-bird discount *(limited to the first 50 makers!)*
+🔥 **Launch Offer:** Code **`FIRST50`** is auto-applied at checkout for an exclusive early-bird discount *(limited to the first 50 makers!)*.
 
 > **Don't have a 3D printer or don't want to solder?**  
-> We are preparing **Hardware DIY Kits** and **Pre-Assembled Plug & Play** units.  
-> ⏳ **[Join the Official Hardware Waitlist Here](https://tally.so/r/Yj48Ev)**
-> * 💬 **Community & Build Support:** [Join our Discord Server](https://discord.gg/EVMMZKuaEr)
+> We are preparing **Hardware DIY Kits** (all parts in one box) and **Pre-Assembled Plug & Play** units.  
+> ⏳ **[Join the Official Hardware Waitlist Here](https://tally.so/r/Yj48Ev)**  
+>  **community:** [Join our Discord Server](https://discord.gg/EVMMZKuaEr) — share a photo of your finished build 
 
 ---
 
-## ✨ What’s New in V2.0
+## 💡 Why Makers Love NaviGo V2.0 (Zero-Frustration Build)
 
-- **100% PCB-Free Architecture:** Eliminates custom PCB fabrication. Uses a generic off-the-shelf WS2812B LED ring and a simple 2×6 stripboard power rail.
-- **Auto-Detect 8+ Accelerometers:** Firmware v2.0 automatically detects your sensor on boot:
+- **100% PCB-Free Architecture:** No waiting weeks for custom PCBs or paying fabrication shipping fees. Uses a generic off-the-shelf WS2812B LED ring and a tiny `2×6` stripboard power rail.
+- **Use Whatever Sensor Is in Your Drawer:** Firmware v2.0 automatically detects **8+ accelerometers** on boot:
   - **Analog:** `ADXL335` / `GY-61` (or any 3.3V analog accelerometer such as `MMA7361`).
   - **I2C Digital (7 models):** `ADXL345`, `MPU6050`, `MPU6500`, `MPU9250`, `LIS3DH`, `MMA8452Q`, `BMI160`.
-- **Integrated-Spacer Spring:** The standalone spacer from V1.0 is merged directly into the high-tension spring (`Part 2`) for cleaner assembly.
-- **Onboard EEPROM Hardware Tuning:** Configure LED count (`4–64 LEDs`), ring rotation, `Invert X/Y`, `Swap X/Y`, and `Swap Zoom` directly from the installer — no code editing or resoldering required.
-- **One-Click Universal Installer (Windows & Linux):** Flash firmware (`NaviGo.uf2`), detect sensors, tune EEPROM settings, and install/repair native plugins from one interface.
+- **Wired Something Backwards? Fix It in Software:** Onboard EEPROM hardware tuning lets you configure LED count (`4–64 LEDs`), ring rotation, `Invert X/Y`, `Swap X/Y`, and `Swap Zoom` directly inside the installer — **no code editing or resoldering required**.
+- **Integrated-Spacer PETG Flexure Spring:** The standalone spacer from V1.0 is merged directly into the high-tension spring (`Part 2`), giving smooth self-centering tension with zero metal springs to source.
+- **One-Click Universal Installer (Windows & Linux):** Flash firmware (`NaviGo.uf2`), auto-detect sensors, tune EEPROM settings, and install/repair native plugins for all 8 platforms from a single interface.
 
 ---
 
@@ -59,6 +59,7 @@ The complete DIY package — including all **3D-printable STL/3MF files (Parts 0
 | **Unity Editor** | 2022 / Unity 6+ | Windows & Linux |
 
 ---
+
 ## 🛠️ Bill of Materials (BOM)
 
 All electronic parts are inexpensive, off-the-shelf modules (~$10–$15 total) with **zero custom PCBs** required:
@@ -75,6 +76,10 @@ All electronic parts are inexpensive, off-the-shelf modules (~$10–$15 total) w
 | **Thin Flexible Wire** | ~1 m | `28–30 AWG` silicone wire or peeled `4-wire` RGB ribbon (`15 cm` leads inside moving knob) |
 | **Thin Double-Sided Tape** | — | Non-foam thin tape for mounting touch sensors, accelerometer, and LED ring (hot glue optional) |
 
+> **Already have these parts on your bench?**  
+> 👉 **[Grab the STL/3MF Print Files & Illustrated Guides on Gumroad (Code: `FIRST50`)](https://eslamslab.gumroad.com/l/navigo-v2/FIRST50)**
+
+---
 
 ## ⚡ Quick Hardware & Pinout Overview (RP2040-Zero)
 
@@ -96,7 +101,7 @@ All electronic parts are inexpensive, off-the-shelf modules (~$10–$15 total) w
 
 ## 📦 Software & Firmware Updates
 
-Already built your NaviGo? Grab the latest Universal Installer and Firmware from the **[Releases](../../releases)** page:
+Already built your NaviGo? Grab the latest Universal Installer and Firmware from the **[Releases](../../releases)** page *(and drop a ⭐ Star on this repo to get notified when new updates release!)*:
 
 📖 Full step-by-step setup & axis tuning guide: [FLASHING_AND_SETUP_GUIDE.md](FLASHING_AND_SETUP_GUIDE.md)
 - **Windows:** Run `Install_NaviGo.exe` → click **Flash Firmware v2.0** → click **Detect Sensor** → install your native plugins in one click.
