@@ -1,7 +1,9 @@
-# NaviGo V2.1 — DIY 6-DOF 3D Navigation Controller
+# NaviGo V2.1: DIY 6-DOF-Style 3D Navigation Controller
 
-**Print. Build. Navigate — For Under $20.**  
-Stop navigating 3D with one hand. **NaviGo V2.1** is a **100% PCB-free** DIY 6-DOF 3D navigation controller powered by the **Waveshare RP2040-Zero**, delivering smooth native viewport control across **8 major desktop CAD, 3D, and game-engine platforms** plus **browser-based Web CAD** on **Windows & Linux**—at a fraction of the $150–$400 price of commercial 3D mice.
+**Print. Build. Navigate. Electronics around $20.**
+Stop navigating 3D with one hand. **NaviGo V2.1** is a **100% PCB-free** DIY 6-axis 3D navigation controller powered by the **Waveshare RP2040-Zero**, delivering smooth native viewport control across **8 major desktop CAD, 3D, and game-engine platforms** plus **browser-based Web CAD** on **Windows and Linux**, at a fraction of the $150 to $400 price of commercial 3D mice.
+
+**Featured on Instructables**, where the build files are free as a Christmas gift.
 
 ![Platform](https://img.shields.io/badge/OS-Windows%20%7C%20Linux-0284C7?style=for-the-badge)
 ![Microcontroller](https://img.shields.io/badge/MCU-RP2040--Zero-141820?style=for-the-badge)
@@ -10,122 +12,142 @@ Stop navigating 3D with one hand. **NaviGo V2.1** is a **100% PCB-free** DIY 6-D
 
 ---
 
-## 🎥 Watch NaviGo in Action
+## Watch NaviGo in Action
 
-[![NaviGo Demo Across CAD, 3D & Engine Apps](https://img.youtube.com/vi/HrUuJDkjKqE/maxresdefault.jpg)](https://youtu.be/HrUuJDkjKqE)
+[![NaviGo Demo Across CAD, 3D and Engine Apps](https://img.youtube.com/vi/HrUuJDkjKqE/maxresdefault.jpg)](https://youtu.be/HrUuJDkjKqE)
 
-▶️ **[Watch Full Demo on YouTube](https://youtu.be/HrUuJDkjKqE)** — Native viewport navigation across 3ds Max, Blender, FreeCAD, Inventor, Maya, Unity, Fusion 360, and AutoCAD, plus a top-down view of the reactive WS2812B LED force arc.
-
----
-
-## 🚀 Get the Complete DIY Build Package
-
-The unified composite firmware (`NaviGo.uf2`), Universal Installers (Windows & Linux AppImage), Web CAD browser extension, and pinout reference are freely hosted right here to keep updates effortless.  
-To build your own unit, grab the complete **NaviGo V2.1 Digital Maker Pack** — including all **precision 3D-printable STL/3MF files (Parts 0–8 + `X_diffuser.stl`)** and **2 full step-by-step illustrated PDF guides** (Mechanical Assembly + Electronics & Wiring):
-
-👉 **[Download NaviGo V2.1 Complete DIY Package on Gumroad](https://eslamslab.gumroad.com/l/navigo-v2/FIRST50)**  
-🔥 **Launch Offer:** Code **`FIRST50`** is auto-applied at checkout for an exclusive early-bird discount *(limited to the first 50 makers!)*.
-
-> **Don't have a 3D printer or don't want to solder?**  
-> We are preparing **Hardware DIY Kits** (all parts in one box) and **Pre-Assembled Plug & Play** units.  
-> ⏳ **[Join the Official Hardware Waitlist Here](https://tally.so/r/Yj48Ev)**  
-> 💬 **Community & v2.2 Beta Testing (macOS / Revit):** [Join our Discord Server](https://discord.gg/EVMMZKuaEr) — share a photo of your finished build!
+**[Watch the full demo on YouTube](https://youtu.be/HrUuJDkjKqE)**: native viewport navigation across 3ds Max, Blender, FreeCAD, Inventor, Maya, Unity, Fusion 360, and AutoCAD, plus a top-down view of the reactive WS2812B LED ring.
+**[Watch the step-by-step assembly and setup video](https://youtu.be/Sm0FoQflIkc)**: complete walkthrough of wiring, sensor alignment, 3D assembly, and software setup.
 
 ---
 
-## 💡 Why Makers Love NaviGo V2.1 (Zero-Frustration Build)
+## How You Drive It
 
-- **100% PCB-Free Architecture:** No waiting weeks for custom PCBs or paying fabrication shipping fees. Uses a generic off-the-shelf WS2812B LED ring and a tiny `2×6` stripboard power rail.
-- **Unified Composite Firmware (`Serial + WebHID` in One File):** Desktop CAD add-ins and browser-based Web CAD run on the exact same `NaviGo.uf2` firmware with zero reflashing or mode switching. Smart auto-muting silences USB HID whenever a desktop Serial add-on connects (fixing dual-input Pan + Zoom conflicts in Blender) and wakes WebHID right back up when closed.
-- **Full Web CAD Support (Onshape, Tinkercad & SketchUp Web):** Navigate natively inside Chromium-based browsers (Chrome, Brave, Edge) via WebHID with smart physical mouse isolation—your regular cursor stays free without hijacking the camera.
-- **Use Whatever Sensor Is in Your Drawer:** Firmware automatically detects **8+ accelerometers** on boot:
-  - **Analog:** `ADXL335` / `GY-61` (or any 3.3V analog accelerometer such as `MMA7361`).
-  - **I2C Digital (7 models):** `ADXL345`, `MPU6050`, `MPU6500`, `MPU9250`, `LIS3DH`, `MMA8452Q`, `BMI160`.
-- **Wired Something Backwards? Fix It in Software:** Onboard EEPROM hardware tuning lets you configure LED count (`4–64 LEDs`), ring rotation, `Invert X/Y`, `Swap X/Y`, and `Swap Zoom` directly inside the installer — **no code editing or resoldering required**.
-- **Integrated-Spacer PETG Flexure Spring:** The standalone spacer from V1.0 is merged directly into the high-tension spring (`Part 2`), giving smooth self-centering tension with zero metal springs to source.
-- **One-Click Universal Installer (Windows & Double-Click Linux AppImage):** Flash firmware (`NaviGo.uf2`), auto-detect sensors, tune EEPROM settings, install native plugins/Web CAD extensions, and receive automatic background GitHub update alerts from a single interface.
+- **Pan:** tilt the knob left, right, up, or down.
+- **Orbit:** hold the top touch sensor and tilt.
+- **Zoom:** touch either side zoom sensor.
+- **Roll:** hold the top touch together with either side touch, then tilt left or right.
+
+Six movements across modes: three translations and three rotations, with the LED ring showing the current mode.
 
 ---
 
-## 🖥️ Supported Software (Desktop + Web CAD)
+## Get the Complete DIY Build Package
 
-### Desktop Suites (8 Native Integrations)
-| Platform | Supported Versions | OS Support |
+The unified composite firmware (`NaviGo.uf2`), Universal Installers (Windows `.exe` and Linux `.AppImage`), Web CAD browser extension, and pinout reference are freely hosted right here to keep updates effortless.
+To build your own unit, grab the **3D-printable STL/3MF files (Parts 0 to 7 plus `X_diffuser`)** and build guides using either option below:
+
+### 💛 Support the Project
+
+> **The complete, all-in-one DIY package is on [Gumroad](https://eslamslab.gumroad.com/l/navigo-v2): all STL/3MF files plus 2 illustrated PDF guides for mechanical assembly and electronics and wiring, in one closed package.**
+>
+> **It was $14.99. Right now it is Pay What You Want starting at $1**, as a holiday celebration and a way to support future development. Every contribution funds the next version, including macOS and Revit support.
+**Free STL files and build guide:** the printable files and step-by-step instructions are free on **[Instructables](https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/)** as a Christmas gift. The project is **Featured** there. A star on GitHub helps too.
+
+> **No 3D printer, or no time to solder?**
+> We are preparing **Hardware DIY Kits** (all parts in one box) and **Pre-Assembled Plug and Play** units.
+> **[Join the official hardware waitlist](https://tally.so/r/Yj48Ev)**
+> **Community and v2.2 beta testing (macOS / Revit):** [join the Discord server](https://discord.gg/EVMMZKuaEr) and share a photo of your finished build.
+
+---
+
+## Why Makers Love NaviGo V2.1
+
+- **100% PCB-free architecture:** no waiting weeks for custom PCBs or paying fabrication shipping. Uses a generic off-the-shelf WS2812B LED ring and a tiny `2x6` stripboard power rail.
+- **Unified composite firmware (Serial + WebHID in one file):** desktop CAD add-ins and browser Web CAD run on the same `NaviGo.uf2` with zero reflashing. Smart auto-muting silences USB HID whenever a desktop add-in connects, and wakes WebHID when it closes.
+- **Full Web CAD support (Onshape, Tinkercad, SketchUp Web):** navigate inside Chromium browsers via WebHID with physical mouse isolation, so your regular cursor stays free.
+- **Use whatever sensor is in your drawer:** firmware auto-detects **8 accelerometers** on boot. Analog: `ADXL335` / `GY-61` type. I2C: `ADXL345`, `MPU6050`, `MPU6500`, `MPU9250`, `LIS3DH`, `MMA8452Q`, `BMI160`.
+- **Advanced Tuning and onboard NaviGo Memory:** configure LED count (1 to 64), ring rotation, axis invert and swap, and zoom pad swap in the installer. Fine-tune deadzone, tilt range, smoothing, and typing bump filtering with **High Precision**, **Balanced**, or **Vibration Shield** presets, test on a **live 3D cube**, and save to the device. No code editing or resoldering.
+- **Integrated-spacer PETG flexure spring:** the V1.0 spacer is merged into the spring (Part 2), giving smooth self-centering tension with no metal springs to source.
+- **One-click Universal Installer:** flash firmware, auto-detect sensors, tune settings, install native plugins and the Web CAD extension, and get update alerts, all from one interface on Windows and Linux.
+
+---
+
+## Print Settings
+
+- **Material:** PETG recommended for all parts, and **required for the Part 2 spring**. Other parts can temporarily use whatever filament you have.
+- **Layer height:** 0.2 mm. The knob (Part 1) can go finer for higher quality.
+- **Infill:** 100% for every part except Part 7 Base Bottom at 15 to 20%. You may place metal balls, nuts, or any weight inside Part 7 before the top layers close, or leave it hollow.
+- **Orientation:** as shown in the exploded diagram, except the knob (Part 1) prints upside down resting on its top face.
+- **Supports:** only Parts 3, 5, and 6 need supports.
+- **Diffuser:** white or translucent printed material, or cut from thin plastic sheet using `X_diffuser`.
+
+Printed parts: 0 Knob hat, 1 Knob, 2 Spring, 3 Fixed to base top, 4 Sensor bracket, 5 Base top, 6 Ring light holder, 7 Base Bottom, plus `X_diffuser`.
+
+---
+
+## Supported Software
+
+### Desktop (8 native integrations)
+| Platform | Versions | OS |
 | :--- | :--- | :--- |
-| **Autodesk Fusion 360** | Current / Latest | Windows |
-| **Blender** | 3.x / 4.x+ | Windows & Linux |
-| **FreeCAD** | 0.21 / 1.0+ (incl. AppImage) | Windows & Linux |
-| **Autodesk Inventor** | 2025–2026+ | Windows |
-| **Autodesk 3ds Max** | 2022–2027+ | Windows |
-| **Autodesk AutoCAD** | 2025–2027+ | Windows |
-| **Autodesk Maya** | 2022–2027+ | Windows & Linux |
-| **Unity Editor** | 2022 / Unity 6+ | Windows & Linux |
+| Autodesk Fusion 360 | Current | Windows |
+| Blender | 3.x / 4.x+ | Windows and Linux |
+| FreeCAD | 0.21 / 1.0+ | Windows and Linux |
+| Autodesk Inventor | 2025 to 2026+ | Windows |
+| Autodesk 3ds Max | 2022 to 2027+ | Windows |
+| Autodesk AutoCAD | 2025 to 2027+ | Windows |
+| Autodesk Maya | 2022 to 2027+ | Windows and Linux |
+| Unity Editor | 2022 / Unity 6+ | Windows and Linux |
 
-### Browser Web CAD (NEW in v2.1 — Chrome, Brave & Edge via WebHID)
-| Platform | OS Support | Notes |
-| :--- | :--- | :--- |
-| **Onshape** | Windows & Linux | Native 6-DOF orbit/pan/zoom with physical cursor isolation |
-| **Tinkercad** | Windows & Linux | Native 6-DOF viewport control |
-| **SketchUp Web** | Windows & Linux | Native 6-DOF viewport control |
+### Browser Web CAD (Chrome, Brave, Edge via WebHID)
+Onshape, Tinkercad, and SketchUp Web on Windows and Linux, with orbit, pan, and zoom and physical cursor isolation.
 
-*(Next up for **v2.2.0**: Native **macOS** support and **Autodesk Revit** integration!)*
+Next up for v2.2: native macOS support and Autodesk Revit integration.
 
 ---
 
-## 🛠️ Bill of Materials (BOM)
+## Bill of Materials
 
-All electronic parts are inexpensive, off-the-shelf modules (~$10–$15 total) with **zero custom PCBs** required:
+All electronic parts are inexpensive off-the-shelf modules, **around $20 total**, with zero custom PCBs:
 
-| Component | Qty | Specification & Notes |
+| Component | Qty | Notes |
 | :--- | :---: | :--- |
-| **[Waveshare RP2040-Zero](https://s.click.aliexpress.com/e/_c3Foye7n)** | 1× | USB-C microcontroller (flashed with unified `NaviGo.uf2` v2.1) |
-| **[Accelerometer Module (MPU6050)](https://s.click.aliexpress.com/e/_c4rP6EZx)** | 1× | **I2C:** `MPU6050` (linked) or `ADXL345`, `MPU6500`, `MPU9250`, `LIS3DH`, `MMA8452Q`, `BMI160` **OR Analog:** `ADXL335` (`GY-61`) |
-| **[Capacitive Touch Modules (TTP223)](https://s.click.aliexpress.com/e/_c4WOUYpj)** | 3× | Compact `TTP223` / `TTP233` red modules (1× Top Mode Toggle + 2× Side Zoom In/Out) |
-| **[WS2812B LED Ring](https://s.click.aliexpress.com/e/_c3W2TFY9)** | 1× | `4–64 LEDs` (`16-LED` ring standard); `ID ≥ 42 mm`, `OD ≤ 70 mm` — runs directly on `3.3V` |
-| **[4-Wire RGB Ribbon Wire Strip](https://s.click.aliexpress.com/e/_c3qhGXT7)** | ~1 m | Flexible peeled `4-wire` RGB ribbon or `28–30 AWG` silicone wire (`15 cm` leads inside moving knob) |
-| **[Prototype Stripboard](https://s.click.aliexpress.com/e/_c3atk3mh)** | 1× | Small `2 × 6` hole piece (veroboard) for the `3.3V` and `GND` power distribution rails |
-| **M3 × 8 mm Screws** | 16× | `8×` for body stack & base closure + `8×` to fasten the accelerometer holder through the spring (`Part 2`) into the knob |
-| **Thin Double-Sided Tape & Diffuser** | — | Non-foam thin tape for mounting modules + translucent plastic sheet cut with `X_diffuser.stl` (hot glue optional) |
+| [Waveshare RP2040-Zero](https://s.click.aliexpress.com/e/_c3Foye7n) | 1 | USB-C microcontroller |
+| [Accelerometer module (MPU6050 linked)](https://s.click.aliexpress.com/e/_c4rP6EZx) | 1 | Any of the 8 auto-detected sensors |
+| [TTP223 capacitive touch modules](https://s.click.aliexpress.com/e/_c4WOUYpj) | 3 | 1 top mode sensor, 2 side zoom sensors |
+| [WS2812B LED ring](https://s.click.aliexpress.com/e/_c3W2TFY9) | 1 | 1 to 64 LEDs, 16 standard, ID at least 42 mm, OD at most 70 mm, runs on 3.3V |
+| [Flexible ribbon wire](https://s.click.aliexpress.com/e/_c3qhGXT7) | about 1 m | 28 to 30 AWG, 15 cm leads inside the moving knob |
+| [Prototype stripboard](https://s.click.aliexpress.com/e/_c3atk3mh) | 1 | Small 2x6 piece for the 3.3V and GND rails |
+| M3 x 8 mm screws | 16 | Body stack, base closure, sensor holder |
+| Thin double-sided tape and diffuser | | For mounting modules and the light diffuser |
 
-*(Disclosure: Component links above are AliExpress affiliate links, which help support Eslam's Lab at no extra cost to you.)*
-
-> **Already have these parts on your bench?**  
-> 👉 **[Grab the STL/3MF Print Files & Illustrated Guides on Gumroad (Code: `FIRST50`)](https://eslamslab.gumroad.com/l/navigo-v2/FIRST50)**
+Disclosure: the component links above are AliExpress affiliate links, which help support Eslam's Lab at no extra cost to you.
 
 ---
 
-## ⚡ Quick Hardware & Pinout Overview (RP2040-Zero)
+## Pinout Overview (RP2040-Zero)
 
-> **⚠️ 3.3V POWER ONLY:** Every module (Accelerometer, 3× Touch Sensors, and the WS2812B LED Ring) MUST be powered from the **3.3V (`3V3`)** pin. Do **NOT** connect anything to the `5V` pin.
+> **3.3V power only.** Every module must run from the 3.3V pin. Never connect anything to 5V.
 
-| Component / Signal | RP2040-Zero Pin | Notes |
+| Signal | Pin | Notes |
 | :--- | :--- | :--- |
-| **WS2812B LED Ring (`DI`)** | `GPIO 0` | Connect to **Data IN (`DI`)** only; ignore `DO` (`4–64 LEDs`, 16-LED standard) |
-| **Zoom OUT Touch (`TTP223`)** | `GPIO 2` | Swappable with Zoom IN via Installer |
-| **Zoom IN Touch (`TTP223`)** | `GPIO 3` | Swappable with Zoom OUT via Installer |
-| **Main Top Touch (`TTP223`)** | `GPIO 4` | Mounted inside knob (`15 cm` flexible leads) |
-| **Analog Accel (`XOUT / YOUT`)** | `GPIO 26 / GPIO 27` | Axis order swappable in EEPROM / CAD panel |
-| **I2C Accel (`SDA / SCL`)** | `GPIO 26 / GPIO 27` | `SDA → GPIO 26`, `SCL → GPIO 27` (**Do NOT swap!**) |
-| **Power Rail (All 5 Modules)** | `3.3V & GND` | Distribute via a `2×6` stripboard rail — **never use 5V** |
+| WS2812B LED ring DI | GPIO 0 | Data IN only |
+| Zoom OUT touch | GPIO 2 | Swappable in the installer |
+| Zoom IN touch | GPIO 3 | Swappable in the installer |
+| Top touch | GPIO 4 | Inside the knob, flexible leads |
+| Accelerometer | GPIO 26 / 27 | Analog XOUT/YOUT, or I2C SDA/SCL |
+| Power rail | 3.3V and GND | Via the 2x6 stripboard, never 5V |
 
-*(Full step-by-step wiring diagrams and exploded 3D assembly views are included in the 2 PDF guides on Gumroad.)*
-
----
-
-## 📦 Software & Firmware Updates
-
-Already built your NaviGo? Grab the latest Universal Installer and Firmware from the **[Releases](../../releases)** page *(and drop a ⭐ Star on this repo to get notified when new updates release!)*:
-
-📖 Full step-by-step setup & axis tuning guide: [FLASHING_AND_SETUP_GUIDE.md](FLASHING_AND_SETUP_GUIDE.md)
-- **Windows:** Run `Install_NaviGo.exe` → flash the bundled `NaviGo.uf2` firmware → select your CAD apps (including Web CAD) → click **Install / Repair**.
-- **Linux (Ubuntu / Arch / Fedora):** Download `NaviGo_Linux_V2.1.0-x86_64.AppImage` (double-click to run; automatic `udev`/`hidraw` setup included) or extract `NaviGo_Linux_V2.1.0.tar.gz` to flash firmware and deploy plugins for Blender, FreeCAD, Maya, Unity, and Web CAD.
+Full wiring and assembly instructions are free on [Instructables](https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/) and in the [assembly video](https://youtu.be/Sm0FoQflIkc), with illustrated PDF guides in the [Gumroad](https://eslamslab.gumroad.com/l/navigo-v2) package.
 
 ---
 
-## 📜 License & Commercial Restrictions
+## Software and Firmware Updates
 
-Copyright © 2026 **Eslam Eldeknawy (Eslam's Lab)**. All Rights Reserved.
+Grab the latest Universal Installer and firmware from the **[Releases](../../releases)** page. A star on this repo gets you notified of new releases.
 
-- **Software, Firmware & Plugins ([PolyForm Strict License 1.0.0](https://polyformproject.org/licenses/strict/1.0.0)):** The firmware binaries (`.uf2`), Universal Installers, native CAD/3D plugins, Web CAD extension, and repository documentation are provided free of charge for **personal, educational, and non-commercial use**. Redistribution, modification, or commercial distribution of the software is not permitted without prior written authorization. See the [LICENSE](LICENSE) file for full terms.
-- **3D Models (`STL`/`3MF`) & Illustrated Guides (NaviGo Personal DIY Licence v1.0 — Personal & Professional Tool Use):** The 3D-printable STL files (available free on [Instructables](https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/)) and the complete STL/3MF + Illustrated PDF Guide bundle (available on [Gumroad](https://eslamslab.gumroad.com/l/navigo-v2) as Pay-What-You-Want) are licensed under the **NaviGo Personal DIY Licence v1.0**. You are free to print, assemble, modify privately for your own use, and use NaviGo as an input tool for your **personal or company/professional CAD work**. Sharing, uploading, redistributing, or reselling the digital files is strictly prohibited.
-- **No Commercial Manufacturing:** Manufacturing, 3D-printing, or selling physical units or DIY kits based on these designs without explicit written permission from the author is strictly prohibited. For commercial or educational licensing inquiries, contact `sallosallo(at)gmail.com`.
+- **Firmware:** `NaviGo.uf2`, also bundled inside both installers.
+- **Windows:** run `Install_NaviGo.exe`, flash, select your CAD apps, click Install / Repair.
+- **Linux:** download the `.AppImage`, double-click to run. USB permissions are set up automatically.
+
+---
+
+## Licence
+
+Copyright 2026 **Eslam Eldeknawy (Eslam's Lab)**. All Rights Reserved. NaviGo is not open source.
+
+- **Software** (firmware, installers, add-ins, Web CAD extension): [PolyForm Strict License 1.0.0](https://polyformproject.org/licenses/strict/1.0.0). See the [LICENSE](LICENSE) file.
+- **3D models and guides:** NaviGo Personal DIY Licence v1.0. Print, assemble, and privately modify NaviGo for yourself, and use the finished controller as a tool in your own paid CAD and 3D work. No sharing, re-uploading, or redistributing the files, and no kits, manufacturing, or sales without a separate written licence. Schools, companies, and bulk use need a separate licence. Contact: `sallosallo(at)gmail.com`.
+
+Build, wire, and use at your own risk, and follow the 3.3V wiring instructions.
