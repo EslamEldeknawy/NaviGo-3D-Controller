@@ -9,6 +9,7 @@ Stop navigating 3D with one hand. **NaviGo V2.1** is a **100% PCB-free** DIY 6-a
 ![Microcontroller](https://img.shields.io/badge/MCU-RP2040--Zero-141820?style=for-the-badge)
 ![Apps](https://img.shields.io/badge/Supported%20Apps-8%20Desktop%20%2B%20Web%20CAD-16A34A?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Hardware-PCB--Free-D97706?style=for-the-badge)
+[![3D Assembly Manual](https://img.shields.io/badge/3D%20Manual-Interactive%20Viewer-7C3AED?style=for-the-badge)](https://eslameldeknawy.github.io/NaviGo-3D-Controller/)
 
 ---
 
@@ -18,6 +19,17 @@ Stop navigating 3D with one hand. **NaviGo V2.1** is a **100% PCB-free** DIY 6-a
 
 **[Watch the full demo on YouTube](https://youtu.be/HrUuJDkjKqE)**: native viewport navigation across 3ds Max, Blender, FreeCAD, Inventor, Maya, Unity, Fusion 360, and AutoCAD, plus a top-down view of the reactive WS2812B LED ring.
 **[Watch the step-by-step assembly and setup video](https://youtu.be/Sm0FoQflIkc)**: complete walkthrough of wiring, sensor alignment, 3D assembly, and software setup.
+
+---
+
+## Interactive 3D Assembly Manual
+
+**[Open the Interactive 3D Assembly Manual in your browser](https://eslameldeknawy.github.io/NaviGo-3D-Controller/)** (runs directly on GitHub Pages, no download required).
+
+- **7-step guided assembly** with a built-in step checklist for every stage of the build.
+- **Exploded view slider (0% to 100%)** and **X-Ray mode** so you can see exactly how every layer stacks together.
+- **Parts Inspector (19 components):** click any printed or electronic component to inspect its exact placement and role.
+- **Orbit, zoom, Day/Night mode, and keyboard shortcuts** (`← / →` for steps, `X` for X-Ray, `R` to reset camera).
 
 ---
 
@@ -34,7 +46,7 @@ Six movements across modes: three translations and three rotations, with the LED
 
 ## Get the Complete DIY Build Package
 
-The unified composite firmware (`NaviGo.uf2`), Universal Installers (Windows `.exe` and Linux `.AppImage`), Web CAD browser extension, and pinout reference are freely hosted right here to keep updates effortless.
+The unified composite firmware (`NaviGo.uf2`), Universal Installers (Windows `.exe` and Linux `.AppImage`), Web CAD browser extension, interactive 3D assembly manual, and pinout reference are freely hosted right here to keep updates effortless.
 To build your own unit, grab the **3D-printable STL/3MF files (Parts 0 to 7 plus `X_diffuser`)** and build guides using either option below:
 
 ### 💛 Support the Project
@@ -42,6 +54,7 @@ To build your own unit, grab the **3D-printable STL/3MF files (Parts 0 to 7 plus
 > **The complete, all-in-one DIY package is on [Gumroad](https://eslamslab.gumroad.com/l/navigo-v2): all STL/3MF files plus 2 illustrated PDF guides for mechanical assembly and electronics and wiring, in one closed package.**
 >
 > **It was $14.99. Right now it is Pay What You Want starting at $1**, as a holiday celebration and a way to support future development. Every contribution funds the next version, including macOS and Revit support.
+
 **Free STL files and build guide:** the printable files and step-by-step instructions are free on **[Instructables](https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/)** as a Christmas gift. The project is **Featured** there. A star on GitHub helps too.
 
 > **No 3D printer, or no time to solder?**
@@ -68,7 +81,7 @@ To build your own unit, grab the **3D-printable STL/3MF files (Parts 0 to 7 plus
 - **Material:** PETG recommended for all parts, and **required for the Part 2 spring**. Other parts can temporarily use whatever filament you have.
 - **Layer height:** 0.2 mm. The knob (Part 1) can go finer for higher quality.
 - **Infill:** 100% for every part except Part 7 Base Bottom at 15 to 20%. You may place metal balls, nuts, or any weight inside Part 7 before the top layers close, or leave it hollow.
-- **Orientation:** as shown in the exploded diagram, except the knob (Part 1) prints upside down resting on its top face.
+- **Orientation:** as shown in the [Interactive 3D Assembly Manual](https://eslameldeknawy.github.io/NaviGo-3D-Controller/), except the knob (Part 1) prints upside down resting on its top face.
 - **Supports:** only Parts 3, 5, and 6 need supports.
 - **Diffuser:** white or translucent printed material, or cut from thin plastic sheet using `X_diffuser`.
 
@@ -129,7 +142,7 @@ Disclosure: the component links above are AliExpress affiliate links, which help
 | Accelerometer | GPIO 26 / 27 | Analog XOUT/YOUT, or I2C SDA/SCL |
 | Power rail | 3.3V and GND | Via the 2x6 stripboard, never 5V |
 
-Full wiring and assembly instructions are free on [Instructables](https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/) and in the [assembly video](https://youtu.be/Sm0FoQflIkc), with illustrated PDF guides in the [Gumroad](https://eslamslab.gumroad.com/l/navigo-v2) package.
+Full wiring and assembly instructions are free in the [Interactive 3D Assembly Manual](https://eslameldeknawy.github.io/NaviGo-3D-Controller/), on [Instructables](https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/), and in the [assembly video](https://youtu.be/Sm0FoQflIkc), with illustrated PDF guides in the [Gumroad](https://eslamslab.gumroad.com/l/navigo-v2) package.
 
 ---
 
