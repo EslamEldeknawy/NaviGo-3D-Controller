@@ -24,6 +24,8 @@ Stop navigating 3D with one hand. **NaviGo V2.1** is a **100% PCB-free** DIY 6-a
 
 ## Interactive 3D Assembly Manual
 
+[![NaviGo Interactive 3D Assembly Manual](images/interactive_guide.png)](https://eslameldeknawy.github.io/NaviGo-3D-Controller/)
+
 **[Open the Interactive 3D Assembly Manual in your browser](https://eslameldeknawy.github.io/NaviGo-3D-Controller/)** (runs directly on GitHub Pages, no download required).
 
 - **7-step guided assembly** with a built-in step checklist for every stage of the build.
