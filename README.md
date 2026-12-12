@@ -55,7 +55,7 @@ To build your own unit, grab the **3D-printable STL/3MF files (Parts 0 to 7 plus
 
 > **The complete, all-in-one DIY package is on [Gumroad](https://eslamslab.gumroad.com/l/navigo-v2): all STL/3MF files plus 2 illustrated PDF guides for mechanical assembly and electronics and wiring, in one closed package.**
 >
-> **It was $14.99. Right now it is Pay What You Want starting at $1**, as a holiday celebration and a way to support future development. Every contribution funds the next version, including macOS and Revit support.
+> **It was $14.99. Right now it is Pay What You Want starting at $4.99**, as a holiday celebration and a way to support future development. Every contribution funds the next version, including macOS and Revit support.
 
 **Free STL files and build guide:** the printable files and step-by-step instructions are free on **[Instructables](https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/)** as a Christmas gift. The project is **Featured** there. A star on GitHub helps too.
 
