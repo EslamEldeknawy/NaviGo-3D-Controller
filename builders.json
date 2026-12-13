@@ -1,0 +1,12 @@
+[
+  {
+    "serial": "NVG-0001",
+    "builderName": "Eslam Eldeknawy",
+    "country": "Egypt",
+    "chipId": "E66368651B67C222",
+    "sensor": "ADXL335 (Analog)",
+    "fw": "v2.1.1",
+    "batch": "Genesis Builder",
+    "issuedAt": "2026-12-13"
+  }
+]
