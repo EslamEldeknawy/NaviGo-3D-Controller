@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaviGo — Official Hardware Build Certificate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #070a10;
+      --bg-panel: #0f1522;
+      --border-panel: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-gold: #d4af37;
+      --accent-cyan: #38bdf8;
+      --cert-bg: radial-gradient(circle at 50% 0%, #162033 0%, #0b101b 70%, #070b12 100%);
+      --cert-border: #d4af37;
+      --cert-subborder: rgba(212, 175, 55, 0.35);
+      --cert-text: #f8fafc;
+      --cert-muted: #94a3b8;
+      --cert-box: rgba(15, 23, 42, 0.72);
+      --cert-grid: rgba(56, 189, 248, 0.05);
+      --sig-ink: #e8c766;
+      --sig-flourish: rgba(232, 199, 102, 0.75);
+      --logo-accent: #38bdf8;
+    }
+
+    body.light-cert {
+      --cert-bg: radial-gradient(circle at 50% 0%, #ffffff 0%, #f8f6f0 75%, #efeadd 100%);
+      --cert-border: #9a7b2c;
+      --cert-subborder: rgba(154, 123, 44, 0.4);
+      --cert-text: #0f172a;
+      --cert-muted: #475569;
+      --cert-box: rgba(255, 255, 255, 0.85);
+      --cert-grid: rgba(15, 23, 42, 0.04);
+      --sig-ink: #132238;
+      --sig-flourish: rgba(19, 34, 56, 0.7);
+      --logo-accent: #0369a1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    /* Top Control & Activation Bar */
+    .control-bar {
+      width: 100%;
+      max-width: 1060px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .bar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .status-pill.verified {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .claim-form {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 768px) {
+      .claim-form { grid-template-columns: 1fr; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .field input {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid #293548;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus { border-color: var(--accent-gold); }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    button:hover { opacity: 0.92; }
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e5c158 0%, #b8891e 100%);
+      color: #0b0f17;
+      font-weight: 700;
+    }
+
+    .btn-secondary {
+      background: #172033;
+      color: #e2e8f0;
+      border: 1px solid #2c3b55;
+    }
+
+    .msg-banner {
+      font-size: 0.84rem;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .msg-banner.info { display: block; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .msg-banner.error { display: block; background: rgba(239, 68, 68, 0.12); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .msg-banner.success { display: block; background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    /* Certificate Canvas Wrapper */
+    .cert-viewport {
+      width: 100%;
+      max-width: 1060px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* A4 Landscape Proportions: 1060 x 750 */
+    .certificate {
+      width: 1060px;
+      min-width: 1060px;
+      height: 750px;
+      background: var(--cert-bg);
+      color: var(--cert-text);
+      position: relative;
+      padding: 26px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .certificate::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--cert-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--cert-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .frame-outer {
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--cert-border);
+      padding: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .frame-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--cert-subborder);
+      padding: 30px 48px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--cert-border);
+      border-style: solid;
+    }
+    .corner.tl { top: -2px; left: -2px; border-width: 4px 0 0 4px; }
+    .corner.tr { top: -2px; right: -2px; border-width: 4px 4px 0 0; }
+    .corner.bl { bottom: -2px; left: -2px; border-width: 0 0 4px 4px; }
+    .corner.br { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; }
+
+    /* Certificate Header */
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      border: 1px solid var(--cert-subborder);
+      background: var(--cert-box);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-tag-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-tag-text .project {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 0.14em;
+      color: var(--cert-border);
+    }
+
+    .brand-tag-text .lab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--cert-muted);
+      text-transform: uppercase;
+    }
+
+    .serial-box {
+      text-align: right;
+    }
+
+    .serial-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--cert-muted);
+      text-transform: uppercase;
+    }
+
+    .serial-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--cert-border);
+      letter-spacing: 0.06em;
+    }
+
+    .batch-ribbon {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--cert-border);
+      color: var(--cert-border);
+      text-transform: uppercase;
+    }
+
+    /* Certificate Centerpiece */
+    .cert-body {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      margin-top: -6px;
+    }
+
+    .cert-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+    }
+
+    body.light-cert .cert-kicker { color: #0369a1; }
+
+    .cert-headline {
+      font-family: 'Cinzel', serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+    }
+
+    .cert-sub {
+      font-size: 0.92rem;
+      color: var(--cert-muted);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .builder-name {
+      font-family: 'Cinzel', serif;
+      font-size: 2.55rem;
+      font-weight: 700;
+      color: var(--cert-border);
+      padding: 6px 36px 8px;
+      border-bottom: 1px solid var(--cert-subborder);
+      min-width: 480px;
+      letter-spacing: 0.04em;
+    }
+
+    .builder-origin {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--cert-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cert-statement {
+      max-width: 740px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--cert-muted);
+      margin-top: 4px;
+    }
+
+    /* Hardware Telemetry Strip */
+    .telemetry-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .tele-card {
+      background: var(--cert-box);
+      border: 1px solid var(--cert-subborder);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .tele-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      color: var(--cert-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .tele-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--cert-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Footer: Handwritten SVG Signature, Seal, QR */
+    .cert-footer {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.2fr;
+      align-items: end;
+      padding-top: 4px;
+    }
+
+    .sig-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .sig-img-slot {
+      height: 68px;
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: -4px;
+      margin-left: -6px;
+    }
+
+    .handwritten-sig {
+      overflow: visible;
+    }
+
+    .handwritten-sig .ink-heavy {
+      stroke: var(--sig-ink);
+      stroke-width: 2.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .handwritten-sig .ink-light {
+      stroke: var(--sig-ink);
+      stroke-width: 1.45;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .handwritten-sig .ink-sweep {
+      stroke: var(--sig-flourish);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .sig-line {
+      width: 245px;
+      border-top: 1px solid var(--cert-subborder);
+      padding-top: 6px;
+      margin-top: 2px;
+    }
+
+    .sig-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+    }
+
+    .sig-role {
+      font-size: 0.74rem;
+      color: var(--cert-muted);
+    }
+
+    .seal-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-block {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .qr-meta {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--cert-muted);
+      line-height: 1.5;
+    }
+
+    #qrcode {
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid var(--cert-border);
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hall of Builders Registry Table */
+    .registry-section {
+      width: 100%;
+      max-width: 1060px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+
+    .registry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .registry-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .registry-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .registry-table th {
+      text-align: left;
+      padding: 10px 12px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border-panel);
+    }
+
+    .registry-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+    }
+
+    .registry-table tr:hover {
+      background: rgba(56, 189, 248, 0.04);
+      cursor: pointer;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Print / Save as PDF Rules */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+      body {
+        background: none;
+        padding: 0;
+        margin: 0;
+        display: block;
+      }
+      .control-bar, .registry-section {
+        display: none !important;
+      }
+      .cert-viewport {
+        max-width: none;
+        overflow: visible;
+      }
+      .certificate {
+        width: 297mm;
+        min-width: 297mm;
+        height: 210mm;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Activation & Controls -->
+  <div class="control-bar">
+    <div class="bar-header">
+      <div class="bar-title">
+        <span>NaviGo Hardware Build Certificate Portal</span>
+        <span id="verifyStatus" class="status-pill">SAMPLE PREVIEW</span>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-secondary" onclick="toggleTheme()">Switch Theme (Dark / Print)</button>
+        <button type="button" class="btn-secondary" onclick="copyVerifyLink()">Copy Verification Link</button>
+        <button type="button" class="btn-primary" onclick="window.print()">Download / Print PDF</button>
+      </div>
+    </div>
+
+    <div class="claim-form">
+      <div class="field">
+        <label for="inputName">Builder Full Name (Printed on Certificate)</label>
+        <input id="inputName" type="text" maxlength="60" placeholder="e.g. Alex Mercer" />
+      </div>
+      <div class="field">
+        <label for="inputCountry">Country / City (Optional)</label>
+        <input id="inputCountry" type="text" maxlength="40" placeholder="e.g. Germany" />
+      </div>
+      <button type="button" class="btn-primary" id="claimBtn" onclick="claimWithHardware()">
+        Connect NaviGo &amp; Issue Certificate
+      </button>
+    </div>
+
+    <div id="statusMsg" class="msg-banner"></div>
+  </div>
+
+  <!-- Certificate Sheet -->
+  <div class="cert-viewport">
+    <div class="certificate" id="certificateSheet">
+      <div class="frame-outer">
+        <div class="frame-inner">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+
+          <!-- Header: Separate NaviGo Logo Top-Left + Serial Top-Right -->
+          <div class="cert-top">
+            <div class="brand-tag">
+              <div class="brand-logo-wrap" id="logoSlot">
+                <img
+                  src="navigo-logo.png"
+                  alt="NaviGo 6-DOF Logo"
+                  onerror="if(!this.dataset.triedSvg){this.dataset.triedSvg='1';this.src='navigo-logo.svg';}else{fallbackLogo(this);}"
+                />
+              </div>
+              <div class="brand-tag-text">
+                <span class="project">NAVIGO 6-DOF</span>
+                <span class="lab">ESLAM'S LAB • HARDWARE REGISTRY</span>
+              </div>
+            </div>
+
+            <div class="serial-box">
+              <div class="serial-label">Official Unit Serial</div>
+              <div class="serial-value" id="certSerial">NVG-0001</div>
+              <div class="batch-ribbon" id="certBatch">GENESIS BUILDER • #001–#100</div>
+            </div>
+          </div>
+
+          <!-- Centerpiece -->
+          <div class="cert-body">
+            <div class="cert-kicker">CRYPTOGRAPHICALLY VERIFIED PROOF-OF-BUILD</div>
+            <h1 class="cert-headline">HARDWARE BUILD CERTIFICATE</h1>
+            <div class="cert-sub">This certifies that</div>
+            <div class="builder-name" id="certName">Your Name Here</div>
+            <div class="builder-origin" id="certOrigin">GLOBAL MAKER COMMUNITY</div>
+            <p class="cert-statement">
+              has successfully assembled, calibrated, and commissioned an authentic <strong>NaviGo PCB-Free 6-DOF 3D CAD Space Controller</strong>, verified directly through silicon-level challenge-response authentication.
+            </p>
+          </div>
+
+          <!-- Hardware Telemetry -->
+          <div class="telemetry-grid">
+            <div class="tele-card">
+              <div class="tele-label">RP2040 Silicon ID</div>
+              <div class="tele-val" id="certChipId">E6614103E7385129</div>
+            </div>
+            <div class="tele-card">
+              <div class="tele-label">Detected IMU Core</div>
+              <div class="tele-val" id="certSensor">MPU-6050 6-Axis</div>
+            </div>
+            <div class="tele-card">
+              <div class="tele-label">Firmware Build</div>
+              <div class="tele-val" id="certFw">v2.1.2</div>
+            </div>
+            <div class="tele-card">
+              <div class="tele-label">Commissioned Date</div>
+              <div class="tele-val" id="certDate">2026-12-13</div>
+            </div>
+          </div>
+
+          <!-- Footer: Handwritten Calligraphic Signature + Seal + QR -->
+          <div class="cert-footer">
+            <div class="sig-block">
+              <div class="sig-img-slot">
+                <svg class="handwritten-sig" width="250" height="72" viewBox="0 0 320 92" xmlns="http://www.w3.org/2000/svg" aria-label="Handwritten signature of Eslam Eldeknawy">
+                  <g transform="rotate(-3.5 160 46)">
+                    <path class="ink-heavy" d="M 52 13 C 41 9, 25 13, 24 22 C 23 28, 36 27, 42 25 C 33 26, 19 32, 19 40 C 19 45, 34 44, 46 38" />
+                    <path class="ink-light" d="M 46 38 C 51 35, 55 31, 53 34 C 50 37, 56 39, 52 41 C 49 42, 57 41, 63 34 C 69 26, 73 12, 70 11 C 67 10, 62 29, 63 39 C 64 42, 69 39, 73 34 C 76 31, 70 33, 69 38 C 68 41, 73 41, 76 35 C 76 39, 79 41, 82 37 C 85 33, 88 33, 88 39 C 91 34, 95 33, 96 39 C 99 34, 103 33, 105 39 C 107 41, 113 38, 119 34" />
+                    <path class="ink-heavy" d="M 96 45 C 84 42, 69 46, 68 55 C 67 61, 80 60, 86 58 C 77 59, 64 65, 64 72 C 64 77, 79 76, 91 70" />
+                    <path class="ink-light" d="M 91 70 C 98 65, 108 45, 105 43 C 102 42, 97 61, 98 71 C 99 74, 106 71, 111 65 C 115 61, 108 63, 107 69 C 106 73, 112 72, 117 64 C 122 55, 125 43, 123 43 C 120 43, 116 63, 118 71 C 119 74, 125 70, 129 65 C 132 62, 126 62, 125 68 C 124 72, 131 73, 137 65 C 143 56, 147 43, 144 43 C 141 43, 137 64, 138 72" />
+                    <path class="ink-heavy" d="M 149 58 C 144 62, 140 65, 140 65 C 143 65, 147 69, 151 72" />
+                    <path class="ink-light" d="M 151 72 C 155 68, 158 63, 159 69 C 162 64, 166 63, 168 70 C 171 72, 176 68, 180 64 C 183 61, 176 62, 175 68 C 174 71, 179 71, 182 65 C 182 69, 185 71, 189 66 C 191 70, 194 71, 197 65 C 199 69, 202 71, 206 64 C 208 69, 211 71, 216 64" />
+                    <path class="ink-heavy" d="M 216 64 C 214 74, 211 86, 206 88 C 202 90, 201 84, 210 81" />
+                    <path class="ink-sweep" d="M 210 81 C 176 79, 118 80, 62 84" />
+                  </g>
+                </svg>
+              </div>
+              <div class="sig-line">
+                <div class="sig-name">Eslam Eldeknawy</div>
+                <div class="sig-role">Creator of NaviGo • Founder, Eslam's Lab</div>
+              </div>
+            </div>
+
+            <div class="seal-center">
+              <svg width="86" height="86" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="44" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle cx="50" cy="50" r="36" stroke="#d4af37" stroke-width="1.5" fill="rgba(212,175,55,0.08)"/>
+                <text x="50" y="38" text-anchor="middle" fill="#d4af37" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" letter-spacing="1.5">VERIFIED</text>
+                <text x="50" y="53" text-anchor="middle" fill="#38bdf8" font-family="Cinzel, serif" font-size="11" font-weight="800" letter-spacing="1">NAVIGO</text>
+                <text x="50" y="66" text-anchor="middle" fill="#d4af37" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" letter-spacing="1.2">HARDWARE</text>
+              </svg>
+            </div>
+
+            <div class="qr-block">
+              <div class="qr-meta">
+                <div>SCAN TO VERIFY</div>
+                <div id="qrShortUrl">NVG-0001</div>
+                <div>AUTHENTIC RECORD</div>
+              </div>
+              <div id="qrcode"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Hall of Builders -->
+  <div class="registry-section">
+    <div class="registry-header">
+      <h2>Verified NaviGo Builders Registry</h2>
+      <span class="status-pill" id="builderCount">0 Registered Units</span>
+    </div>
+    <table class="registry-table">
+      <thead>
+        <tr>
+          <th>Serial</th>
+          <th>Builder</th>
+          <th>Location</th>
+          <th>IMU Sensor</th>
+          <th>Batch</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="registryBody">
+        <tr>
+          <td colspan="6" style="color: var(--text-muted); text-align: center; padding: 20px;">
+            No units registered yet — be the first to claim NVG-0001!
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://navigo-cert.sallosallo.workers.dev";
+    const SITE_CERT_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/certificate.html";
+    const RAW_REGISTRY_URL = "https://raw.githubusercontent.com/eslameldeknawy/NaviGo-3D-Controller/main/builders.json";
+
+    let currentSerial = "NVG-0001";
+    let allBuilders = [];
+
+    function fallbackLogo(img) {
+      img.parentElement.innerHTML = `
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NaviGo 6-DOF Logo">
+          <polygon points="32,4 57,18.5 57,45.5 32,60 7,45.5 7,18.5" stroke="#d4af37" stroke-width="2.4" fill="rgba(212,175,55,0.08)"/>
+          <polyline points="7,18.5 32,33 57,18.5" stroke="rgba(212,175,55,0.45)" stroke-width="1.6" fill="none"/>
+          <line x1="32" y1="33" x2="32" y2="60" stroke="rgba(212,175,55,0.45)" stroke-width="1.6"/>
+          <path d="M21 43V21L43 43V21" stroke="var(--logo-accent)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    function renderQR(serial) {
+      const qrEl = document.getElementById("qrcode");
+      qrEl.innerHTML = "";
+      const verifyUrl = `${SITE_CERT_URL}?id=${encodeURIComponent(serial)}`;
+      new QRCode(qrEl, {
+        text: verifyUrl,
+        width: 64,
+        height: 64,
+        colorDark: "#0b0f17",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      document.getElementById("qrShortUrl").textContent = serial;
+    }
+
+    function displayCertificate(cert, isVerified = true) {
+      currentSerial = cert.serial;
+      document.getElementById("certSerial").textContent = cert.serial;
+      document.getElementById("certName").textContent = cert.builderName;
+      document.getElementById("certOrigin").textContent = cert.country ? cert.country.toUpperCase() : "GLOBAL MAKER COMMUNITY";
+      document.getElementById("certChipId").textContent = cert.chipId;
+      document.getElementById("certSensor").textContent = cert.sensor;
+      document.getElementById("certFw").textContent = cert.fw;
+      document.getElementById("certDate").textContent = cert.issuedAt;
+
+      const batchLabel = cert.batch === "Genesis Builder"
+        ? `GENESIS BUILDER • ${cert.serial}`
+        : `VERIFIED BUILDER • ${cert.serial}`;
+      document.getElementById("certBatch").textContent = batchLabel;
+
+      const pill = document.getElementById("verifyStatus");
+      if (isVerified) {
+        pill.textContent = `VERIFIED • ${cert.serial}`;
+        pill.classList.add("verified");
+      } else {
+        pill.textContent = "SAMPLE PREVIEW";
+        pill.classList.remove("verified");
+      }
+
+      renderQR(cert.serial);
+    }
+
+    function setBanner(type, text) {
+      const el = document.getElementById("statusMsg");
+      el.className = `msg-banner ${type}`;
+      el.textContent = text;
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light-cert");
+    }
+
+    function copyVerifyLink() {
+      const url = `${SITE_CERT_URL}?id=${encodeURIComponent(currentSerial)}`;
+      navigator.clipboard.writeText(url);
+      setBanner("info", `Verification link copied: ${url}`);
+    }
+
+    async function loadRegistry() {
+      try {
+        const res = await fetch(`${RAW_REGISTRY_URL}?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data)) return;
+
+        allBuilders = data;
+        document.getElementById("builderCount").textContent = `${data.length} Registered Unit${data.length === 1 ? "" : "s"}`;
+
+        const tbody = document.getElementById("registryBody");
+        if (data.length > 0) {
+          tbody.innerHTML = data.slice().reverse().map(b => `
+            <tr onclick='selectRecord("${b.serial}")'>
+              <td class="mono" style="color: var(--accent-gold); font-weight: 700;">${b.serial}</td>
+              <td style="font-weight: 600;">${escapeHtml(b.builderName)}</td>
+              <td>${escapeHtml(b.country || "—")}</td>
+              <td class="mono">${escapeHtml(b.sensor)}</td>
+              <td>${escapeHtml(b.batch)}</td>
+              <td class="mono">${escapeHtml(b.issuedAt)}</td>
+            </tr>
+          `).join("");
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const targetId = params.get("id");
+        if (targetId) {
+          const found = data.find(x => x.serial.toUpperCase() === targetId.trim().toUpperCase());
+          if (found) {
+            displayCertificate(found, true);
+            setBanner("success", `Showing verified certificate ${found.serial} issued to ${found.builderName}.`);
+          } else {
+            setBanner("error", `Certificate ID "${targetId}" was not found in the official registry.`);
+          }
+        } else if (data.length > 0) {
+          displayCertificate(data[data.length - 1], true);
+        }
+      } catch (e) {
+        console.warn("Registry fetch skipped:", e);
+      }
+    }
+
+    function selectRecord(serial) {
+      const found = allBuilders.find(x => x.serial === serial);
+      if (found) {
+        displayCertificate(found, true);
+        window.history.replaceState({}, "", `?id=${encodeURIComponent(found.serial)}`);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    async function claimWithHardware() {
+      const builderName = document.getElementById("inputName").value.trim();
+      const country = document.getElementById("inputCountry").value.trim();
+
+      if (!builderName) {
+        setBanner("error", "Please enter your name first so it appears on your certificate.");
+        return;
+      }
+
+      if (!("serial" in navigator)) {
+        setBanner("error", "Web Serial is not supported in this browser. Please use Google Chrome, Edge, or Brave on desktop.");
+        return;
+      }
+
+      const btn = document.getElementById("claimBtn");
+      btn.disabled = true;
+
+      try {
+        setBanner("info", "1/3 Requesting cryptographic challenge from NaviGo verification server...");
+        const chRes = await fetch(`${WORKER_URL}/challenge`);
+        if (!chRes.ok) throw new Error("Failed to reach verification server.");
+        const { nonce, ts, challengeSig } = await chRes.json();
+
+        setBanner("info", "2/3 Select your NaviGo RP2040-Zero port in the browser popup...");
+        const port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 115200 });
+
+        const encoder = new TextEncoderStream();
+        const writableClosed = encoder.readable.pipeTo(port.writable);
+        const writer = encoder.writable.getWriter();
+
+        const decoder = new TextDecoderStream();
+        const readableClosed = port.readable.pipeTo(decoder.writable);
+        const reader = decoder.readable.getReader();
+
+        await writer.write(`CERT:${nonce}\n`);
+
+        let buffer = "";
+        let proof = null;
+        const timeout = Date.now() + 6000;
+
+        while (Date.now() < timeout) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += value;
+          const lines = buffer.split("\n");
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
+              proof = JSON.parse(trimmed);
+              break;
+            }
+          }
+          if (proof) break;
+        }
+
+        await reader.cancel();
+        await readableClosed.catch(() => {});
+        await writer.close();
+        await writableClosed.catch(() => {});
+        await port.close();
+
+        if (!proof) throw new Error("Timed out waiting for NaviGo hardware signature.");
+        if (proof.error === "NO_SENSOR_DETECTED") {
+          throw new Error("No active IMU sensor detected on your NaviGo board. Complete assembly and calibration first.");
+        }
+
+        setBanner("info", "3/3 Verifying hardware signature and minting official serial number...");
+        const regRes = await fetch(`${WORKER_URL}/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            builderName,
+            country,
+            chipId: proof.chipId,
+            sensor: proof.sensor,
+            fw: proof.fw,
+            nonce,
+            ts,
+            challengeSig,
+            deviceSig: proof.deviceSig
+          })
+        });
+
+        const result = await regRes.json();
+        if (!regRes.ok) throw new Error(result.error || "Certificate registration failed.");
+
+        displayCertificate(result.certificate, true);
+        window.history.replaceState({}, "", `?id=${encodeURIComponent(result.certificate.serial)}`);
+
+        if (result.status === "already_registered") {
+          setBanner("info", `This RP2040 board was already registered! Restored original certificate ${result.certificate.serial}.`);
+        } else {
+          setBanner("success", `Congratulations! Official certificate ${result.certificate.serial} has been issued and permanently recorded.`);
+        }
+
+        await loadRegistry();
+      } catch (err) {
+        setBanner("error", err.message || "Hardware verification cancelled or failed.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    renderQR("NVG-0001");
+    loadRegistry();
+  </script>
+</body>
+</html>
