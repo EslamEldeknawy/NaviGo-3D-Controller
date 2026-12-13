@@ -66,7 +66,7 @@
       padding: 20px 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
 
@@ -157,6 +157,7 @@
 
     button:hover { opacity: 0.92; }
     button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-primary {
       background: linear-gradient(135deg, #e5c158 0%, #b8891e 100%);
@@ -170,14 +171,29 @@
       border: 1px solid #2c3b55;
     }
 
+    .gesture-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gesture-hint strong {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
     .msg-banner {
       font-size: 0.84rem;
       padding: 10px 14px;
       border-radius: 8px;
       display: none;
+      line-height: 1.5;
     }
 
     .msg-banner.info { display: block; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .msg-banner.warning { display: block; background: rgba(212, 175, 55, 0.14); color: #fde68a; border: 1px solid rgba(212, 175, 55, 0.45); }
     .msg-banner.error { display: block; background: rgba(239, 68, 68, 0.12); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
     .msg-banner.success { display: block; background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
 
@@ -644,6 +660,11 @@
       </button>
     </div>
 
+    <div class="gesture-hint">
+      <span>Physical Verification:</span>
+      <span>After selecting your port, hold <strong>Top Touch + Any Zoom button</strong> and <strong>tilt Left or Right (Roll)</strong> while the LED ring pulses gold.</span>
+    </div>
+
     <div id="statusMsg" class="msg-banner"></div>
   </div>
 
@@ -700,15 +721,15 @@
             </div>
             <div class="tele-card">
               <div class="tele-label">Detected IMU Core</div>
-              <div class="tele-val" id="certSensor">MPU-6050 6-Axis</div>
+              <div class="tele-val" id="certSensor">MPU6050 (I2C)</div>
             </div>
             <div class="tele-card">
               <div class="tele-label">Firmware Build</div>
-              <div class="tele-val" id="certFw">v2.1.2</div>
+              <div class="tele-val" id="certFw">v2.1.1</div>
             </div>
             <div class="tele-card">
               <div class="tele-label">Commissioned Date</div>
-              <div class="tele-val" id="certDate">2026-12-13</div>
+              <div class="tele-val" id="certDate">2026-12-14</div>
             </div>
           </div>
 
@@ -937,6 +958,11 @@
 
       const btn = document.getElementById("claimBtn");
       btn.disabled = true;
+      let port = null;
+      let reader = null;
+      let writer = null;
+      let readableClosed = null;
+      let writableClosed = null;
 
       try {
         setBanner("info", "1/3 Requesting cryptographic challenge from NaviGo verification server...");
@@ -944,48 +970,51 @@
         if (!chRes.ok) throw new Error("Failed to reach verification server.");
         const { nonce, ts, challengeSig } = await chRes.json();
 
-        setBanner("info", "2/3 Select your NaviGo RP2040-Zero port in the browser popup...");
-        const port = await navigator.serial.requestPort();
+        setBanner("info", "2/3 Select your NaviGo RP2040-Zero serial port in the browser popup...");
+        port = await navigator.serial.requestPort();
         await port.open({ baudRate: 115200 });
+        await port.setSignals({ dataTerminalReady: true }).catch(() => {});
 
         const encoder = new TextEncoderStream();
-        const writableClosed = encoder.readable.pipeTo(port.writable);
-        const writer = encoder.writable.getWriter();
+        writableClosed = encoder.readable.pipeTo(port.writable);
+        writer = encoder.writable.getWriter();
 
         const decoder = new TextDecoderStream();
-        const readableClosed = port.readable.pipeTo(decoder.writable);
-        const reader = decoder.readable.getReader();
+        readableClosed = port.readable.pipeTo(decoder.writable);
+        reader = decoder.readable.getReader();
 
-        await writer.write(`CERT:${nonce}\n`);
+        await writer.write(`#CERT:${nonce}\n`);
+        setBanner("warning", "2/3 NaviGo armed (pulsing gold)! Perform a ROLL gesture now: hold Top Touch + Any Zoom button and tilt Left or Right.");
 
         let buffer = "";
         let proof = null;
-        const timeout = Date.now() + 6000;
+        const timeout = Date.now() + 22000;
 
         while (Date.now() < timeout) {
           const { value, done } = await reader.read();
           if (done) break;
           buffer += value;
           const lines = buffer.split("\n");
+          buffer = lines.pop() || "";
+
           for (const line of lines) {
             const trimmed = line.trim();
             if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
-              proof = JSON.parse(trimmed);
-              break;
+              try {
+                proof = JSON.parse(trimmed);
+                break;
+              } catch (_) {}
             }
           }
           if (proof) break;
         }
 
-        await reader.cancel();
-        await readableClosed.catch(() => {});
-        await writer.close();
-        await writableClosed.catch(() => {});
-        await port.close();
-
-        if (!proof) throw new Error("Timed out waiting for NaviGo hardware signature.");
+        if (!proof) throw new Error("Timed out waiting for NaviGo hardware response.");
         if (proof.error === "NO_SENSOR_DETECTED") {
-          throw new Error("No active IMU sensor detected on your NaviGo board. Complete assembly and calibration first.");
+          throw new Error("No active IMU sensor detected on your NaviGo board. Complete assembly and sensor wiring first.");
+        }
+        if (proof.error === "GESTURE_TIMEOUT") {
+          throw new Error("Roll gesture timed out (20s). Hold Top Touch + Any Zoom button and tilt Left/Right while the ring pulses gold.");
         }
 
         setBanner("info", "3/3 Verifying hardware signature and minting official serial number...");
@@ -1021,6 +1050,11 @@
       } catch (err) {
         setBanner("error", err.message || "Hardware verification cancelled or failed.");
       } finally {
+        if (reader) await reader.cancel().catch(() => {});
+        if (readableClosed) await readableClosed.catch(() => {});
+        if (writer) await writer.close().catch(() => {});
+        if (writableClosed) await writableClosed.catch(() => {});
+        if (port) await port.close().catch(() => {});
         btn.disabled = false;
       }
     }
