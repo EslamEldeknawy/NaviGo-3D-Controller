@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NaviGo — Official Hardware Build Certificate</title>
+  <meta name="description" content="Verify your authentic PCB-free NaviGo 6-DOF 3D CAD Space Controller and issue your official silicon-verified Hardware Build Certificate." />
+  <meta property="og:title" content="NaviGo — Official Hardware Build Certificate" />
+  <meta property="og:description" content="Silicon-verified Proof-of-Build registry for the PCB-free NaviGo 6-DOF 3D CAD Space Controller by Eslam's Lab." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/certificate.html" />
+  <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -50,7 +59,7 @@
       background: var(--bg-page);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 28px 16px 64px;
+      padding: 28px 16px 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -654,6 +663,68 @@
 
     .mono { font-family: 'JetBrains Mono', monospace; }
 
+    /* Bottom Build CTA & Subtle Support Bar */
+    .bottom-cta-bar {
+      width: 100%;
+      max-width: 1060px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    .build-invite {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .build-invite strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .gh-link {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gh-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-support-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-support-mini:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--accent-gold);
+    }
+
     /* Print / Save as PDF Rules */
     @media print {
       @page {
@@ -666,7 +737,7 @@
         margin: 0;
         display: block;
       }
-      .control-bar, .share-bar, .registry-section {
+      .control-bar, .share-bar, .registry-section, .bottom-cta-bar {
         display: none !important;
       }
       .cert-section {
@@ -882,6 +953,20 @@
         </tr>
       </tbody>
     </table>
+  </div>
+
+  <!-- Haven't Built NaviGo Yet + Subtle Support Button -->
+  <div class="bottom-cta-bar">
+    <div class="build-invite">
+      <strong>Haven't built a NaviGo yet?</strong>
+      <span>Build your own PCB-free 6-DOF 3D controller:</span>
+      <a class="gh-link" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller" target="_blank" rel="noopener">
+        GitHub Repository &rarr;
+      </a>
+    </div>
+    <a class="btn-support-mini" href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener">
+      &hearts; Support Eslam's Lab
+    </a>
   </div>
 
   <script>
