@@ -1013,12 +1013,12 @@
 
       <label class="consent-check">
         <input type="checkbox" id="consentCheck" onchange="document.getElementById('claimBtn').disabled = !this.checked" />
-        <span>I voluntarily consent to publish my chosen Display Name/Alias, Country, Sensor core, and Firmware build in the public NaviGo Builders Registry. I can hide or unhide my listing anytime by connecting my board.</span>
+        <span>I voluntarily consent to publish my chosen Display Name/Alias, Country, Sensor core, and Firmware build in the public NaviGo Builders Registry. I can mask or unhide my listing anytime by connecting my board.</span>
       </label>
 
       <div class="gesture-hint">
         <span>Physical Verification:</span>
-        <span>After selecting your port, hold <strong>Top Touch + Any Zoom button</strong> and <strong>tilt Left or Right (Roll)</strong> while the LED ring pulses gold.</span>
+        <span>After selecting your port, hold <strong>Top Touch + Any Zoom button</strong> and <strong>tilt Left or Right (Roll)</strong> while the LED ring animates gold.</span>
       </div>
 
       <!-- Self-Service Owner Controls (Visible after hardware verification) -->
@@ -1026,7 +1026,7 @@
         <span class="owner-meta" id="ownerMetaText">Hardware Verified</span>
         <div class="btn-group">
           <button type="button" class="btn-secondary" id="selfEditBtn" onclick="selfEditOwnerRecord()">Edit Name/Country (1-Time / 24h)</button>
-          <button type="button" class="btn-danger" id="selfVisBtn" onclick="selfToggleOwnerVisibility()">Hide from Public Registry</button>
+          <button type="button" class="btn-danger" id="selfVisBtn" onclick="selfToggleOwnerVisibility()">Mask Name in Registry</button>
         </div>
       </div>
 
@@ -1218,7 +1218,7 @@
         <a href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller" target="_blank" rel="noopener">GitHub</a>
       </div>
       <div>
-        Disclaimer &amp; Privacy Right: This certificate is a free, optional proof-of-build recognition for DIY makers of the open-source NaviGo project and does not constitute commercial certification. Builders may hide or restore their public registry listing at any time by connecting their unit.
+        Disclaimer &amp; Privacy Right: This certificate is a free, optional proof-of-build recognition for DIY makers of the open-source NaviGo project and does not constitute commercial certification. Builders may mask or restore their full name in the public registry at any time by connecting their unit.
       </div>
     </footer>
   </div>
@@ -1229,7 +1229,6 @@
 
     let currentCert = null;
     let allBuilders = [];
-    let totalIssuedCount = 0;
     let activeHardwareProof = null;
 
     function fallbackLogo(img) {
@@ -1294,7 +1293,7 @@
       document.getElementById("certSerial").textContent = cert.serial;
       document.getElementById("certName").textContent = cert.builderName;
       document.getElementById("certOrigin").textContent = cert.country ? cert.country.toUpperCase() : "GLOBAL MAKER COMMUNITY";
-      document.getElementById("certChipId").textContent = cert.chipId || "VERIFIED-SILICON";
+      document.getElementById("certChipId").textContent = cert.chipId || "SILICON-VERIFIED";
       document.getElementById("certSensor").textContent = cert.sensor || "Auto-IMU";
       document.getElementById("certFw").textContent = cert.fw || "v2.1.2";
       document.getElementById("certDate").textContent = cert.issuedAt;
@@ -1437,16 +1436,14 @@
       }
     }
 
-    function renderRegistryTable(data, totalIssued) {
+    function renderRegistryTable(data) {
       allBuilders = data;
-      totalIssuedCount = typeof totalIssued === "number" ? totalIssued : data.length;
-      document.getElementById("builderCount").textContent = `${totalIssuedCount} Registered Unit${totalIssuedCount === 1 ? "" : "s"}`;
+      document.getElementById("builderCount").textContent = `${data.length} Registered Unit${data.length === 1 ? "" : "s"}`;
       renderRegistryRows(data);
     }
 
     async function loadRegistry() {
       let data = [];
-      let totalIssued = 0;
 
       try {
         const liveRes = await fetch(`${WORKER_URL}/builders`, { cache: "no-store" });
@@ -1454,17 +1451,15 @@
           const parsed = await liveRes.json();
           if (Array.isArray(parsed)) {
             data = parsed;
-            totalIssued = parsed.length;
           } else if (parsed && Array.isArray(parsed.builders)) {
             data = parsed.builders;
-            totalIssued = typeof parsed.totalIssued === "number" ? parsed.totalIssued : data.length;
           }
         }
       } catch (e) {
         console.warn("Registry fetch error:", e);
       }
 
-      renderRegistryTable(data, totalIssued);
+      renderRegistryTable(data);
 
       const params = new URLSearchParams(window.location.search);
       const targetId = params.get("id");
@@ -1475,7 +1470,7 @@
           setBanner("success", `Showing verified certificate ${found.serial} issued to ${found.builderName}.`);
         } else {
           showSamplePreview();
-          setBanner("error", `Certificate ID "${targetId}" was not found or is currently unlisted.`);
+          setBanner("error", `Certificate ID "${targetId}" was not found in the official registry.`);
         }
       } else if (!currentCert) {
         showSamplePreview();
@@ -1504,15 +1499,15 @@
       const visBtn = document.getElementById("selfVisBtn");
 
       bar.classList.add("active");
-      meta.textContent = `Authenticated Unit: ${result.certificate.serial} (${result.visible ? "Publicly Listed" : "Hidden from Registry"})`;
+      meta.textContent = `Authenticated Unit: ${result.certificate.serial} (${result.visible ? "Full Name Visible" : "Masked in Registry"})`;
       editBtn.style.display = result.canEdit ? "inline-flex" : "none";
 
       if (result.visible) {
-        visBtn.textContent = "Hide from Public Registry";
+        visBtn.textContent = "Mask Name in Registry";
         visBtn.className = "btn-danger";
         visBtn.dataset.action = "hide";
       } else {
-        visBtn.textContent = "Show in Public Registry";
+        visBtn.textContent = "Show Full Name in Registry";
         visBtn.className = "btn-success-soft";
         visBtn.dataset.action = "show";
       }
@@ -1560,7 +1555,7 @@
         reader = decoder.readable.getReader();
 
         await writer.write(`#CERT:${nonce}\n`);
-        setBanner("warning", "2/3 NaviGo armed (pulsing gold)! Perform a ROLL gesture now: hold Top Touch + Any Zoom button and tilt Left or Right.");
+        setBanner("warning", "2/3 NaviGo armed! Perform a ROLL gesture now: hold Top Touch + Any Zoom button and tilt Left or Right.");
 
         let buffer = "";
         let proof = null;
@@ -1590,7 +1585,7 @@
           throw new Error("No active IMU sensor detected on your NaviGo board. Complete assembly and sensor wiring first.");
         }
         if (proof.error === "GESTURE_TIMEOUT") {
-          throw new Error("Roll gesture timed out (20s). Hold Top Touch + Any Zoom button and tilt Left/Right while the ring pulses gold.");
+          throw new Error("Roll gesture timed out (20s). Hold Top Touch + Any Zoom button and tilt Left/Right while the LED ring animates gold.");
         }
 
         activeHardwareProof = {
@@ -1683,13 +1678,14 @@
       const result = await res.json();
       if (!res.ok) return setBanner("error", result.error || "Visibility update failed.");
 
+      displayCertificate(result.certificate);
       updateOwnerControls(result);
       await loadRegistry();
       setBanner(
         "info",
         result.visible
-          ? `Your certificate ${result.certificate.serial} is now visible in the public registry.`
-          : `Your certificate ${result.certificate.serial} has been hidden from the public registry.`
+          ? `Your full name and country are now visible on ${result.certificate.serial}.`
+          : `Your name and country are now masked (${result.certificate.builderName}) on ${result.certificate.serial}.`
       );
     }
 
