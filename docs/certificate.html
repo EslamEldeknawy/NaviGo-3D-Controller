@@ -357,7 +357,7 @@
       justify-content: center;
     }
 
-    /* Social Share Bar (Shown only when a verified certificate is active) */
+    /* Compact Share & Export Bar */
     .share-bar {
       width: 100%;
       background: var(--bg-panel);
@@ -368,7 +368,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .share-bar.active {
@@ -391,15 +391,58 @@
       color: var(--text-muted);
     }
 
-    .share-buttons {
+    .share-actions {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
     }
 
-    .btn-x { background: #111827; color: #f8fafc; border: 1px solid #374151; }
-    .btn-li { background: #0a66c2; color: #ffffff; }
-    .btn-wa { background: #15803d; color: #ffffff; }
+    .social-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #090d16;
+      border: 1px solid #263247;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .share-on-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.14s, filter 0.15s;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .ic-fb { background: #1877f2; }
+    .ic-x  { background: #0f172a; border: 1px solid #334155; }
+    .ic-li { background: #0a66c2; }
+    .ic-wa { background: #16a34a; }
+    .ic-rd { background: #ff4500; }
 
     /* A4 Landscape Proportions: 1060 x 750 */
     .certificate {
@@ -836,7 +879,7 @@
 
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* Bottom Build CTA & Unified Footer (No Gumroad) */
+    /* Bottom Build CTA & Unified Footer */
     .bottom-cta-bar {
       width: 100%;
       background: var(--bg-panel);
@@ -969,6 +1012,7 @@
       </a>
       <nav class="nav-links">
         <a href="index.html">Home &amp; Showcase</a>
+        <a href="NaviGo_3D_Manual.html">3D Assembly Manual</a>
         <a href="index.html#downloads">Downloads</a>
         <a href="certificate.html" class="active">Certificate Registry</a>
         <a href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller" target="_blank" rel="noopener">GitHub Repo</a>
@@ -979,7 +1023,7 @@
   <div class="page-wrap">
     <!-- Zero-Telemetry Guarantee -->
     <div class="privacy-banner">
-      <strong>Zero-Telemetry Privacy Guarantee:</strong> NaviGo hardware, drivers, and this portal collect zero background data, use no cookies or analytics, and never log IP addresses. Registration is 100% voluntary, accepts a Maker Alias, and stores only a one-way cryptographic hash of your chip ID.
+      <strong>Zero-Telemetry Privacy Guarantee:</strong> NaviGo hardware, drivers, and this portal collect zero background data, use no cookies or analytics, and never log IP addresses. Registration is voluntary, accepts a Maker Alias, and stores only a one-way cryptographic hash of your chip ID.
     </div>
 
     <!-- Top Activation & Controls -->
@@ -1033,7 +1077,7 @@
       <div id="statusMsg" class="msg-banner"></div>
     </div>
 
-    <!-- Certificate Sheet + Social Share Bar -->
+    <!-- Certificate Sheet + Compact Share Bar -->
     <div class="cert-section">
       <div class="cert-viewport">
         <div class="certificate" id="certificateSheet">
@@ -1149,18 +1193,46 @@
         </div>
       </div>
 
-      <!-- Social Media Share Bar (Only visible on verified certificates) -->
+      <!-- Compact Save & Social Share Bar -->
       <div class="share-bar" id="shareBar">
         <div class="share-title">
           <strong>Share Your Build</strong>
-          <span>Save your certificate as PNG to attach it with your post on social media.</span>
+          <span>Save PNG first to attach your certificate image with your post.</span>
         </div>
-        <div class="share-buttons">
+
+        <div class="share-actions">
           <button type="button" class="btn-primary" id="savePngBtn" onclick="downloadCertificatePng()">Save PNG</button>
-          <button type="button" class="btn-x" onclick="shareOnX()">Share on X</button>
-          <button type="button" class="btn-li" onclick="shareOnLinkedIn()">LinkedIn</button>
-          <button type="button" class="btn-wa" onclick="shareOnWhatsApp()">WhatsApp</button>
-          <button type="button" class="btn-secondary" onclick="copyRedditPost()">Copy Post (Reddit / Discord)</button>
+
+          <div class="social-row">
+            <span class="share-on-label">Share on:</span>
+
+            <!-- Facebook -->
+            <button type="button" class="icon-btn ic-fb" title="Share on Facebook" aria-label="Share on Facebook" onclick="shareOnFacebook()">
+              <svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V22h3.3z"/></svg>
+            </button>
+
+            <!-- X (Twitter) -->
+            <button type="button" class="icon-btn ic-x" title="Share on X" aria-label="Share on X" onclick="shareOnX()">
+              <svg viewBox="0 0 24 24"><path d="M18.2 2.25h3.3l-7.2 8.23 8.5 11.27h-6.6l-5.2-6.8-5.9 6.8H1.8l7.7-8.8L1.3 2.25h6.8l4.7 6.2 5.4-6.2zm-1.2 17.5h1.8L7.1 4.1H5.2l11.8 15.65z"/></svg>
+            </button>
+
+            <!-- LinkedIn -->
+            <button type="button" class="icon-btn ic-li" title="Share on LinkedIn" aria-label="Share on LinkedIn" onclick="shareOnLinkedIn()">
+              <svg viewBox="0 0 24 24"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+            </button>
+
+            <!-- WhatsApp -->
+            <button type="button" class="icon-btn ic-wa" title="Share on WhatsApp" aria-label="Share on WhatsApp" onclick="shareOnWhatsApp()">
+              <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+            </button>
+
+            <!-- Reddit -->
+            <button type="button" class="icon-btn ic-rd" title="Share on Reddit" aria-label="Share on Reddit" onclick="shareOnReddit()">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.8 11.33c.04.21.06.43.06.67 0 2.76-3.22 5-7.2 5s-7.2-2.24-7.2-5c0-.24.02-.46.06-.67-.52-.24-.88-.77-.88-1.38 0-.84.68-1.52 1.52-1.52.41 0 .78.16 1.05.42 1.15-.78 2.68-1.28 4.39-1.34l.93-4.35c.05-.24.28-.39.52-.34l3.07.66c.24-.42.69-.7 1.2-.7.77 0 1.4.63 1.4 1.4s-.63 1.4-1.4 1.4c-.74 0-1.34-.57-1.39-1.3l-2.55-.55-.76 3.56c1.68.07 3.19.57 4.32 1.34.27-.26.64-.42 1.05-.42.84 0 1.52.68 1.52 1.52 0 .61-.36 1.14-.88 1.38zM9.2 13c-.66 0-1.2.54-1.2 1.2s.54 1.2 1.2 1.2 1.2-.54 1.2-1.2-.54-1.2-1.2-1.2zm5.6 0c-.66 0-1.2.54-1.2 1.2s.54 1.2 1.2 1.2 1.2-.54 1.2-1.2-.54-1.2-1.2-1.2zm-5.13 3.92c-.18-.18-.18-.47 0-.65.18-.18.47-.18.65 0 .64.64 1.65.96 2.68.96s2.04-.32 2.68-.96c.18-.18.47-.18.65 0 .18.18.18.47 0 .65-.83.83-2.06 1.23-3.33 1.23s-2.5-.4-3.33-1.23z"/></svg>
+            </button>
+          </div>
+
+          <button type="button" class="btn-secondary" onclick="copySocialPost()">Copy Post</button>
         </div>
       </div>
     </div>
@@ -1195,11 +1267,13 @@
       </table>
     </div>
 
-    <!-- Haven't Built NaviGo Yet + Subtle Support Button (No Gumroad) -->
+    <!-- Haven't Built NaviGo Yet + Subtle Support Button -->
     <div class="bottom-cta-bar">
       <div class="build-invite">
         <strong>Haven't built a NaviGo yet?</strong>
-        <span>Build your own PCB-free 6-DOF 3D controller:</span>
+        <span>Follow the interactive 3D guide or grab the files:</span>
+        <a class="gh-link" href="NaviGo_3D_Manual.html">3D Assembly Manual</a>
+        <span>•</span>
         <a class="gh-link" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller" target="_blank" rel="noopener">
           GitHub Repository &rarr;
         </a>
@@ -1213,6 +1287,7 @@
     <footer class="site-footer">
       <div class="footer-nav">
         <a href="index.html">Home &amp; Showcase</a>
+        <a href="NaviGo_3D_Manual.html">3D Assembly Manual</a>
         <a href="index.html#downloads">Downloads</a>
         <a href="certificate.html">Certificate Registry</a>
         <a href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller" target="_blank" rel="noopener">GitHub</a>
@@ -1350,6 +1425,14 @@
       return { shortX, fullPost, link };
     }
 
+    function shareOnFacebook() {
+      if (!currentCert) return;
+      const { fullPost, link } = buildShareTexts();
+      navigator.clipboard.writeText(fullPost).catch(() => {});
+      setBanner("info", "Post text copied! Paste it (Ctrl+V) on Facebook and attach your saved PNG certificate.");
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`, "_blank", "noopener");
+    }
+
     function shareOnX() {
       if (!currentCert) return;
       const { shortX } = buildShareTexts();
@@ -1360,7 +1443,7 @@
       if (!currentCert) return;
       const { fullPost, link } = buildShareTexts();
       navigator.clipboard.writeText(fullPost).catch(() => {});
-      setBanner("info", "Post text copied to clipboard! Paste it (Ctrl+V) in LinkedIn and attach your saved PNG certificate.");
+      setBanner("info", "Post text copied! Paste it (Ctrl+V) in LinkedIn and attach your saved PNG certificate.");
       window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(link)}`, "_blank", "noopener");
     }
 
@@ -1370,11 +1453,19 @@
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(fullPost)}`, "_blank", "noopener");
     }
 
-    function copyRedditPost() {
+    function shareOnReddit() {
+      if (!currentCert) return;
+      const { fullPost, link } = buildShareTexts();
+      navigator.clipboard.writeText(fullPost).catch(() => {});
+      const title = encodeURIComponent(`Built & silicon-verified my DIY PCB-free 6-DOF 3D CAD Space Mouse (${currentCert.serial})`);
+      window.open(`https://www.reddit.com/submit?url=${encodeURIComponent(link)}&title=${title}`, "_blank", "noopener");
+    }
+
+    function copySocialPost() {
       if (!currentCert) return;
       const { fullPost } = buildShareTexts();
       navigator.clipboard.writeText(fullPost);
-      setBanner("success", "Build post + verification link copied! Ready to paste into r/3Dprinting, r/Fusion360, or Discord along with your PNG certificate.");
+      setBanner("success", "Build post + verification link copied! Ready to paste into Facebook, Reddit, Discord, or any forum along with your PNG certificate.");
     }
 
     async function downloadCertificatePng() {
