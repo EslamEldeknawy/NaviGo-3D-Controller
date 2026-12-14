@@ -702,25 +702,63 @@
       gap: 9px;
     }
 
+    @media (max-width: 500px) {
+      .venue-links { grid-template-columns: 1fr; }
+    }
+
     .venue-btn {
       background: #090d16;
       border: 1px solid #263247;
-      border-radius: 9px;
-      padding: 10px 12px;
+      border-radius: 10px;
+      padding: 11px 13px;
       text-decoration: none;
       color: var(--text-main);
       font-size: 0.8rem;
       font-weight: 600;
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-      transition: border-color 0.15s;
+      align-items: center;
+      gap: 11px;
+      transition: border-color 0.15s, transform 0.14s, background 0.15s;
     }
 
-    .venue-btn:hover { border-color: var(--accent-gold); }
-    .venue-btn span {
+    .venue-btn:hover {
+      border-color: var(--accent-gold);
+      background: #0d1422;
+      transform: translateY(-1px);
+    }
+
+    .venue-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .venue-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .vi-yt  { background: rgba(239, 68, 68, 0.14);  color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .vi-ins { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .vi-dis { background: rgba(99, 102, 241, 0.16); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.35); }
+    .vi-had { background: rgba(212, 175, 55, 0.14); color: #e5c158; border: 1px solid rgba(212, 175, 55, 0.32); }
+    .vi-kit { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+
+    .venue-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .venue-text span {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       color: var(--text-muted);
       font-weight: 400;
     }
@@ -1145,28 +1183,63 @@
         <h3>Videos, Build Guides &amp; Community</h3>
         <div class="venue-links">
           <a class="venue-btn" href="https://youtu.be/Sm0FoQflIkc" target="_blank" rel="noopener">
-            Assembly Video (V2.1)
-            <span>YouTube Full Build Guide</span>
+            <span class="venue-icon vi-yt" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </span>
+            <div class="venue-text">
+              Assembly Video (V2.1)
+              <span>YouTube Full Build Guide</span>
+            </div>
           </a>
+
           <a class="venue-btn" href="https://youtu.be/HrUuJDkjKqE" target="_blank" rel="noopener">
-            8-Platform CAD Demo
-            <span>YouTube Live Showcase</span>
+            <span class="venue-icon vi-yt" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </span>
+            <div class="venue-text">
+              8-Platform CAD Demo
+              <span>YouTube Live Showcase</span>
+            </div>
           </a>
+
           <a class="venue-btn" href="https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/" target="_blank" rel="noopener">
-            Instructables Guide
-            <span>Free STL Files &amp; Steps</span>
+            <span class="venue-icon vi-ins" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </span>
+            <div class="venue-text">
+              Instructables Guide
+              <span>Free STL Files &amp; Steps</span>
+            </div>
           </a>
+
           <a class="venue-btn" href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">
-            Discord Community
-            <span>Support &amp; Beta Testing</span>
+            <span class="venue-icon vi-dis" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+            </span>
+            <div class="venue-text">
+              Discord Community
+              <span>Support &amp; Beta Testing</span>
+            </div>
           </a>
+
           <a class="venue-btn" href="https://hackaday.io/project/207454-navigo-v21-diy-6-dof-3d-navigation-controller" target="_blank" rel="noopener">
-            Hackaday.io Logs
-            <span>Engineering Build Logs</span>
+            <span class="venue-icon vi-had" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.4 1.2 4.5 3 5.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3c1.8-1.2 3-3.3 3-5.7a7 7 0 0 0-7-7zm-2.5 8.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM4 19l4-2m12 2-4-2M4 5l3 2m13-2-3 2"/></svg>
+            </span>
+            <div class="venue-text">
+              Hackaday.io Logs
+              <span>Engineering Build Logs</span>
+            </div>
           </a>
+
           <a class="venue-btn" href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener">
-            DIY Kit / Unit Waitlist
-            <span>Pre-Assembled &amp; Kit Notify</span>
+            <span class="venue-icon vi-kit" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zm-9-2.7L18.2 8.8 12 12.2 5.8 8.8 12 5.3zM5 10.6l6 3.3v5.8l-6-3.3v-5.8zm8 9.1v-5.8l6-3.3v5.8l-6 3.3z"/></svg>
+            </span>
+            <div class="venue-text">
+              DIY Kit / Unit Waitlist
+              <span>Pre-Assembled &amp; Kit Notify</span>
+            </div>
           </a>
         </div>
       </div>
