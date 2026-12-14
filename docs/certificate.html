@@ -199,18 +199,14 @@
     .msg-banner.error { display: block; background: rgba(239, 68, 68, 0.12); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
     .msg-banner.success { display: block; background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
 
-    /* Verified Certificate Section (Hidden until a verified certificate is loaded/issued) */
+    /* Certificate Section (Always visible) */
     .cert-section {
       width: 100%;
       max-width: 1060px;
-      display: none;
+      display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
-    }
-
-    .cert-section.active {
-      display: flex;
     }
 
     .cert-viewport {
@@ -220,18 +216,22 @@
       justify-content: center;
     }
 
-    /* Social Share & Export Bar */
+    /* Social Share Bar (Shown only when a verified certificate is active) */
     .share-bar {
       width: 100%;
       background: var(--bg-panel);
       border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 12px;
       padding: 14px 20px;
-      display: flex;
+      display: none;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .share-bar.active {
+      display: flex;
     }
 
     .share-title {
@@ -670,7 +670,6 @@
         display: none !important;
       }
       .cert-section {
-        display: block !important;
         max-width: none;
       }
       .cert-viewport {
@@ -695,13 +694,13 @@
     <div class="bar-header">
       <div class="bar-title">
         <span>NaviGo Hardware Build Certificate Portal</span>
-        <span id="verifyStatus" class="status-pill">READY TO REGISTER</span>
+        <span id="verifyStatus" class="status-pill">SAMPLE PREVIEW</span>
       </div>
-      <div class="btn-group" id="certActions" style="display: none;">
+      <div class="btn-group">
         <button type="button" class="btn-secondary" onclick="toggleTheme()">Switch Theme (Dark / Print)</button>
-        <button type="button" class="btn-secondary" onclick="copyVerifyLink()">Copy Link</button>
-        <button type="button" class="btn-primary" onclick="window.print()">Download PDF</button>
-        <button type="button" class="btn-secondary" onclick="closeCertificate()">Close</button>
+        <button type="button" class="btn-secondary" id="copyLinkBtn" style="display: none;" onclick="copyVerifyLink()">Copy Verification Link</button>
+        <button type="button" class="btn-primary" onclick="window.print()">Download / Print PDF</button>
+        <button type="button" class="btn-secondary" id="resetPreviewBtn" style="display: none;" onclick="showSamplePreview()">Sample Preview</button>
       </div>
     </div>
 
@@ -727,8 +726,8 @@
     <div id="statusMsg" class="msg-banner"></div>
   </div>
 
-  <!-- Verified Certificate & Share Section (Only shown when a real certificate is active) -->
-  <div class="cert-section" id="certSection">
+  <!-- Certificate Sheet + Social Share Bar -->
+  <div class="cert-section">
     <div class="cert-viewport">
       <div class="certificate" id="certificateSheet">
         <div class="frame-outer">
@@ -758,7 +757,7 @@
               <div class="serial-box">
                 <div class="serial-label">Official Unit Serial</div>
                 <div class="serial-value" id="certSerial">NVG-0001</div>
-                <div class="batch-ribbon" id="certBatch">GENESIS BUILDER • NVG-0001</div>
+                <div class="batch-ribbon" id="certBatch">GENESIS BUILDER • #001–#100</div>
               </div>
             </div>
 
@@ -767,7 +766,7 @@
               <div class="cert-kicker">CRYPTOGRAPHICALLY VERIFIED PROOF-OF-BUILD</div>
               <h1 class="cert-headline">HARDWARE BUILD CERTIFICATE</h1>
               <div class="cert-sub">This certifies that</div>
-              <div class="builder-name" id="certName"></div>
+              <div class="builder-name" id="certName">Your Name Here</div>
               <div class="builder-origin" id="certOrigin">GLOBAL MAKER COMMUNITY</div>
               <p class="cert-statement">
                 has successfully assembled, calibrated, and commissioned an authentic <strong>NaviGo PCB-Free 6-DOF 3D CAD Space Controller</strong>, verified directly through silicon-level challenge-response authentication.
@@ -778,19 +777,19 @@
             <div class="telemetry-grid">
               <div class="tele-card">
                 <div class="tele-label">RP2040 Silicon ID</div>
-                <div class="tele-val" id="certChipId"></div>
+                <div class="tele-val" id="certChipId">E6614103E7385129</div>
               </div>
               <div class="tele-card">
                 <div class="tele-label">Detected IMU Core</div>
-                <div class="tele-val" id="certSensor"></div>
+                <div class="tele-val" id="certSensor">MPU6050 (I2C)</div>
               </div>
               <div class="tele-card">
                 <div class="tele-label">Firmware Build</div>
-                <div class="tele-val" id="certFw"></div>
+                <div class="tele-val" id="certFw">v2.1.1</div>
               </div>
               <div class="tele-card">
                 <div class="tele-label">Commissioned Date</div>
-                <div class="tele-val" id="certDate"></div>
+                <div class="tele-val" id="certDate">2026-12-14</div>
               </div>
             </div>
 
@@ -842,8 +841,8 @@
       </div>
     </div>
 
-    <!-- Social Media Share Bar -->
-    <div class="share-bar">
+    <!-- Social Media Share Bar (Only visible on verified certificates) -->
+    <div class="share-bar" id="shareBar">
       <div class="share-title">
         <strong>Share Your Build</strong>
         <span>Save your certificate as PNG to attach it with your post on social media.</span>
@@ -919,6 +918,35 @@
       document.getElementById("qrShortUrl").textContent = serial;
     }
 
+    function showSamplePreview() {
+      currentCert = null;
+      const nextNum = String(allBuilders.length + 1).padStart(4, "0");
+      const sampleSerial = `NVG-${nextNum}`;
+
+      document.getElementById("certSerial").textContent = sampleSerial;
+      document.getElementById("certBatch").textContent = allBuilders.length < 100
+        ? "GENESIS BUILDER • #001–#100"
+        : "VERIFIED BUILDER BATCH";
+      document.getElementById("certName").textContent = "Your Name Here";
+      document.getElementById("certOrigin").textContent = "GLOBAL MAKER COMMUNITY";
+      document.getElementById("certChipId").textContent = "E6614103E7385129";
+      document.getElementById("certSensor").textContent = "MPU6050 (I2C)";
+      document.getElementById("certFw").textContent = "v2.1.1";
+      document.getElementById("certDate").textContent = new Date().toISOString().slice(0, 10);
+
+      const pill = document.getElementById("verifyStatus");
+      pill.textContent = "SAMPLE PREVIEW";
+      pill.classList.remove("verified");
+
+      document.getElementById("shareBar").classList.remove("active");
+      document.getElementById("copyLinkBtn").style.display = "none";
+      document.getElementById("resetPreviewBtn").style.display = "none";
+      document.getElementById("statusMsg").className = "msg-banner";
+
+      window.history.replaceState({}, "", window.location.pathname);
+      renderQR(sampleSerial);
+    }
+
     function displayCertificate(cert) {
       currentCert = cert;
       document.getElementById("certSerial").textContent = cert.serial;
@@ -938,21 +966,11 @@
       pill.textContent = `VERIFIED • ${cert.serial}`;
       pill.classList.add("verified");
 
-      document.getElementById("certActions").style.display = "flex";
-      document.getElementById("certSection").classList.add("active");
+      document.getElementById("shareBar").classList.add("active");
+      document.getElementById("copyLinkBtn").style.display = "inline-flex";
+      document.getElementById("resetPreviewBtn").style.display = "inline-flex";
 
       renderQR(cert.serial);
-    }
-
-    function closeCertificate() {
-      currentCert = null;
-      document.getElementById("certSection").classList.remove("active");
-      document.getElementById("certActions").style.display = "none";
-      const pill = document.getElementById("verifyStatus");
-      pill.textContent = "READY TO REGISTER";
-      pill.classList.remove("verified");
-      document.getElementById("statusMsg").className = "msg-banner";
-      window.history.replaceState({}, "", window.location.pathname);
     }
 
     function setBanner(type, text) {
@@ -1072,7 +1090,6 @@
     async function loadRegistry() {
       let data = null;
 
-      // 1) جلب القائمة اللحظية من Cloudflare Worker أولاً (بدون تأخير كاش GitHub)
       try {
         const liveRes = await fetch(`${WORKER_URL}/builders`, { cache: "no-store" });
         if (liveRes.ok) {
@@ -1081,7 +1098,6 @@
         }
       } catch (_) {}
 
-      // 2) في حالة تعذر الوصول، استخدم نسخه GitHub كبديل
       if (!data) {
         try {
           const res = await fetch(`${RAW_REGISTRY_URL}?t=${Date.now()}`, { cache: "no-store" });
@@ -1094,23 +1110,23 @@
         }
       }
 
-      if (!data) return;
-      renderRegistryTable(data);
+      if (data) {
+        renderRegistryTable(data);
+      }
 
-      // لا تعرض أي شهادة إلا إذا كان الرابط يحتوي على ?id=NVG-XXXX
       const params = new URLSearchParams(window.location.search);
       const targetId = params.get("id");
-      if (targetId) {
+      if (targetId && data) {
         const found = data.find(x => x.serial.toUpperCase() === targetId.trim().toUpperCase());
         if (found) {
           displayCertificate(found);
           setBanner("success", `Showing verified certificate ${found.serial} issued to ${found.builderName}.`);
         } else {
-          closeCertificate();
+          showSamplePreview();
           setBanner("error", `Certificate ID "${targetId}" was not found in the official registry.`);
         }
       } else {
-        closeCertificate();
+        showSamplePreview();
       }
     }
 
@@ -1246,6 +1262,7 @@
       }
     }
 
+    renderQR("NVG-0001");
     loadRegistry();
   </script>
 </body>
