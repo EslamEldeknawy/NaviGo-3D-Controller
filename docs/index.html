@@ -1275,7 +1275,7 @@
           GitHub &rarr;
         </a>
       </div>
-      <a class="btn-support-mini" href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener">
+      <a class="btn-support-mini" href="https://github.com/sponsors/EslamEldeknawy" target="_blank" rel="noopener">
         &hearts; Support Eslam's Lab
       </a>
     </div>
@@ -1311,7 +1311,7 @@
       }[m]));
     }
 
-    function renderSimpleMarkdown(mdText) {
+ function renderSimpleMarkdown(mdText) {
       if (!mdText || !mdText.trim()) {
         return "<p>See full release notes on GitHub.</p>";
       }
@@ -1329,24 +1329,18 @@
           if (inList) { html += "</ul>"; inList = false; }
           const heading = escapeHtml(line.replace(/^#+\s+/, ""));
           html += `<h4>${heading}</h4>`;
-        } else if (line.startsWith("- ") || line.startsWith("* ")) {
+        } else if (/^[-*]\s+/.test(line)) {
           if (!inList) { html += "<ul>"; inList = true; }
-          let item = escapeHtml(line.slice(2))
-            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-            .replace(/`([^`]+)`/g, "<code>$1</code>");
-          html += `<li>${item}</li>`;
+          const itemText = line.replace(/^[-*]\s+/, "");
+          html += `<li>${renderInline(itemText)}</li>`;
         } else {
           if (inList) { html += "</ul>"; inList = false; }
-          let para = escapeHtml(line)
-            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-            .replace(/`([^`]+)`/g, "<code>$1</code>");
-          html += `<p style="margin-bottom: 6px;">${para}</p>`;
+          html += `<p style="margin-bottom: 6px;">${renderInline(line)}</p>`;
         }
       }
       if (inList) html += "</ul>";
       return html;
     }
-
     // Load supported apps from supported_apps.txt (comma-separated -> dot-separated)
     async function loadSupportedApps() {
       const stripEl = document.getElementById("supportedAppsStrip");
