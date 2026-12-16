@@ -784,17 +784,64 @@
     .bom-list li {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       padding-bottom: 6px;
       border-bottom: 1px solid rgba(30, 41, 59, 0.65);
     }
 
     .bom-list li:last-child { border-bottom: none; }
+
+    .bom-item-info {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bom-item-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .bom-item-link:hover {
+      color: var(--accent-gold);
+      text-decoration: underline;
+    }
+
+    .bom-buy-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 6px;
+      padding: 2px 7px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .bom-buy-link:hover {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--accent-gold);
+      color: #fff;
+    }
+
     .bom-qty {
       font-family: 'JetBrains Mono', monospace;
       color: var(--accent-cyan);
       font-weight: 700;
       flex-shrink: 0;
+    }
+
+    .bom-disclosure {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.45;
     }
 
     .venue-links {
@@ -1271,13 +1318,63 @@
       <div class="eco-card">
         <h3>Hardware Bill of Materials (~$20 Total)</h3>
         <ul class="bom-list">
-          <li><span>Waveshare RP2040-Zero (USB-C)</span><span class="bom-qty">1×</span></li>
-          <li><span>MPU6050 (I2C) or ADXL335 / Supported IMU</span><span class="bom-qty">1×</span></li>
-          <li><span>WS2812B 16-LED Ring (ID ≥ 42mm, OD ≤ 70mm)</span><span class="bom-qty">1×</span></li>
-          <li><span>TTP223 Compact Capacitive Touch Modules</span><span class="bom-qty">3×</span></li>
-          <li><span>2×6 Hole Stripboard Power Rail + 28–30 AWG Wire</span><span class="bom-qty">1×</span></li>
-          <li><span>M3 × 8mm Screws + Translucent Diffuser Sheet</span><span class="bom-qty">16×</span></li>
+          <li>
+            <div class="bom-item-info">
+              <a class="bom-item-link" href="https://s.click.aliexpress.com/e/_c3Foye7n" target="_blank" rel="noopener nofollow sponsored">Waveshare RP2040-Zero (USB-C)</a>
+              <a class="bom-buy-link" href="https://s.click.aliexpress.com/e/_c3Foye7n" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a>
+            </div>
+            <span class="bom-qty">1×</span>
+          </li>
+          <li>
+            <div class="bom-item-info">
+              <a class="bom-item-link" href="https://s.click.aliexpress.com/e/_c4rP6EZx" target="_blank" rel="noopener nofollow sponsored">MPU6050 (I2C) or ADXL335 / Supported IMU</a>
+              <a class="bom-buy-link" href="https://s.click.aliexpress.com/e/_c4rP6EZx" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a>
+            </div>
+            <span class="bom-qty">1×</span>
+          </li>
+          <li>
+            <div class="bom-item-info">
+              <a class="bom-item-link" href="https://s.click.aliexpress.com/e/_c3W2TFY9" target="_blank" rel="noopener nofollow sponsored">WS2812B 16-LED Ring (ID ≥ 42mm, OD ≤ 70mm)</a>
+              <a class="bom-buy-link" href="https://s.click.aliexpress.com/e/_c3W2TFY9" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a>
+            </div>
+            <span class="bom-qty">1×</span>
+          </li>
+          <li>
+            <div class="bom-item-info">
+              <a class="bom-item-link" href="https://s.click.aliexpress.com/e/_c4WOUYpj" target="_blank" rel="noopener nofollow sponsored">TTP223 Compact Capacitive Touch Modules</a>
+              <a class="bom-buy-link" href="https://s.click.aliexpress.com/e/_c4WOUYpj" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a>
+            </div>
+            <span class="bom-qty">3×</span>
+          </li>
+          <li>
+            <div class="bom-item-info">
+              <a class="bom-item-link" href="https://s.click.aliexpress.com/e/_c3atk3mh" target="_blank" rel="noopener nofollow sponsored">2×6 Hole Stripboard Power Rail</a>
+              <a class="bom-buy-link" href="https://s.click.aliexpress.com/e/_c3atk3mh" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a>
+            </div>
+            <span class="bom-qty">1×</span>
+          </li>
+          <li>
+            <div class="bom-item-info">
+              <a class="bom-item-link" href="https://s.click.aliexpress.com/e/_c3qhGXT7" target="_blank" rel="noopener nofollow sponsored">4-Wire RGB Ribbon / 28–30 AWG Wire</a>
+              <a class="bom-buy-link" href="https://s.click.aliexpress.com/e/_c3qhGXT7" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a>
+            </div>
+            <span class="bom-qty">1×</span>
+          </li>
+          <li>
+            <div class="bom-item-info">
+              <a class="bom-item-link" href="https://s.click.aliexpress.com/e/_c3IFz2Yh" target="_blank" rel="noopener nofollow sponsored">M3 × 8mm Screws</a>
+              <a class="bom-buy-link" href="https://s.click.aliexpress.com/e/_c3IFz2Yh" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a>
+            </div>
+            <span class="bom-qty">16×</span>
+          </li>
+          <li>
+            <div class="bom-item-info">
+              <span>Translucent Diffuser Sheet</span>
+            </div>
+            <span class="bom-qty">10cm × 10cm</span>
+          </li>
         </ul>
+        <p class="bom-disclosure">Some links above are AliExpress affiliate links, helping support Eslam's Lab at no extra cost to you.</p>
       </div>
 
       <div class="eco-card">
