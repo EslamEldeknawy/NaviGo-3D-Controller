@@ -3,7 +3,93 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NaviGo v2.1.1 — Interactive 3D Assembly Manual</title>
+<title>Interactive 3D Assembly Manual: NaviGo DIY 3D Mouse</title>
+<meta name="description" content="Interactive 3D assembly and RP2040 wiring manual for the ~$20 NaviGo DIY SpaceMouse alternative. Inspect 9 printed parts, exploded view, and 6-step setup." />
+<link rel="canonical" href="https://eslameldeknawy.github.io/NaviGo-3D-Controller/NaviGo_3D_Manual.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+<meta property="og:title" content="Interactive 3D Assembly Manual: NaviGo DIY 3D Mouse" />
+<meta property="og:description" content="Rotate, explode, and inspect every part and RP2040-Zero 3.3V wire of the ~$20 PCB-free NaviGo DIY SpaceMouse alternative in your browser." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/NaviGo_3D_Manual.html" />
+<meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+<meta property="og:image:alt" content="NaviGo interactive 3D assembly and wiring manual" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Interactive 3D Assembly Manual: NaviGo DIY 3D Mouse" />
+<meta name="twitter:description" content="Interactive 3D exploded view, 6-step assembly checklist, and RP2040-Zero pinout for the ~$20 NaviGo DIY 3D mouse." />
+<meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NaviGo Home",
+          "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Interactive 3D Assembly Manual",
+          "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/NaviGo_3D_Manual.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Interactive 3D Assembly & RP2040 Wiring Manual for NaviGo DIY 3D Mouse",
+      "description": "Step-by-step interactive 3D assembly manual and RP2040-Zero 3.3V wiring pinout for the ~$20 PCB-free NaviGo DIY SpaceMouse alternative.",
+      "estimatedCost": {
+        "@type": "MonetaryAmount",
+        "currency": "USD",
+        "value": "20"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Electronics Prep: Pre-Solder All Modules",
+          "text": "Pre-solder flexible leads to the top TTP223 touch sensor, accelerometer/IMU, 16-LED WS2812B ring, side zoom TTP223 modules, and 2x6 stripboard 3.3V/GND power rail."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Upper Mechanism, Flexure Spring & Accelerometer",
+          "text": "Seat the top TTP223 sensor inside the knob, fasten the PETG flexure spring between the knob and base ring, and mount the IMU sensor on the ADXL bracket."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "LED Diffuser, LED Ring & Upper Stack Assembly",
+          "text": "Install the light diffuser, mount the 16-LED WS2812B ring on its carrier, and fasten the upper body stack with M3 screws."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Final Wiring to Power Rail & RP2040-Zero",
+          "text": "Connect all module VCC pins strictly to RP2040-Zero 3.3V (never 5V), WS2812B DIN to GPIO 0, Zoom touch sensors to GPIO 2 and GPIO 3, Top touch to GPIO 4, and IMU X/SDA and Y/SCL to GPIO 26/27."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Flash Firmware, Test Live & Close Base Bottom",
+          "text": "Plug in USB-C, flash NaviGo.uf2, verify live tilt, touch, and LED ring response, then close the bottom cover with M3 screws."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Stick Top Cap, Tune Hardware & Install Add-ins",
+          "text": "Attach the top knob cap, calibrate offsets in NaviGo Tuner, and install CAD add-ins or MultiCAD Bridge."
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --bg: #0d1017;
@@ -264,6 +350,7 @@
     color: #94a3b8; padding: 6px 11px; border-radius: 8px; font-size: 11px;
     border: 1px solid rgba(255,255,255,0.08); pointer-events: none;
   }
+  .portal-nav-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 </style>
 </head>
 <body>
@@ -319,18 +406,23 @@
           <tr data-filter="touch_left"><td>Zoom OUT (TTP223)</td><td><span class="wire-dot" style="background:#22c55e"></span>I/O (Data)</td><td><span class="gpio-pill">GPIO 2</span></td></tr>
           <tr data-filter="touch_right"><td>Zoom IN (TTP223)</td><td><span class="wire-dot" style="background:#22c55e"></span>I/O (Data)</td><td><span class="gpio-pill">GPIO 3</span></td></tr>
           <tr data-filter="touch_top"><td>Top Touch (TTP223)</td><td><span class="wire-dot" style="background:#22c55e"></span>I/O (Data)</td><td><span class="gpio-pill">GPIO 4</span></td></tr>
-          <tr data-filter="imu"><td>GY-61 / I2C IMU</td><td><span class="wire-dot" style="background:#22c55e"></span>X/SDA ? <span class="wire-dot" style="background:#3b82f6"></span>Y/SCL</td><td><span class="gpio-pill">GPIO 26/27</span></td></tr>
+          <tr data-filter="imu"><td>GY-61 / I2C IMU</td><td><span class="wire-dot" style="background:#22c55e"></span>X/SDA / <span class="wire-dot" style="background:#3b82f6"></span>Y/SCL</td><td><span class="gpio-pill">GPIO 26/27</span></td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="support-box">
-      <a class="support-flip" href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" aria-label="Support NaviGo on Gumroad">
+      <a class="support-flip" href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=3d_manual&amp;utm_campaign=sidebar_support" target="_blank" rel="noopener" aria-label="Support NaviGo on Gumroad">
         <span class="support-flip-inner">
           <span class="support-face support-front">Support Project (Gumroad)</span>
           <span class="support-face support-back">Support Eslam's Lab</span>
         </span>
       </a>
+      <div class="portal-nav-row">
+        <a class="support-link github" href="./">Home</a>
+        <a class="support-link github" href="build.html">Parts</a>
+        <a class="support-link github" href="downloads.html">Downloads</a>
+      </div>
       <a class="support-link github" href="https://github.com/eslameldeknawy/NaviGo-3D-Controller" target="_blank" rel="noopener">GitHub</a>
     </div>
 
@@ -473,7 +565,7 @@ const STEPS = [
       "Analog GY-61 / ADXL335 → XOUT to GPIO 26, YOUT to GPIO 27 (or SDA/SCL for I2C digital IMUs)",
       "Seat the side zoom TTP223 modules inside the base housing walls"
     ],
-    note: "CRITICAL: Every module must run on the regulated 3.3V pin—never connect modules to 5V on the RP2040-Zero."
+    note: "CRITICAL: Every module must run on the regulated 3.3V pin: never connect modules to 5V on the RP2040-Zero."
   },
   {
     badge: "STEP 5 OF 6",
@@ -957,7 +1049,7 @@ loader.load(
     controls.update();
 
     renderStepUI(false);
-    statusPill.textContent = `Loaded ${partNodes.length} components — Click any part to inspect`;
+    statusPill.textContent = `Loaded ${partNodes.length} components: Click any part to inspect`;
   },
   (xhr) => {
     if (xhr.total) {
@@ -965,7 +1057,7 @@ loader.load(
     }
   },
   (err) => {
-    statusPill.textContent = "Failed to load .glb — check browser console";
+    statusPill.textContent = "Failed to load .glb: check browser console";
     console.error(err);
   }
 );
