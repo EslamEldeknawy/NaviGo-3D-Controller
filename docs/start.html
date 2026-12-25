@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where to Start: NaviGo 6-DOF Controller</title>
+  <meta name="description" content="Step-by-step roadmap to build your own NaviGo 6-DOF 3D navigation controller, from downloading the 9 printed parts to flashing firmware and tuning." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .progress-bar-wrap { margin-top: 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .progress-track { flex: 1; min-width: 180px; max-width: 320px; height: 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--brass); transition: width 0.2s ease; }
+    .progress-label { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--text-muted); }
+    .step-check { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--brass); font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+    .step-check:hover { border-color: var(--brass); background: var(--brass-soft); }
+    .step-row.is-done .step-check { background: var(--brass); color: #111214; border-color: var(--brass); }
+    .step-row.is-done .step-body h3 { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+    .step-title-row { display: flex; align-items: center; gap: 9px; }
+    .step-title-row svg { width: 17px; height: 17px; color: var(--brass); flex-shrink: 0; }
+    .step-callout { margin-top: 4px; padding: 9px 12px; border-radius: 8px; background: var(--brass-soft); border: 1px solid rgba(201, 168, 92, 0.35); font-size: 0.84rem; color: var(--text); max-width: 680px; }
+    .choice-head { display: flex; align-items: center; gap: 9px; }
+    .choice-head svg { width: 18px; height: 18px; color: var(--brass); flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Unified Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="navigo-logo.png" alt="NaviGo" onerror="this.style.display='none'" />
+        NaviGo <small>by Eslam's Lab</small>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="start.html" class="active">Start</a>
+        <a href="NaviGo_3D_Manual.html">3D Manual</a>
+        <a href="build.html">Parts</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="certificate.html">Registry</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          Join Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <span class="eyebrow">Builder roadmap</span>
+      <h1>Where to start.</h1>
+      <p class="lead" style="margin-top:12px;">
+        Follow these 10 steps in order to build your NaviGo from scratch, around $20 in electronics and no custom PCB.
+      </p>
+      <div class="progress-bar-wrap"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="progress-label" id="progressLabel">0 / 10 steps checked (click any number to track progress)</span></div>
+    </section>
+
+    <section style="padding-top:20px;">
+      <div class="step-list">
+
+        <div class="step-row" id="step-01">
+          <button type="button" class="step-check" data-step="01" aria-pressed="false" title="Mark step 01 as done">01</button>
+          <div class="step-body">
+            <div class="step-title-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <h3>Get the files</h3>
+            </div>
+            <p>Download the free STL files from Instructables, or grab the complete bundle with extras on Gumroad if you want everything in one package.</p>
+            <div class="step-actions">
+              <a href="https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/" target="_blank" rel="noopener" class="text-link">Free STLs on Instructables &nearr;</a>
+              <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="text-link">Complete bundle on Gumroad &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row" id="step-02">
+          <button type="button" class="step-check" data-step="02" aria-pressed="false" title="Mark step 02 as done">02</button>
+          <div class="step-body">
+            <div class="step-title-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <h3>Print the 9 parts</h3>
+            </div>
+            <p>Slice and print Parts 0 through 7 plus the Diffuser. The flexure spring is designed for PETG so it stays flexible and self-centers smoothly.</p>
+          </div>
+        </div>
+
+        <div class="step-row" id="step-03">
+          <button type="button" class="step-check" data-step="03" aria-pressed="false" title="Mark step 03 as done">03</button>
+          <div class="step-body">
+            <div class="step-title-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <h3>Check or buy the BOM</h3>
+            </div>
+            <p>Total electronics cost is around $20. Check what you already have on your workbench (RP2040-Zero, any of the 8 supported IMUs, 16-LED ring, 3 touch modules, screws, and wires).</p>
+            <div class="step-actions">
+              <a href="build.html" class="text-link">Open full BOM &amp; AliExpress links &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row" id="step-04">
+          <button type="button" class="step-check" data-step="04" aria-pressed="false" title="Mark step 04 as done">04</button>
+          <div class="step-body">
+            <div class="step-title-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <h3>Check assembly order in 3D</h3>
+            </div>
+            <p>Rotate the interactive model to see exactly how every part stacks before you pick up a screwdriver.</p>
+            <div class="step-actions">
+              <a href="NaviGo_3D_Manual.html" class="btn btn-secondary" style="padding:8px 14px;font-size:0.82rem;">Open Interactive 3D Manual &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row" id="step-05">
+          <button type="button" class="step-check" data-step="05" aria-pressed="false" title="Mark step 05 as done">05</button>
+          <div class="step-body">
+            <div class="step-title-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <h3>Follow the wiring and soldering guide</h3>
+            </div>
+            <p>Wire the RP2040-Zero, IMU, 3x TTP223 touch pads, and WS2812B ring over a compact 2x6 stripboard power rail. A standalone interactive soldering guide is planned as a future addition.</p>
+          </div>
+        </div>
+
+        <div class="step-row" id="step-06">
+          <button type="button" class="step-check" data-step="06" aria-pressed="false" title="Mark step 06 as done">06</button>
+          <div class="step-body">
+            <div class="step-title-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              <h3>Assemble parts and electronics</h3>
+            </div>
+            <p>Seat the electronics inside the printed base, route the 4-wire ribbon or 22 AWG wires cleanly so nothing pulls on the flexure spring, and fasten with M3x8mm screws.</p>
+          </div>
+        </div>
+
+        <div class="step-row" id="step-07">
+          <button type="button" class="step-check" data-step="07" aria-pressed="false" title="Mark step 07 as done">07</button>
+          <div class="step-body">
+            <div class="step-title-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              <h3>Stuck on any step? Watch the assembly video</h3>
+            </div>
+            <p>If any mechanical assembly or wiring step feels unclear, use the V2.1 assembly video as a visual reference.</p>
+            <div class="step-actions">
+              <a href="https://youtu.be/Sm0FoQflIkc" target="_blank" rel="noopener" class="text-link">Watch V2.1 Assembly Video &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row" id="step-08">
+          <button type="button" class="step-check" data-step="08" aria-pressed="false" title="Mark step 08 as done">08</button>
+          <div class="step-body">
+            <div class="step-title-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12v6H6z"/><path d="M12 2v7"/><path d="M12 15v7"/><path d="M10 2h4"/></svg>
+              <h3>Connect USB before closing the base, then flash</h3>
+            </div>
+            <p>Plug in USB-C <strong>before</strong> sealing the bottom cover so you can reach the BOOT button if needed. Run the installer and flash the firmware. If auto-flash does not work, hold BOOT, plug in USB, and drag-and-drop <code>NaviGo.uf2</code> manually onto the drive.</p>
+            <div class="step-callout">Plug in USB-C before sealing the bottom cover so you can reach the BOOT button if needed.</div>
+            <div class="step-actions" style="margin-top:10px;">
+              <a href="downloads.html" class="btn btn-primary" style="padding:8px 14px;font-size:0.82rem;">Go to Downloads &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row" id="step-09">
+          <button type="button" class="step-check" data-step="09" aria-pressed="false" title="Mark step 09 as done">09</button>
+          <div class="step-body">
+            <div class="step-title-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15l-3.5-3.5a5 5 0 1 1 7 0L12 15z"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.11"/></svg>
+              <h3>Launch your unit and claim your certificate</h3>
+            </div>
+            <p>Start the Multi-CAD Bridge, test it in your favorite CAD app, then verify your RP2040 hardware over USB to issue your official build certificate.</p>
+            <div class="step-actions">
+              <a href="certificate.html" class="text-link">Issue hardware certificate &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row" id="step-10">
+          <button type="button" class="step-check" data-step="10" aria-pressed="false" title="Mark step 10 as done">10</button>
+          <div class="step-body">
+            <div class="step-title-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              <h3>Dial it in with the Tuner</h3>
+            </div>
+            <p>If the movement does not feel quite right for your hand yet, open the Tuner inside the app and adjust sensitivity, deadzone, and axis direction. Congrats, you built a NaviGo.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="choice-strip" style="margin-top:0;">
+        <div class="choice-box">
+          <div class="choice-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <h3>Need help on a step?</h3>
+          </div>
+          <p>Drop a photo of your wiring or ask about a specific sensor on Discord.</p>
+          <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="text-link">Join Discord &rarr;</a>
+        </div>
+        <div class="choice-box">
+          <div class="choice-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <h3>Rather skip the build?</h3>
+          </div>
+          <p>Pre-assembled units and DIY kits are planned. Join the waitlist to hear first.</p>
+          <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="text-link">Join the waitlist &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unified Footer -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="start.html">Where to Start</a>
+          <a href="build.html">Parts</a>
+          <a href="NaviGo_3D_Manual.html">3D Manual</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="specs.html">Specs</a>
+          <a href="certificate.html">Registry</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Contact Us (Discord)</a>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn-share" id="shareBtn">Share NaviGo</button>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Share Modal -->
+  <div class="share-overlay" id="shareOverlay" aria-hidden="true">
+    <div class="share-modal" role="dialog" aria-labelledby="shareTitle">
+      <div class="share-head">
+        <h3 id="shareTitle">Share NaviGo</h3>
+        <button type="button" class="share-close" id="shareClose" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-soft);">Can't donate right now? Sharing NaviGo helps just as much.</p>
+      <div class="share-grid">
+        <button type="button" id="copyLinkBtn">Copy link</button>
+        <a id="shareX" target="_blank" rel="noopener">Share on X</a>
+        <a id="shareReddit" target="_blank" rel="noopener">Share on Reddit</a>
+        <a id="shareLinkedIn" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <a id="shareWhatsApp" target="_blank" rel="noopener" style="grid-column: span 2;">Share on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "navigo_start_steps_v1";
+    const checkButtons = document.querySelectorAll(".step-check");
+    const progressFill = document.getElementById("progressFill");
+    const progressLabel = document.getElementById("progressLabel");
+
+    function updateProgress(completedIds) {
+      const total = checkButtons.length;
+      const doneCount = completedIds.length;
+      const percent = Math.round((doneCount / total) * 100);
+      if (progressFill) progressFill.style.width = percent + "%";
+      if (progressLabel) progressLabel.textContent = `${doneCount} / ${total} steps completed`;
+    }
+
+    function loadChecklistState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const completedIds = JSON.parse(raw);
+        if (!Array.isArray(completedIds)) return;
+
+        checkButtons.forEach(btn => {
+          const stepId = btn.getAttribute("data-step");
+          const row = btn.closest(".step-row");
+          if (completedIds.includes(stepId)) {
+            if (row) row.classList.add("is-done");
+            btn.setAttribute("aria-pressed", "true");
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>`;
+          }
+        });
+        updateProgress(completedIds);
+      } catch (_) {}
+    }
+
+    function saveChecklistState() {
+      const completedIds = [];
+      checkButtons.forEach(btn => {
+        const stepId = btn.getAttribute("data-step");
+        const row = btn.closest(".step-row");
+        if (row && row.classList.contains("is-done")) {
+          completedIds.push(stepId);
+        }
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(completedIds));
+      } catch (_) {}
+      updateProgress(completedIds);
+    }
+
+    checkButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const row = btn.closest(".step-row");
+        const stepId = btn.getAttribute("data-step");
+        if (!row) return;
+        const isDone = row.classList.toggle("is-done");
+        btn.setAttribute("aria-pressed", isDone ? "true" : "false");
+        if (isDone) {
+          btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>`;
+        } else {
+          btn.textContent = stepId;
+        }
+        saveChecklistState();
+      });
+    });
+
+    loadChecklistState();
+
+    const SITE_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/";
+    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller for CAD, around $20 in electronics (no custom PCB).";
+    const shareOverlay = document.getElementById("shareOverlay");
+    const encUrl = encodeURIComponent(SITE_URL);
+    const encText = encodeURIComponent(SHARE_TEXT);
+    document.getElementById("shareX").href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    document.getElementById("shareReddit").href = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
+    document.getElementById("shareLinkedIn").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+    document.getElementById("shareWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + " " + SITE_URL)}`;
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "NaviGo 6-DOF Controller", text: SHARE_TEXT, url: SITE_URL });
+          return;
+        } catch (_) {}
+      }
+      shareOverlay.classList.add("open");
+      shareOverlay.setAttribute("aria-hidden", "false");
+    });
+
+    function closeShare() {
+      shareOverlay.classList.remove("open");
+      shareOverlay.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("shareClose").addEventListener("click", closeShare);
+    shareOverlay.addEventListener("click", (e) => { if (e.target === shareOverlay) closeShare(); });
+    document.getElementById("copyLinkBtn").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(SITE_URL);
+        e.target.textContent = "Link copied!";
+        setTimeout(() => { e.target.textContent = "Copy link"; }, 1800);
+      } catch (_) {}
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b95b6597484247939c008d704163369b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

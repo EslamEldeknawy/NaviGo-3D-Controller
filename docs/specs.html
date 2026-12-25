@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Specs: NaviGo 6-DOF Controller</title>
+  <meta name="description" content="Hardware architecture, 8 supported IMU sensors, 9 printed parts, USB protocol, and compatibility details for NaviGo." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .os-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .os-label svg {
+      width: 16px;
+      height: 16px;
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Unified Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="navigo-logo.png" alt="NaviGo" onerror="this.style.display='none'" />
+        NaviGo <small>by Eslam's Lab</small>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="start.html">Start</a>
+        <a href="NaviGo_3D_Manual.html">3D Manual</a>
+        <a href="build.html">Parts</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="certificate.html">Registry</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
+          <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          Join Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <span class="eyebrow">Technical reference</span>
+      <h1>Specifications.</h1>
+      <p class="lead" style="margin-top:12px;">
+        Full hardware, firmware, and software compatibility details for builders, reviewers, and CAD power users.
+      </p>
+    </section>
+
+    <section style="padding-top:20px;">
+      <div class="sec-intro">
+        <div>
+          <h2>Hardware &amp; architecture</h2>
+        </div>
+      </div>
+      <div class="apps-ledger">
+        <div class="app-row">
+          <div class="app-cat">Microcontroller</div>
+          <div class="app-items">Waveshare RP2040-Zero (USB-C), composite USB Serial + HID.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Enclosure &amp; Spring</div>
+          <div class="app-items">9 printed parts (Parts 0 to 7 plus Diffuser), PETG flexure spring for self-centering.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Power Distribution</div>
+          <div class="app-items">Point-to-point wiring over a 2x6 hole stripboard rail (3.3V). No custom PCB required.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Touch &amp; Lighting</div>
+          <div class="app-items">3x TTP223 capacitive touch modules + WS2812B 16-LED Ring (ID &ge; 42 mm, OD &le; 70 mm) with 10 cm x 10 cm diffuser sheet.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Estimated Electronics</div>
+          <div class="app-items">Around $20 total (DIY, off-the-shelf modules).</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-intro">
+        <div>
+          <h2>Supported IMU sensors (8 total)</h2>
+          <p>All 8 sensors are auto-detected on boot. Choose whichever one is easiest to source locally.</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Sensor</th>
+              <th class="col-hl">Interface</th>
+              <th>Detection</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ADXL335</td><td class="col-hl">Analog</td><td>Auto-detected on boot</td></tr>
+            <tr><td>MPU6050</td><td class="col-hl">I2C</td><td>Auto-detected on boot</td></tr>
+            <tr><td>MPU6500</td><td class="col-hl">I2C</td><td>Auto-detected on boot</td></tr>
+            <tr><td>MPU9250</td><td class="col-hl">I2C</td><td>Auto-detected on boot</td></tr>
+            <tr><td>ADXL345</td><td class="col-hl">I2C</td><td>Auto-detected on boot</td></tr>
+            <tr><td>LIS3DH</td><td class="col-hl">I2C</td><td>Auto-detected on boot</td></tr>
+            <tr><td>MMA8452Q</td><td class="col-hl">I2C</td><td>Auto-detected on boot</td></tr>
+            <tr><td>BMI160</td><td class="col-hl">I2C</td><td>Auto-detected on boot</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-intro">
+        <div>
+          <h2>Supported operating systems</h2>
+        </div>
+      </div>
+      <div class="apps-ledger">
+        <div class="app-row">
+          <div class="app-cat"><span class="os-label"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55 10.35 4.5v7.05H3V5.55zm8.35-1.18L21 3v8.55h-9.65V4.37zM3 12.55h7.35v7.05L3 18.55v-6zm8.35 0H21V21l-9.65-1.37v-7.08z"/></svg>Windows</span></div>
+          <div class="app-items">Windows 10 / 11 (64-bit). Install_NaviGo.exe installer and portable NaviGo_v2.1.4_Windows.zip.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat"><span class="os-label"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.5c-2.2 0-3.7 1.6-3.7 3.9 0 1 .2 1.9-.3 2.7-.9 1.4-2.5 3.1-2.5 5.8 0 2.5 1.1 4.2 2.6 5.1-.5.4-.8.9-.6 1.4.2.5 1.1.7 2.2.5.8-.1 1.5-.4 2.3-.4s1.5.3 2.3.4c1.1.2 2 0 2.2-.5.2-.5-.1-1-.6-1.4 1.5-.9 2.6-2.6 2.6-5.1 0-2.7-1.6-4.4-2.5-5.8-.5-.8-.3-1.7-.3-2.7 0-2.3-1.5-3.9-3.7-3.9zm-1.2 3.1a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zm2.4 0a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zM12 7.5c.7 0 1.4.3 1.4.7s-.7.8-1.4.8-1.4-.4-1.4-.8.7-.7 1.4-.7zm0 2.8c2 0 3.3 2 3.3 4.6 0 2.3-1.2 3.9-3.3 3.9s-3.3-1.6-3.3-3.9c0-2.6 1.3-4.6 3.3-4.6z"/></svg>Linux</span></div>
+          <div class="app-items">Linux x86_64. NaviGo_Linux_v2.1.4-x86_64.AppImage and NaviGo_Linux_v2.1.4.tar.gz.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat"><span class="os-label"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.1.08 2.2-.54 2.88-1.36z"/></svg>macOS</span></div>
+          <div class="app-items">Apple Silicon and Intel (verified on macOS Monterey with NaviGo V2.0 hardware). NaviGo_macOS_v2.1.4.dmg.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat"><span class="os-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.8"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Firmware (All OS)</span></div>
+          <div class="app-items">NaviGo.uf2 for Waveshare RP2040-Zero, auto-detects all 8 supported IMU sensors on boot.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-intro">
+        <div>
+          <h2>Desktop CAD &amp; 3D software (v2.1.4 Multi-CAD Bridge)</h2>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Application</th>
+              <th class="col-hl">Bridge Mode</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>SOLIDWORKS</td><td class="col-hl">COM Direct</td><td>Verified</td><td>Full 6-DOF control</td></tr>
+            <tr><td>Autodesk Inventor</td><td class="col-hl">COM Direct (InventorAdapter)</td><td>Verified</td><td>Full 6-DOF control</td></tr>
+            <tr><td>AutoCAD</td><td class="col-hl">Native Plugin</td><td>Verified</td><td>Native plugin in payload\AutoCAD</td></tr>
+            <tr><td>Rhino 7 / 8 / 9</td><td class="col-hl">UDP Listener (:19742)</td><td>Verified</td><td>Auto profile switching and presets</td></tr>
+            <tr><td>SolidCraft</td><td class="col-hl">USB HID</td><td>Verified</td><td>Automatic serial release</td></tr>
+            <tr><td>Blender</td><td class="col-hl">Plugin</td><td>Verified</td><td>Automatic serial release</td></tr>
+            <tr><td>FreeCAD</td><td class="col-hl">Workbench / Plugin</td><td>Verified</td><td>Verified on macOS Monterey and Linux</td></tr>
+            <tr><td>Solid Edge</td><td class="col-hl">COM Direct</td><td>Pending testing</td><td>Added in v2.1.4</td></tr>
+            <tr><td>CATIA</td><td class="col-hl">COM Direct</td><td>Pending testing</td><td>Added in v2.1.4</td></tr>
+            <tr><td>Cura / OrcaSlicer</td><td class="col-hl">USB HID</td><td>Pending testing</td><td>Added in v2.1.4</td></tr>
+            <tr><td>Autodesk Fusion 360</td><td class="col-hl">Plugin / Add-in</td><td>Pending testing</td><td>Added in v2.1.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-intro">
+        <div>
+          <h2>Verified WebCAD platforms (10 total)</h2>
+          <p>All 10 WebCAD platforms support Pan, Orbit, and Zoom only (no Roll).</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="col-hl">Platform</th>
+              <th>Navigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td class="col-hl">Onshape</td><td>Pan / Orbit / Zoom</td></tr>
+            <tr><td>2</td><td class="col-hl">Tinkercad</td><td>Pan / Orbit / Zoom</td></tr>
+            <tr><td>3</td><td class="col-hl">SketchUp Web</td><td>Pan / Orbit / Zoom</td></tr>
+            <tr><td>4</td><td class="col-hl">Layerling</td><td>Pan / Orbit / Zoom</td></tr>
+            <tr><td>5</td><td class="col-hl">Kiri:Moto</td><td>Pan / Orbit / Zoom</td></tr>
+            <tr><td>6</td><td class="col-hl">SculptGL</td><td>Pan / Orbit / Zoom</td></tr>
+            <tr><td>7</td><td class="col-hl">OpenJSCAD</td><td>Pan / Orbit / Zoom</td></tr>
+            <tr><td>8</td><td class="col-hl">OpenSCAD Web</td><td>Pan / Orbit / Zoom</td></tr>
+            <tr><td>9</td><td class="col-hl">Online 3D Viewer</td><td>Pan / Orbit / Zoom</td></tr>
+            <tr><td>10</td><td class="col-hl">Three.js Editor</td><td>Pan / Orbit / Zoom</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-intro">
+        <div>
+          <h2>Privacy &amp; verification</h2>
+        </div>
+      </div>
+      <div class="apps-ledger">
+        <div class="app-row">
+          <div class="app-cat">Telemetry</div>
+          <div class="app-items">Zero telemetry. The bridge and firmware run locally over USB.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Certificates</div>
+          <div class="app-items">Optional RP2040 hardware verification via Web Serial API and HMAC signing (<code>NaviGoCert</code>). No email required.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unified Footer -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="start.html">Where to Start</a>
+          <a href="build.html">Parts</a>
+          <a href="NaviGo_3D_Manual.html">3D Manual</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="specs.html">Specs</a>
+          <a href="certificate.html">Registry</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Contact Us (Discord)</a>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn-share" id="shareBtn">Share NaviGo</button>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Share Modal -->
+  <div class="share-overlay" id="shareOverlay" aria-hidden="true">
+    <div class="share-modal" role="dialog" aria-labelledby="shareTitle">
+      <div class="share-head">
+        <h3 id="shareTitle">Share NaviGo</h3>
+        <button type="button" class="share-close" id="shareClose" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-soft);">Can't donate right now? Sharing NaviGo helps just as much.</p>
+      <div class="share-grid">
+        <button type="button" id="copyLinkBtn">Copy link</button>
+        <a id="shareX" target="_blank" rel="noopener">Share on X</a>
+        <a id="shareReddit" target="_blank" rel="noopener">Share on Reddit</a>
+        <a id="shareLinkedIn" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <a id="shareWhatsApp" target="_blank" rel="noopener" style="grid-column: span 2;">Share on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SITE_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/";
+    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller for CAD, around $20 in electronics (no custom PCB).";
+    const shareOverlay = document.getElementById("shareOverlay");
+    const encUrl = encodeURIComponent(SITE_URL);
+    const encText = encodeURIComponent(SHARE_TEXT);
+    document.getElementById("shareX").href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    document.getElementById("shareReddit").href = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
+    document.getElementById("shareLinkedIn").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+    document.getElementById("shareWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + " " + SITE_URL)}`;
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: "NaviGo 6-DOF Controller", text: SHARE_TEXT, url: SITE_URL }); return; } catch (_) {}
+      }
+      shareOverlay.classList.add("open");
+      shareOverlay.setAttribute("aria-hidden", "false");
+    });
+    function closeShare() { shareOverlay.classList.remove("open"); shareOverlay.setAttribute("aria-hidden", "true"); }
+    document.getElementById("shareClose").addEventListener("click", closeShare);
+    shareOverlay.addEventListener("click", (e) => { if (e.target === shareOverlay) closeShare(); });
+    document.getElementById("copyLinkBtn").addEventListener("click", async (e) => {
+      try { await navigator.clipboard.writeText(SITE_URL); e.target.textContent = "Link copied!"; setTimeout(() => { e.target.textContent = "Copy link"; }, 1800); } catch (_) {}
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b95b6597484247939c008d704163369b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

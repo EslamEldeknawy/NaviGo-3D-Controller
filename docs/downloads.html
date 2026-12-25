@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downloads: NaviGo 6-DOF Controller</title>
+  <meta name="description" content="Download NaviGo firmware (.uf2) and desktop Multi-CAD Bridge installers for Windows, Linux, and macOS." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Release Summary Strip */
+    .release-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 22px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .strip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .strip-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+
+    /* Download Cards Grid */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 740px) {
+      .dl-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.18s, transform 0.18s, background 0.18s;
+      position: relative;
+    }
+
+    .dl-card:hover {
+      border-color: var(--line-strong);
+      background: #16191e;
+    }
+
+    .dl-card.is-recommended {
+      border-color: rgba(201, 168, 92, 0.55);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+    }
+
+    .dl-card.is-firmware {
+      border-style: dashed;
+      border-color: rgba(201, 168, 92, 0.3);
+    }
+
+    .dl-card.is-firmware:hover {
+      border-color: rgba(201, 168, 92, 0.55);
+    }
+
+    .dl-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dl-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .os-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--surface-deep);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .dl-card.is-recommended .os-icon,
+    .dl-card.is-firmware .os-icon {
+      color: var(--brass);
+      border-color: rgba(201, 168, 92, 0.35);
+      background: var(--brass-soft);
+    }
+
+    .os-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .dl-title-group h3 {
+      font-size: 1.06rem;
+      line-height: 1.25;
+    }
+
+    .dl-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .dl-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      color: var(--text-muted);
+      background: var(--surface-deep);
+    }
+
+    .dl-badge.brass {
+      color: var(--brass);
+      border-color: rgba(201, 168, 92, 0.4);
+      background: var(--brass-soft);
+    }
+
+    .dl-files {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--surface-deep);
+      border: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+    }
+
+    .file-name {
+      color: var(--text-soft);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-size {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .dl-desc {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    .dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dl-actions .btn {
+      flex: 1 1 auto;
+      padding: 10px 15px;
+    }
+
+    /* Copyable Hash & Command Box */
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      background: var(--surface-deep);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .copy-val {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--brass);
+      color: var(--brass);
+    }
+
+    .copy-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .dl-footer-bar {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .dl-footer-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dl-footer-bar svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Supported Apps Visual Board */
+    .apps-board {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .apps-group {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .apps-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .apps-group-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brass);
+    }
+
+    .apps-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .app-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--surface-deep);
+      border: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    .app-pill small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .app-pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: var(--text-soft);
+      background: var(--surface-deep);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      display: none;
+    }
+
+    .app-pre.visible {
+      display: block;
+    }
+
+    .toggle-raw-btn {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--text-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .toggle-raw-btn:hover {
+      color: var(--text);
+      border-color: var(--brass);
+    }
+
+    /* Accordion Title with Icon */
+    .note-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .note-title svg {
+      width: 17px;
+      height: 17px;
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Unified Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="navigo-logo.png" alt="NaviGo" onerror="this.style.display='none'" />
+        NaviGo <small>by Eslam's Lab</small>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="start.html">Start</a>
+        <a href="NaviGo_3D_Manual.html">3D Manual</a>
+        <a href="build.html">Parts</a>
+        <a href="downloads.html" class="active">Downloads</a>
+        <a href="certificate.html">Registry</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          Join Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <span class="eyebrow" id="releaseTag">Latest release: v2.1.4</span>
+      <h1>Downloads.</h1>
+      <p class="lead" style="margin-top:12px;">
+        Free firmware and Multi-CAD Bridge installers synced with GitHub Releases. Runs locally on your machine with zero telemetry.
+      </p>
+
+      <div class="release-strip">
+        <span class="strip-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          Zero telemetry · Local USB
+        </span>
+        <span class="strip-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          Auto-detects 8 IMU sensors
+        </span>
+        <span class="strip-item" id="releaseDateWrap" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span id="releaseDate">Synced from GitHub</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Download Cards -->
+    <section style="padding-top:24px;">
+      <div class="dl-grid">
+
+        <!-- Windows Card -->
+        <article class="dl-card" id="cardWindows" data-os="windows">
+          <div>
+            <div class="dl-head">
+              <div class="dl-brand">
+                <div class="os-icon" aria-hidden="true">
+                  <!-- Windows Logo SVG -->
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 5.55 10.35 4.5v7.05H3V5.55zm8.35-1.18L21 3v8.55h-9.65V4.37zM3 12.55h7.35v7.05L3 18.55v-6zm8.35 0H21V21l-9.65-1.37v-7.08z"/>
+                  </svg>
+                </div>
+                <div class="dl-title-group">
+                  <h3>Windows</h3>
+                  <p class="dl-sub">Windows 10 / 11 (64-bit)</p>
+                </div>
+              </div>
+              <span class="dl-badge" id="badgeWindows">Desktop</span>
+            </div>
+
+            <div class="dl-files" style="margin-top:16px;">
+              <div class="file-row">
+                <span class="file-name" id="winExeName">Install_NaviGo.exe</span>
+                <span class="file-size" id="winExeSize">51 MB</span>
+              </div>
+              <div class="file-row">
+                <span class="file-name" id="winZipName">NaviGo_v2.1.4_Windows.zip</span>
+                <span class="file-size" id="winZipSize">51 MB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dl-actions">
+            <a id="winExeLink" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" target="_blank" rel="noopener" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Installer (.exe)
+            </a>
+            <a id="winZipLink" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+              Portable (.zip)
+            </a>
+          </div>
+        </article>
+
+        <!-- Linux Card -->
+        <article class="dl-card" id="cardLinux" data-os="linux">
+          <div>
+            <div class="dl-head">
+              <div class="dl-brand">
+                <div class="os-icon" aria-hidden="true">
+                  <!-- Linux Tux Silhouette SVG -->
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2.5c-2.2 0-3.7 1.6-3.7 3.9 0 1 .2 1.9-.3 2.7-.9 1.4-2.5 3.1-2.5 5.8 0 2.5 1.1 4.2 2.6 5.1-.5.4-.8.9-.6 1.4.2.5 1.1.7 2.2.5.8-.1 1.5-.4 2.3-.4s1.5.3 2.3.4c1.1.2 2 0 2.2-.5.2-.5-.1-1-.6-1.4 1.5-.9 2.6-2.6 2.6-5.1 0-2.7-1.6-4.4-2.5-5.8-.5-.8-.3-1.7-.3-2.7 0-2.3-1.5-3.9-3.7-3.9zm-1.2 3.1a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zm2.4 0a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zM12 7.5c.7 0 1.4.3 1.4.7s-.7.8-1.4.8-1.4-.4-1.4-.8.7-.7 1.4-.7zm0 2.8c2 0 3.3 2 3.3 4.6 0 2.3-1.2 3.9-3.3 3.9s-3.3-1.6-3.3-3.9c0-2.6 1.3-4.6 3.3-4.6z"/>
+                  </svg>
+                </div>
+                <div class="dl-title-group">
+                  <h3>Linux</h3>
+                  <p class="dl-sub">x86_64 · AppImage &amp; Archive</p>
+                </div>
+              </div>
+              <span class="dl-badge" id="badgeLinux">Desktop</span>
+            </div>
+
+            <div class="dl-files" style="margin-top:16px;">
+              <div class="file-row">
+                <span class="file-name" id="linAppName">NaviGo_Linux_v2.1.4-x86_64.AppImage</span>
+                <span class="file-size" id="linAppSize">24 MB</span>
+              </div>
+              <div class="file-row">
+                <span class="file-name" id="linTarName">NaviGo_Linux_v2.1.4.tar.gz</span>
+                <span class="file-size" id="linTarSize">12 MB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dl-actions">
+            <a id="linAppLink" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" target="_blank" rel="noopener" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              AppImage
+            </a>
+            <a id="linTarLink" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+              Archive (.tar.gz)
+            </a>
+          </div>
+        </article>
+
+        <!-- macOS Card -->
+        <article class="dl-card" id="cardMac" data-os="macos">
+          <div>
+            <div class="dl-head">
+              <div class="dl-brand">
+                <div class="os-icon" aria-hidden="true">
+                  <!-- Apple / macOS Logo SVG -->
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.1.08 2.2-.54 2.88-1.36z"/>
+                  </svg>
+                </div>
+                <div class="dl-title-group">
+                  <h3>macOS</h3>
+                  <p class="dl-sub">Apple Silicon &amp; Intel · Verified on Monterey</p>
+                </div>
+              </div>
+              <span class="dl-badge" id="badgeMac">Desktop</span>
+            </div>
+
+            <div class="dl-files" style="margin-top:16px;">
+              <div class="file-row">
+                <span class="file-name" id="macDmgName">NaviGo_macOS_v2.1.4.dmg</span>
+                <span class="file-size" id="macDmgSize">29 MB</span>
+              </div>
+            </div>
+
+            <div class="copy-box" style="margin-top:10px;" title="SHA-256 Checksum">
+              <span class="copy-val">SHA-256: <span id="macSha">3eb121e26741c1da04dca50117faa343788a65f0400e342ebcaf9ade3fbb3322</span></span>
+              <button type="button" class="copy-btn" data-copy="3eb121e26741c1da04dca50117faa343788a65f0400e342ebcaf9ade3fbb3322">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dl-actions">
+            <a id="macDmgLink" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" target="_blank" rel="noopener" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download (.dmg)
+            </a>
+            <a href="#gatekeeperNote" class="btn btn-secondary" onclick="document.getElementById('gatekeeperDetails').open=true;">
+              Gatekeeper help
+            </a>
+          </div>
+        </article>
+
+        <!-- RP2040-Zero Firmware Card -->
+        <article class="dl-card is-firmware" id="cardFirmware">
+          <div>
+            <div class="dl-head">
+              <div class="dl-brand">
+                <div class="os-icon" aria-hidden="true">
+                  <!-- Microcontroller / Chip SVG -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="6" width="12" height="12" rx="2"/>
+                    <rect x="9.5" y="9.5" width="5" height="5" rx="0.8"/>
+                    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+                  </svg>
+                </div>
+                <div class="dl-title-group">
+                  <h3>RP2040-Zero Firmware</h3>
+                  <p class="dl-sub">Manual drag-and-drop fallback</p>
+                </div>
+              </div>
+              <span class="dl-badge brass">Hardware</span>
+            </div>
+
+            <div class="dl-files" style="margin-top:16px;">
+              <div class="file-row">
+                <span class="file-name" id="fwUf2Name">NaviGo.uf2</span>
+                <span class="file-size" id="fwUf2Size">210 KB</span>
+              </div>
+            </div>
+
+            <p class="dl-desc" style="margin-top:10px;">
+              Hold <code>BOOT</code>, plug in USB-C, and drop <code>NaviGo.uf2</code> onto the drive if auto-flash does not run. Auto-detects all 8 IMUs on boot.
+            </p>
+          </div>
+
+          <div class="dl-actions">
+            <a id="fwUf2Link" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" target="_blank" rel="noopener" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download (.uf2)
+            </a>
+            <a href="start.html" class="btn btn-secondary">Flashing guide &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="dl-footer-bar">
+        <span>Need an older version or full release assets?</span>
+        <a id="allReleasesLink" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases" target="_blank" rel="noopener" class="text-link">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Browse all GitHub Releases &nearr;
+        </a>
+      </div>
+    </section>
+
+    <!-- Supported Apps List -->
+    <section id="supported">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Supported software</span>
+          <h2>Multi-CAD Bridge &amp; WebCAD</h2>
+          <p>Loaded live from <code>supported_apps.txt</code> in the repository, with verified fallback data.</p>
+        </div>
+        <button type="button" class="toggle-raw-btn" id="toggleRawBtn">View raw .txt</button>
+      </div>
+
+      <div class="apps-board" id="supportedAppsBoard"></div>
+      <pre class="app-pre" id="supportedAppsPre">Loading supported_apps.txt...</pre>
+    </section>
+
+    <!-- Changelog & Known Issues -->
+    <section id="notes">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Release details</span>
+          <h2>Changelog &amp; setup notes</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" id="gatekeeperDetails">
+          <summary id="gatekeeperNote">
+            <span class="note-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              macOS Gatekeeper note
+            </span>
+          </summary>
+          <div class="faq-body">
+            <p>Because the <code>.dmg</code> is not signed with a paid Apple Developer certificate, macOS may show an unidentified developer prompt on first launch. Right-click the app and choose <strong>Open</strong>, or clear the quarantine flag in Terminal:</p>
+            <div class="copy-box" style="margin-top:10px;">
+              <span class="copy-val">xattr -cr "/Applications/NaviGo MultiCAD Bridge.app"</span>
+              <button type="button" class="copy-btn" data-copy='xattr -cr "/Applications/NaviGo MultiCAD Bridge.app"'>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="note-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+              SolidCraft &amp; Blender serial release
+            </span>
+          </summary>
+          <div class="faq-body">
+            <p>Both SolidCraft (USB HID) and Blender (Plugin) work with automatic serial release so you do not have to manually close the bridge before switching apps.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="note-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span id="changelogSummaryTitle">v2.1.4 Changelog summary</span>
+            </span>
+          </summary>
+          <div class="faq-body">
+            <div id="changelogText">
+              <p>Added Multi-CAD Bridge support for Solid Edge, CATIA, Cura, OrcaSlicer, and Fusion 360 (pending final testing). Verified FreeCAD on macOS Monterey with NaviGo V2.0 hardware and on Linux. Updated macOS packaging to NaviGo_macOS_v2.1.4.dmg.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="note-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Known issues
+            </span>
+          </summary>
+          <div class="faq-body">
+            <p>WebCAD platforms support Pan, Orbit, and Zoom only (no Roll). Solid Edge, CATIA, Cura / OrcaSlicer, and Fusion 360 entries in v2.1.4 are pending final hardware verification.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Unified Footer -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="start.html">Where to Start</a>
+          <a href="build.html">Parts</a>
+          <a href="NaviGo_3D_Manual.html">3D Manual</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="specs.html">Specs</a>
+          <a href="certificate.html">Registry</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Contact Us (Discord)</a>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn-share" id="shareBtn">Share NaviGo</button>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Share Modal -->
+  <div class="share-overlay" id="shareOverlay" aria-hidden="true">
+    <div class="share-modal" role="dialog" aria-labelledby="shareTitle">
+      <div class="share-head">
+        <h3 id="shareTitle">Share NaviGo</h3>
+        <button type="button" class="share-close" id="shareClose" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-soft);">Can't donate right now? Sharing NaviGo helps just as much.</p>
+      <div class="share-grid">
+        <button type="button" id="copyLinkBtn">Copy link</button>
+        <a id="shareX" target="_blank" rel="noopener">Share on X</a>
+        <a id="shareReddit" target="_blank" rel="noopener">Share on Reddit</a>
+        <a id="shareLinkedIn" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <a id="shareWhatsApp" target="_blank" rel="noopener" style="grid-column: span 2;">Share on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RELEASES_API = "https://api.github.com/repos/EslamEldeknawy/NaviGo-3D-Controller/releases?per_page=3";
+    const FALLBACK_APPS = [
+      "Desktop CAD & 3D (Verified):",
+      "- SOLIDWORKS (COM Direct)",
+      "- Autodesk Inventor (COM Direct via InventorAdapter)",
+      "- AutoCAD (Native Plugin)",
+      "- Rhino 7 / 8 / 9 (UDP Listener :19742)",
+      "- SolidCraft (USB HID)",
+      "- Blender (Plugin)",
+      "- FreeCAD (Workbench / Plugin)",
+      "",
+      "Added in v2.1.4 (Pending final testing):",
+      "- Solid Edge (COM Direct)",
+      "- CATIA (COM Direct)",
+      "- Cura / OrcaSlicer (USB HID)",
+      "- Autodesk Fusion 360 (Plugin / Add-in)",
+      "",
+      "WebCAD (10 Verified, Pan / Orbit / Zoom only, no Roll):",
+      "- Onshape, Tinkercad, SketchUp Web, Layerling, Kiri:Moto",
+      "- SculptGL, OpenJSCAD, OpenSCAD Web, Online 3D Viewer, Three.js Editor"
+    ].join("\n");
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function formatSize(bytes) {
+      if (!bytes || typeof bytes !== "number") return "";
+      if (bytes >= 1024 * 1024) return `${Math.round(bytes / (1024 * 1024))} MB`;
+      return `${Math.round(bytes / 1024)} KB`;
+    }
+
+    // Highlight the visitor's OS automatically
+    function detectUserOS() {
+      const ua = (navigator.userAgent || "").toLowerCase();
+      const plat = (navigator.platform || "").toLowerCase();
+      let match = null;
+      if (plat.includes("win") || ua.includes("windows")) match = "windows";
+      else if (plat.includes("mac") || ua.includes("macintosh")) match = "macos";
+      else if (plat.includes("linux") || ua.includes("linux")) match = "linux";
+
+      const map = {
+        windows: { card: "cardWindows", badge: "badgeWindows" },
+        linux:   { card: "cardLinux",   badge: "badgeLinux" },
+        macos:   { card: "cardMac",     badge: "badgeMac" }
+      };
+      if (match && map[match]) {
+        const card = document.getElementById(map[match].card);
+        const badge = document.getElementById(map[match].badge);
+        if (card) card.classList.add("is-recommended");
+        if (badge) {
+          badge.textContent = "Your OS";
+          badge.classList.add("brass");
+        }
+      }
+    }
+
+    function renderSimpleMarkdown(md) {
+      const clean = md.replace(/\u2014/g, ": ");
+      const lines = clean.split(/\r?\n/);
+      const html = [];
+      let inList = false;
+
+      const formatInline = (txt) => escapeHtml(txt)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+      for (let raw of lines) {
+        let line = raw.trim();
+        if (!line) {
+          if (inList) { html.push("</ul>"); inList = false; }
+          continue;
+        }
+        if (/^---+$/.test(line)) {
+          if (inList) { html.push("</ul>"); inList = false; }
+          html.push('<hr style="border:0;border-top:1px solid var(--line);margin:12px 0;">');
+          continue;
+        }
+
+        if (/^###\s+/.test(line)) {
+          if (inList) { html.push("</ul>"); inList = false; }
+          html.push(`<h4 style="margin:14px 0 6px;color:var(--text);font-size:0.9rem;">${formatInline(line.replace(/^###\s+/, ""))}</h4>`);
+        } else if (/^##\s+/.test(line)) {
+          if (inList) { html.push("</ul>"); inList = false; }
+          html.push(`<h3 style="margin:16px 0 6px;color:var(--text);font-size:0.96rem;">${formatInline(line.replace(/^##\s+/, ""))}</h3>`);
+        } else if (/^#\s+/.test(line)) {
+          if (inList) { html.push("</ul>"); inList = false; }
+          html.push(`<h3 style="margin:6px 0 8px;color:var(--text);font-size:1rem;">${formatInline(line.replace(/^#\s+/, ""))}</h3>`);
+        } else if (/^[-*]\s+/.test(line)) {
+          if (!inList) { html.push('<ul style="margin:6px 0 10px 18px;">'); inList = true; }
+          html.push(`<li style="margin-bottom:4px;">${formatInline(line.replace(/^[-*]\s+/, ""))}</li>`);
+        } else {
+          if (inList) { html.push("</ul>"); inList = false; }
+          html.push(`<p style="margin-bottom:8px;">${formatInline(line)}</p>`);
+        }
+      }
+      if (inList) html.push("</ul>");
+      return html.join("");
+    }
+
+    // Parse supported_apps.txt into clean visual category groups
+    function renderSupportedAppsBoard(text) {
+      const board = document.getElementById("supportedAppsBoard");
+      const lines = text.split(/\r?\n/);
+      const groups = [];
+      let current = null;
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) continue;
+
+        const isHeading = /^#{1,3}\s+/.test(line) || (!/^[-*]/.test(line) && line.endsWith(":"));
+        if (isHeading) {
+          current = {
+            title: line.replace(/^#{1,3}\s+/, "").replace(/:$/, "").trim(),
+            items: []
+          };
+          groups.push(current);
+          continue;
+        }
+
+        if (!current) {
+          current = { title: "Supported Applications", items: [] };
+          groups.push(current);
+        }
+
+        const cleaned = line.replace(/^[-*]\s+/, "").trim();
+        if (cleaned.includes(",") && !cleaned.includes("(")) {
+          cleaned.split(",").map(s => s.trim()).filter(Boolean).forEach(name => {
+            current.items.push({ name, meta: "" });
+          });
+        } else {
+          const m = cleaned.match(/^(.+?)\s*\((.+)\)$/);
+          if (m) {
+            current.items.push({ name: m[1].trim(), meta: m[2].trim() });
+          } else {
+            current.items.push({ name: cleaned, meta: "" });
+          }
+        }
+      }
+
+      if (!groups.length) {
+        board.style.display = "none";
+        document.getElementById("supportedAppsPre").classList.add("visible");
+        return;
+      }
+
+      board.innerHTML = groups.map(g => `
+        <div class="apps-group">
+          <div class="apps-group-head">
+            <span class="apps-group-title">${escapeHtml(g.title)}</span>
+            <span class="dl-badge">${g.items.length}</span>
+          </div>
+          <div class="apps-pills">
+            ${g.items.map(it => `
+              <span class="app-pill">
+                <span>${escapeHtml(it.name)}</span>
+                ${it.meta ? `<small>${escapeHtml(it.meta)}</small>` : ""}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function loadLatestRelease() {
+      try {
+        const res = await fetch(RELEASES_API, { cache: "no-store" });
+        if (!res.ok) return;
+        const releases = await res.json();
+        if (!Array.isArray(releases) || !releases.length) return;
+        const latest = releases[0];
+
+        if (latest.tag_name) {
+          document.getElementById("releaseTag").textContent = `Latest release: ${latest.tag_name}`;
+          document.getElementById("changelogSummaryTitle").textContent = `${latest.tag_name} Changelog summary`;
+        }
+
+        if (latest.published_at) {
+          const d = new Date(latest.published_at);
+          if (!isNaN(d.getTime())) {
+            document.getElementById("releaseDate").textContent = `Released ${d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}`;
+            document.getElementById("releaseDateWrap").style.display = "inline-flex";
+          }
+        }
+
+        const assets = latest.assets || [];
+        const pick = (fn) => assets.find(a => fn((a.name || "").toLowerCase()));
+        const bindAsset = (asset, linkId, nameId, sizeId) => {
+          if (!asset) return;
+          if (linkId) document.getElementById(linkId).href = asset.browser_download_url;
+          if (nameId && asset.name) document.getElementById(nameId).textContent = asset.name;
+          if (sizeId && asset.size) document.getElementById(sizeId).textContent = formatSize(asset.size);
+        };
+
+        bindAsset(pick(n => n.endsWith(".exe")), "winExeLink", "winExeName", "winExeSize");
+        bindAsset(pick(n => n.includes("windows") && n.endsWith(".zip")), "winZipLink", "winZipName", "winZipSize");
+        bindAsset(pick(n => n.endsWith(".appimage")), "linAppLink", "linAppName", "linAppSize");
+        bindAsset(pick(n => n.includes("linux") && n.endsWith(".tar.gz")), "linTarLink", "linTarName", "linTarSize");
+        bindAsset(pick(n => n.endsWith(".dmg")), "macDmgLink", "macDmgName", "macDmgSize");
+        bindAsset(pick(n => n.endsWith(".uf2")), "fwUf2Link", "fwUf2Name", "fwUf2Size");
+
+        if (latest.body) {
+          document.getElementById("changelogText").innerHTML = renderSimpleMarkdown(latest.body);
+        }
+      } catch (_) {}
+    }
+
+    async function loadSupportedApps() {
+      const pre = document.getElementById("supportedAppsPre");
+      let text = FALLBACK_APPS;
+      try {
+        const res = await fetch("supported_apps.txt", { cache: "no-store" });
+        if (res.ok) {
+          const loaded = (await res.text()).trim();
+          if (loaded) text = loaded;
+        }
+      } catch (_) {}
+      pre.textContent = text;
+      renderSupportedAppsBoard(text);
+    }
+
+    // Toggle raw supported_apps.txt view
+    document.getElementById("toggleRawBtn").addEventListener("click", (e) => {
+      const pre = document.getElementById("supportedAppsPre");
+      const board = document.getElementById("supportedAppsBoard");
+      const showingRaw = pre.classList.toggle("visible");
+      board.style.display = showingRaw ? "none" : "flex";
+      e.target.textContent = showingRaw ? "View grouped" : "View raw .txt";
+    });
+
+    // Generic one-click copy buttons (SHA-256 & Gatekeeper command)
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const val = btn.dataset.copy;
+        const label = btn.querySelector("span");
+        try {
+          await navigator.clipboard.writeText(val);
+          if (label) {
+            label.textContent = "Copied!";
+            setTimeout(() => { label.textContent = "Copy"; }, 1600);
+          }
+        } catch (_) {}
+      });
+    });
+
+    detectUserOS();
+    loadLatestRelease();
+    loadSupportedApps();
+
+    // Share modal
+    const SITE_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/";
+    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller for CAD, around $20 in electronics (no custom PCB).";
+    const shareOverlay = document.getElementById("shareOverlay");
+    const encUrl = encodeURIComponent(SITE_URL);
+    const encText = encodeURIComponent(SHARE_TEXT);
+    document.getElementById("shareX").href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    document.getElementById("shareReddit").href = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
+    document.getElementById("shareLinkedIn").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+    document.getElementById("shareWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + " " + SITE_URL)}`;
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: "NaviGo 6-DOF Controller", text: SHARE_TEXT, url: SITE_URL }); return; } catch (_) {}
+      }
+      shareOverlay.classList.add("open");
+      shareOverlay.setAttribute("aria-hidden", "false");
+    });
+    function closeShare() { shareOverlay.classList.remove("open"); shareOverlay.setAttribute("aria-hidden", "true"); }
+    document.getElementById("shareClose").addEventListener("click", closeShare);
+    shareOverlay.addEventListener("click", (e) => { if (e.target === shareOverlay) closeShare(); });
+    document.getElementById("copyLinkBtn").addEventListener("click", async (e) => {
+      try { await navigator.clipboard.writeText(SITE_URL); e.target.textContent = "Link copied!"; setTimeout(() => { e.target.textContent = "Copy link"; }, 1800); } catch (_) {}
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b95b6597484247939c008d704163369b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NaviGo The $20 PCB-Free 6-DOF Controller for CAD & 3D</title>
-  <meta name="description" content="A 6-DOF 3D CAD controller you can build for ~$20 in off-the-shelf parts. No custom PCB, no coding. Powered by RP2040-Zero with desktop CAD & WebCAD support. Pre-assembled units & kits coming soon." />
-  <meta property="og:title" content="NaviGo   The $20 PCB-Free 6-DOF Controller for CAD & 3D" />
-  <meta property="og:description" content="Tilt the cap, orbit the model. Built with 8 printed parts, an RP2040-Zero, and zero custom PCBs. By Eslam's Lab." />
+  <title>NaviGo: DIY 6-DOF 3D Navigation Controller</title>
+  <meta name="description" content="DIY 3D navigation controller for CAD, around $20 in electronics. 9 printed parts, 8 auto-detected IMU sensors, desktop CAD and 10 verified WebCAD platforms." />
+  <meta property="og:title" content="NaviGo: Tilt the cap. Orbit the model." />
+  <meta property="og:description" content="DIY 3D navigation controller for CAD, around $20 in electronics. By Eslam's Lab." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/" />
   <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
@@ -14,1053 +14,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg: #0d0e11;
-      --surface: #14161a;
-      --surface-hover: #1a1d23;
-      --surface-deep: #0a0b0e;
-      --line: rgba(255, 255, 255, 0.085);
-      --line-strong: rgba(255, 255, 255, 0.16);
-      --text: #eceef2;
-      --text-soft: #a1a7b3;
-      --text-muted: #6e7582;
-      --brass: #c9a85c;
-      --brass-hover: #d8b96f;
-      --brass-soft: rgba(201, 168, 92, 0.12);
-      --sage: #6ee7b7;
-      --radius: 12px;
-      --max-w: 1020px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; }
-
-    /* Minimal Matte Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(13, 14, 17, 0.86);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 13px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.96rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand img {
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-
-    .brand small {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--text-soft);
-      transition: color 0.15s;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-discord {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      color: var(--text) !important;
-      font-size: 0.8rem !important;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .nav-discord:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .nav-discord svg { width: 14px; height: 14px; fill: currentColor; opacity: 0.9; }
-
-    /* Page Container & Sections */
-    .wrap {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 22px;
-    }
-
-    section {
-      padding: 76px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    section[id] { scroll-margin-top: 72px; }
-    section.hero-sec {
-      border-top: none;
-      padding: 68px 0 80px;
-    }
-
-    .eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--brass);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      display: inline-block;
-    }
-
-    h1 {
-      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-      color: var(--text);
-    }
-
-    h2 {
-      font-size: clamp(1.45rem, 2.8vw, 2rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      color: var(--text);
-    }
-
-    h3 {
-      font-size: 1.02rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--text);
-    }
-
-    .lead {
-      font-size: 1.04rem;
-      line-height: 1.65;
-      color: var(--text-soft);
-      max-width: 560px;
-    }
-
-    .sec-intro {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-
-    .sec-intro p {
-      color: var(--text-soft);
-      font-size: 0.95rem;
-      max-width: 560px;
-      margin-top: 8px;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 9px;
-      font-size: 0.87rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
-    }
-
-    .btn:active { transform: translateY(1px); }
-    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-
-    .btn-primary {
-      background: var(--brass);
-      color: #111214;
-    }
-    .btn-primary:hover { background: var(--brass-hover); }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--line-strong);
-    }
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.26);
-    }
-
-    .text-link {
-      color: var(--brass);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .text-link:hover { text-decoration: underline; }
-
-    /* 1. Hero   Open & Unboxed */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    @media (max-width: 840px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
-    }
-
-    .hero-copy {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-    }
-
-    .version-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--text-soft);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .version-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--brass);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .hero-subnote {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .hero-subnote a {
-      color: var(--text-soft);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .hero-subnote a:hover { color: var(--brass); }
-
-    .hero-media {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-media img.is-logo {
-      object-fit: contain;
-      padding: 36px;
-    }
-
-    .hero-caption {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* 2. Editorial Engineering Pillars (No boxed cards) */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
-    }
-
-    @media (max-width: 860px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .pillars { grid-template-columns: 1fr; } }
-
-    .pillar {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line-strong);
-    }
-
-    .pillar-icon {
-      width: 20px;
-      height: 20px;
-      color: var(--brass);
-      margin-bottom: 2px;
-    }
-
-    .pillar p {
-      font-size: 0.86rem;
-      color: var(--text-soft);
-      line-height: 1.6;
-    }
-
-    /* 3. See It In Action (Real Video Demos with Tabs) */
-    .demo-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .demo-tab {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--text-soft);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.83rem;
-      font-weight: 500;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-
-    .demo-tab:hover { color: var(--text); border-color: var(--line-strong); }
-    .demo-tab.active {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--brass);
-    }
-
-    .video-stage {
-      background: var(--surface-deep);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      position: relative;
-    }
-
-    .video-stage iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .demo-note {
-      margin-top: 12px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* 4. App Integrations (Categorized like Rotatrix) */
-    .apps-ledger {
-      border-top: 1px solid var(--line);
-    }
-
-    .app-row {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 16px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: baseline;
-    }
-
-    @media (max-width: 640px) {
-      .app-row { grid-template-columns: 1fr; gap: 4px; }
-    }
-
-    .app-cat {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .app-items {
-      font-size: 0.94rem;
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .apps-live-strip {
-      margin-top: 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* 5. Comparison (Editorial points + Clean minimalist table) */
-    .compare-points {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-bottom: 36px;
-    }
-
-    @media (max-width: 780px) { .compare-points { grid-template-columns: 1fr; gap: 20px; } }
-
-    .compare-points h3 { margin-bottom: 6px; font-size: 0.98rem; }
-    .compare-points p { font-size: 0.87rem; color: var(--text-soft); }
-
-    .table-scroll { width: 100%; overflow-x: auto; }
-
-    .clean-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    .clean-table th,
-    .clean-table td {
-      padding: 13px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .clean-table thead th {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.73rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .clean-table thead th.col-hl { color: var(--brass); }
-    .clean-table td:first-child { color: var(--text-soft); font-weight: 500; white-space: nowrap; }
-    .clean-table td.col-hl { color: var(--text); background: rgba(255, 255, 255, 0.02); }
-    .clean-table td.col-dim { color: var(--text-muted); }
-
-    .choice-strip {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 680px) { .choice-strip { grid-template-columns: 1fr; } }
-
-    .choice-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .choice-box p { font-size: 0.87rem; color: var(--text-soft); }
-    .choice-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--brass);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    /* 6. Interactive 3D Manual */
-    .manual-shell {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .manual-bar {
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .manual-iframe {
-      width: 100%;
-      height: 600px;
-      border: 0;
-      display: block;
-      background: #0d1017;
-    }
-
-    @media (max-width: 720px) { .manual-iframe { height: 490px; } }
-
-    /* 7. BOM Ledger & Build Resources */
-    .bom-layout {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) { .bom-layout { grid-template-columns: 1fr; } }
-
-    .bom-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.87rem;
-    }
-
-    .bom-table td {
-      padding: 11px 6px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: middle;
-    }
-
-    .bom-table tr:first-child td { border-top: 1px solid var(--line); }
-
-    .bom-name a {
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 500;
-    }
-    .bom-name a:hover { color: var(--brass); text-decoration: underline; }
-
-    .bom-qty {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      text-align: right;
-      white-space: nowrap;
-      padding-left: 12px;
-    }
-
-    .bom-price {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-align: right;
-      white-space: nowrap;
-      width: 52px;
-    }
-
-    .bom-link-col {
-      text-align: right;
-      white-space: nowrap;
-      width: 92px;
-    }
-
-    .bom-link-col a {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--brass);
-      text-decoration: none;
-    }
-    .bom-link-col a:hover { text-decoration: underline; }
-
-    .bom-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 6px 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .bom-total span:last-child {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--brass);
-    }
-
-    .bom-footnote {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .bom-aside {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .aside-block {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .aside-block p { font-size: 0.84rem; color: var(--text-soft); }
-
-    .resource-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .resource-list a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-      text-decoration: none;
-      font-size: 0.86rem;
-      color: var(--text);
-      transition: color 0.15s;
-    }
-
-    .resource-list li:last-child a { border-bottom: none; padding-bottom: 0; }
-    .resource-list a:hover { color: var(--brass); }
-    .resource-list span {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.73rem;
-      color: var(--text-muted);
-    }
-
-    /* 8. Downloads (Clean Matte Cards with Monochrome OS Icons) */
-    .dl-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 900px) { .dl-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 540px) { .dl-grid { grid-template-columns: 1fr; } }
-
-    .dl-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: border-color 0.15s;
-    }
-
-    .dl-card:hover { border-color: var(--line-strong); }
-
-    .dl-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .os-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background: var(--surface-deep);
-      border: 1px solid var(--line);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .os-icon svg { width: 19px; height: 19px; fill: currentColor; }
-    .os-icon.fw { color: var(--brass); }
-
-    .dl-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.69rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .dl-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      margin-top: 10px;
-      line-height: 1.5;
-    }
-
-    .dl-actions { display: flex; flex-direction: column; gap: 7px; }
-    .dl-actions .btn { width: 100%; font-size: 0.81rem; padding: 9px 12px; }
-
-    .alt-link {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.71rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      text-align: center;
-    }
-    .alt-link:hover { color: var(--brass); text-decoration: underline; }
-
-    /* Release Summary + Collapsible Full Changelog */
-    .release-box {
-      margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .release-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .release-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .rn-summary {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.88rem;
-      color: var(--text-soft);
-    }
-
-    .rn-summary strong { color: var(--text); font-weight: 600; }
-
-    .rn-details {
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-    }
-
-    .rn-details summary {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--brass);
-      cursor: pointer;
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .rn-details summary::-webkit-details-marker { display: none; }
-    .rn-details summary::after { content: "▾"; transition: transform 0.2s; }
-    .rn-details[open] summary::after { transform: rotate(180deg); }
-
-    .rn-content {
-      margin-top: 14px;
-      font-size: 0.86rem;
-      color: var(--text-soft);
-      line-height: 1.65;
-      overflow-wrap: anywhere;
-    }
-
-    .rn-content h3, .rn-content h4, .rn-content h5 { color: var(--text); margin: 14px 0 6px; font-size: 0.94rem; }
-    .rn-content p { margin-bottom: 8px; }
-    .rn-content ul, .rn-content ol { padding-left: 20px; margin: 6px 0 10px; display: flex; flex-direction: column; gap: 5px; }
-    .rn-content code, .rn-summary code, .faq-body code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      background: var(--surface-deep);
-      border: 1px solid var(--line);
-      padding: 1px 6px;
-      border-radius: 5px;
-      color: var(--text);
-    }
-    .rn-content pre {
-      background: var(--surface-deep);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px;
-      margin: 8px 0;
-      overflow-x: auto;
-    }
-    .rn-content pre code { border: none; padding: 0; }
-    .rn-content a { color: var(--brass); text-decoration: underline; }
-    .rn-content hr { border: none; border-top: 1px solid var(--line); margin: 14px 0; }
-    .rn-content table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.82rem; }
-    .rn-content th, .rn-content td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; }
-    .rn-content th { background: var(--surface-deep); color: var(--text); }
-    .rn-media-img, .rn-media-video {
-      max-width: 100%;
-      max-height: 460px;
-      object-fit: contain;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      margin: 10px 0;
-      display: block;
-      background: var(--surface-deep);
-    }
-
-    /* 9. Registry */
-    .builders-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 760px) { .builders-grid { grid-template-columns: 1fr; } }
-
-    .builder-chip {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: border-color 0.15s;
-    }
-
-    .builder-chip:hover { border-color: var(--brass); }
-    .b-serial { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--brass); }
-    .b-name { font-weight: 600; font-size: 0.94rem; color: var(--text); }
-    .b-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); }
-
-    /* 10. Who's Behind NaviGo (Human Maker Story) */
-    .maker-grid {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    @media (max-width: 720px) { .maker-grid { grid-template-columns: 1fr; gap: 22px; } }
-
-    .maker-photo {
-      width: 220px;
-      height: 220px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .maker-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .maker-photo img.fallback-logo {
-      object-fit: contain;
-      padding: 36px;
-      opacity: 0.85;
-    }
-
-    .maker-story {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-width: 620px;
-    }
-
-    .maker-story p {
-      font-size: 0.95rem;
-      color: var(--text-soft);
-      line-height: 1.72;
-    }
-
-    .maker-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 6px;
-      font-size: 0.86rem;
-    }
-
-    .maker-links a {
-      color: var(--text);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-color: var(--line-strong);
-    }
-
-    .maker-links a:hover {
-      color: var(--brass);
-      text-decoration-color: var(--brass);
-    }
-
-    /* 11. Minimal Hairline FAQ (Bold Questions, Normal Answers) */
-    .faq-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .faq-item {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .faq-item summary {
-      padding: 18px 0;
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--text);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after {
-      content: "+";
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.1rem;
-      font-weight: 400;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-    .faq-item[open] summary::after { content: "−"; color: var(--brass); }
-
-    .faq-body {
-      padding: 0 0 20px;
-      font-weight: 400;
-      font-size: 0.9rem;
-      color: var(--text-soft);
-      line-height: 1.7;
-      max-width: 720px;
-    }
-
-    .faq-body p { margin-bottom: 8px; }
-    .faq-body p:last-child { margin-bottom: 0; }
-    .faq-body a { color: var(--brass); text-decoration: underline; }
-
-    /* 12. Quiet Footer */
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 44px 0 60px;
-    }
-
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.83rem;
-      color: var(--text-soft);
-    }
-
-    .footer-links a { text-decoration: none; }
-    .footer-links a:hover { color: var(--text); }
-
-    .footer-legal {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-      max-width: 780px;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Clean Matte Navbar -->
+  <!-- Unified Navbar -->
   <header class="navbar">
     <div class="nav-inner">
       <a class="brand" href="index.html">
         <img src="navigo-logo.png" alt="NaviGo" onerror="this.style.display='none'" />
         NaviGo <small>by Eslam's Lab</small>
       </a>
-      <nav class="nav-links">
-        <a href="#action">Demos</a>
-        <a href="#manual">3D Manual</a>
-        <a href="#bom">Parts ($20)</a>
-        <a href="#downloads">Downloads</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="start.html">Start</a>
+        <a href="NaviGo_3D_Manual.html">3D Manual</a>
+        <a href="build.html">Parts</a>
+        <a href="downloads.html">Downloads</a>
         <a href="certificate.html">Registry</a>
-        <a href="#faq">FAQ</a>
+        <a href="faq.html">FAQ</a>
         <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
-          <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
           Join Discord
         </a>
       </nav>
@@ -1068,85 +42,144 @@
   </header>
 
   <main class="wrap">
-    <!-- 1. Hero -->
-    <section class="hero-sec">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="version-meta">
-            <span class="version-dot"></span>
-            <span id="heroReleasePill">Latest release · Loading...</span>
-          </div>
-          <h1>Tilt the cap.<br />Orbit the model.</h1>
-          <p class="lead">
-            A 6-DOF 3D controller for CAD and Blender you can build in an afternoon for about $20 in parts. No custom PCB, no coding just 8 printed pieces, an RP2040-Zero, and basic soldering.
-          </p>
-          <div class="hero-actions">
-            <a href="#bom" class="btn btn-primary">Build it ($20 BOM) &rarr;</a>
-            <a href="#downloads" class="btn btn-secondary">Download installers</a>
-          </div>
-          <p class="hero-subnote">
-            Don't want to solder? Pre-assembled units &amp; kits are coming soon   <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener">join the waitlist</a>.
-          </p>
+    <!-- 1. Hero: Video Showcase First -->
+    <section class="hero-showcase">
+      <div class="version-meta">
+        <span class="version-dot"></span>
+        <span id="heroReleasePill">Free firmware and installers</span>
+      </div>
+      <h1>Tilt the cap. Orbit the model.</h1>
+      <p class="lead">DIY 3D navigation controller for CAD, around $20 in electronics.</p>
+
+      <div class="hero-actions">
+        <a href="start.html" class="btn btn-primary">Where to start &rarr;</a>
+        <a href="downloads.html" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download
+        </a>
+      </div>
+
+      <div class="hero-stage">
+        <video autoplay loop muted playsinline poster="navigo-logo.png">
+          <source src="navigo-hero.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="stat-line">
+        <span>9 printed parts · 8 auto-detected IMUs · No custom PCB</span>
+        <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener">Pre-assembled units &amp; kits waitlist &rarr;</a>
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="trust-bar">
+        <a class="trust-item" href="certificate.html">
+          <span class="trust-val" id="trustBuilders">3</span>
+          <span class="trust-label">Registered builders</span>
+        </a>
+        <a class="trust-item" href="certificate.html">
+          <span class="trust-val" id="trustCountries">3</span>
+          <span class="trust-label">Countries</span>
+        </a>
+        <a class="trust-item" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller" target="_blank" rel="noopener">
+          <span class="trust-val" id="trustStars">102</span>
+          <span class="trust-label">GitHub stars</span>
+        </a>
+        <a class="trust-item" href="downloads.html">
+          <span class="trust-val">Free</span>
+          <span class="trust-label">Firmware, installers &amp; STLs</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. Tabbed Showcase (What you can do) -->
+    <section id="showcase">
+      <div class="showcase-head">
+        <span class="eyebrow">What you can do</span>
+        <h2>One cap for full 3D navigation.</h2>
+        <p>Tilt the cap and tap the capacitive touch sensors to switch smoothly between orbit, pan, zoom, and roll without touching the keyboard.</p>
+      </div>
+
+      <div class="tabbed-showcase">
+        <div class="sc-nav" role="tablist" aria-label="NaviGo capabilities">
+          <button
+            class="sc-tab active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-src="demo-orbit.mp4"
+            data-meta="Mode: Orbit & tilt · Real time"
+            data-desc="Tilt the cap smoothly to orbit around your model from any angle while your right hand stays on the mouse."
+          >Orbit &amp; tilt</button>
+
+          <button
+            class="sc-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-src="demo-pan.mp4"
+            data-meta="Mode: Pan · X / Y translation"
+            data-desc="Slide across assemblies and sketches horizontally and vertically with steady, predictable speed."
+          >Pan smoothly</button>
+
+          <button
+            class="sc-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-src="demo-zoom.mp4"
+            data-meta="Mode: Zoom · Z axis"
+            data-desc="Zoom into fine details or pull back to frame the full scene using the touch sensors and tilt axis."
+          >Zoom &amp; inspect</button>
+
+          <button
+            class="sc-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-src="demo-roll.mp4"
+            data-meta="Mode: Roll & LED ring · Desktop CAD"
+            data-desc="Roll your viewport in supported desktop CAD tools with live visual feedback from the 16-LED ring."
+          >Roll &amp; LED ring</button>
+
+          <button
+            class="sc-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-src="navigo-cus.mp4"
+            data-meta="Software: Tuner · Sensitivity & deadzone"
+            data-desc="Open the built-in Tuner to dial in deadzone, axis direction, and sensitivity curves to match your hand."
+          >Customize</button>
         </div>
 
-        <div>
-    <video autoplay loop muted playsinline poster="navigo-logo.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-  <source src="navigo-hero.mp4" type="video/mp4" />
-</video>
-
-          <div class="hero-caption">
-            <span>Waveshare RP2040-Zero · PETG flexure · 16-LED ring</span>
-            <a href="#action" class="text-link" style="font-size:0.74rem;">Watch it work &darr;</a>
+        <div class="sc-stage">
+          <div class="sc-frame">
+            <video id="scVideo" autoplay loop muted playsinline preload="metadata" poster="navigo-logo.png">
+              <source id="scSource" src="demo-orbit.mp4" type="video/mp4" />
+            </video>
           </div>
+          <div class="sc-meta" id="scMeta">Mode: Orbit &amp; tilt · Real time</div>
+          <p class="sc-desc" id="scDesc">Tilt the cap smoothly to orbit around your model from any angle while your right hand stays on the mouse.</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. Engineering Principles (Clean 4-column typographic strip) -->
-    <section>
-      <div class="pillars">
-        <div class="pillar">
-          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a4 4 0 0 1 4 4v6"/></svg>
-          <h3>No custom PCB</h3>
-          <p>Point-to-point wiring over a tiny 2×6 stripboard rail. If you can tin a wire, you can put NaviGo together.</p>
-        </div>
-
-        <div class="pillar">
-          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
-          <h3>7 sensors, auto-detected</h3>
-          <p>Wire an ADXL335, MPU6050, MPU6500, ADXL345, LIS3DH, MMA8452Q, or BMI160. The firmware figures it out on boot.</p>
-        </div>
-
-        <div class="pillar">
-          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 18h16M6 6c12 2 0 4 12 6s0 4 12 6"/></svg>
-          <h3>Printed PETG flexure</h3>
-          <p>A compliant printed spring gives smooth, zero-backlash centering using regular M3×8mm screws.</p>
-        </div>
-
-        <div class="pillar">
-          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-          <h3>Desktop &amp; browser CAD</h3>
-          <p>Native add-ins for desktop apps plus Shadow DOM viewport detection across 10 WebCAD platforms. 0% idle CPU.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. See It In Action (Real YouTube Demos) -->
+    <!-- 3. Full YouTube Demos -->
     <section id="action">
       <div class="sec-intro">
         <div>
-          <span class="eyebrow">See it in action</span>
-          <h2>Real hardware. Real time.</h2>
-          <p>Watch NaviGo driving pan, orbit, zoom, and roll across desktop CAD apps and browser editors, or walk through the full V2.1 build.</p>
+          <span class="eyebrow">Full walkthroughs</span>
+          <h2>Real hardware. Uncut demos.</h2>
         </div>
+        <a href="NaviGo_3D_Manual.html" class="text-link">Interactive 3D Manual &rarr;</a>
       </div>
 
       <div class="demo-tabs" role="tablist">
-        <button class="demo-tab active" type="button" data-video="HrUuJDkjKqE" data-caption="8-Platform live CAD & WebCAD demo   real-time pan, orbit, zoom, and roll.">
+        <button class="demo-tab active" type="button" data-video="HrUuJDkjKqE" data-caption="8-Platform live CAD and WebCAD demo.">
           8-Platform CAD Demo
         </button>
-        <button class="demo-tab" type="button" data-video="Sm0FoQflIkc" data-caption="Complete V2.1 assembly & wiring walkthrough   8 printed parts, zero custom PCB.">
-          Full V2.1 Assembly Guide
+        <button class="demo-tab" type="button" data-video="Sm0FoQflIkc" data-caption="V2.1 assembly and wiring walkthrough.">
+          V2.1 Assembly Video
         </button>
       </div>
 
@@ -1154,7 +187,7 @@
         <iframe
           id="demoFrame"
           src="https://www.youtube-nocookie.com/embed/HrUuJDkjKqE?rel=0"
-          title="NaviGo 6-DOF Live Demo"
+          title="NaviGo 6-DOF Demo"
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
@@ -1162,66 +195,57 @@
       </div>
 
       <div class="demo-note">
-        <span id="demoCaption">8-Platform live CAD &amp; WebCAD demo   real-time pan, orbit, zoom, and roll.</span>
+        <span id="demoCaption">8-Platform live CAD and WebCAD demo.</span>
         <a href="https://youtu.be/HrUuJDkjKqE" id="demoYtLink" target="_blank" rel="noopener" class="text-link">Watch on YouTube &nearr;</a>
       </div>
     </section>
 
-    <!-- 4. App Integrations (Categorized) -->
+    <!-- 4. Supported Apps (Updated for v2.1.4 Multi-CAD Bridge) -->
     <section id="apps">
       <div class="sec-intro">
         <div>
           <span class="eyebrow">Compatibility</span>
-          <h2>Works where you actually design.</h2>
-          <p>Runs locally on Windows, Linux, and macOS with zero cloud accounts and zero telemetry.</p>
+          <h2>Desktop CAD &amp; 10 WebCAD platforms.</h2>
         </div>
-        <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="text-link">Request an app on Discord &rarr;</a>
+        <a href="specs.html" class="text-link">Full specs &rarr;</a>
       </div>
 
       <div class="apps-ledger">
         <div class="app-row">
-          <div class="app-cat">Desktop CAD</div>
-          <div class="app-items">AutoCAD · Fusion 360 · Inventor · FreeCAD · SolidCraft</div>
+          <div class="app-cat">Desktop CAD (Verified)</div>
+          <div class="app-items">SOLIDWORKS · Autodesk Inventor · AutoCAD · Rhino 7/8/9 · FreeCAD · SolidCraft</div>
         </div>
         <div class="app-row">
-          <div class="app-cat">3D Art &amp; Game Dev</div>
-          <div class="app-items">Blender · 3ds Max · Maya · Unity</div>
+          <div class="app-cat">3D Art (Verified)</div>
+          <div class="app-items">Blender</div>
         </div>
         <div class="app-row">
-          <div class="app-cat">WebCAD (10 Verified)</div>
-          <div class="app-items">Onshape · Tinkercad · SketchUp Web · Three.js Editor &amp; Shadow DOM WebGL/WebGPU viewports</div>
+          <div class="app-cat">In Bridge (v2.1.4)</div>
+          <div class="app-items">
+            Solid Edge · CATIA · Fusion 360 · Cura · OrcaSlicer
+            <br /><small>Added in v2.1.4, pending final testing.</small>
+          </div>
         </div>
         <div class="app-row">
-          <div class="app-cat">Operating Systems</div>
-          <div class="app-items">Windows 10/11 (.exe) · Linux x86_64 (.AppImage / .tar.gz) · macOS Apple Silicon &amp; Intel (.dmg)</div>
+          <div class="app-cat">WebCAD (10)</div>
+          <div class="app-items">
+            Onshape · Tinkercad · SketchUp Web · Layerling · Kiri:Moto · SculptGL · OpenJSCAD · OpenSCAD Web · Online 3D Viewer · Three.js Editor
+            <br /><small>Pan, Orbit, and Zoom only on WebCAD (no Roll).</small>
+          </div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">OS</div>
+          <div class="app-items">Windows 10/11 · Linux x86_64 · macOS (Apple Silicon &amp; Intel)</div>
         </div>
       </div>
-
-      <div class="apps-live-strip" id="supportedAppsStrip"></div>
     </section>
 
-    <!-- 5. Honest Comparison -->
+    <!-- 5. At-a-Glance Comparison -->
     <section id="compare">
       <div class="sec-intro">
         <div>
-          <span class="eyebrow">How it compares</span>
-          <h2>Why spend $200+ just to try two-handed CAD?</h2>
-          <p>Commercial 3D mice are great, but the price keeps most makers, students, and hobbyists from ever putting one on their desk.</p>
-        </div>
-      </div>
-
-      <div class="compare-points">
-        <div>
-          <h3>A tenth of the price</h3>
-          <p>Commercial units start around $150–$400. NaviGo costs ~$15–$20 in parts you can order anywhere and print at home.</p>
-        </div>
-        <div>
-          <h3>Browser CAD without hacks</h3>
-          <p>Most desktop 3D mouse drivers ignore WebCAD. NaviGo includes dedicated Shadow DOM detection for 10 browser platforms.</p>
-        </div>
-        <div>
-          <h3>DIY today, ready-made soon</h3>
-          <p>Build it yourself this weekend with free firmware and installers or hop on the waitlist if you prefer plug-and-play.</p>
+          <span class="eyebrow">Comparison</span>
+          <h2>An approachable way to try 6-DOF.</h2>
         </div>
       </div>
 
@@ -1236,29 +260,24 @@
           </thead>
           <tbody>
             <tr>
-              <td>Cost</td>
-              <td class="col-hl"><strong>~$15 – $20</strong> in parts (DIY)</td>
-              <td class="col-dim">$150 – $400+ retail</td>
+              <td>Price</td>
+              <td class="col-hl"><strong>Around $20</strong> in electronics</td>
+              <td class="col-dim">$150 to $400+</td>
             </tr>
             <tr>
-              <td>Sensing &amp; Spring</td>
-              <td class="col-hl">Auto-detect IMU (7 cores) + PETG flexure</td>
-              <td class="col-dim">Proprietary optical / Hall sensor module</td>
+              <td>Sensors</td>
+              <td class="col-hl">8 auto-detected IMUs + PETG flexure</td>
+              <td class="col-dim">Proprietary optical / Hall module</td>
             </tr>
             <tr>
               <td>Setup</td>
-              <td class="col-hl">8 printed parts + simple soldering · <strong>Ready-made units &amp; kits coming soon</strong></td>
-              <td class="col-dim">Plug &amp; play out of the box</td>
+              <td class="col-hl">DIY today · Kits &amp; ready-made coming soon</td>
+              <td class="col-dim">Plug and play</td>
             </tr>
             <tr>
               <td>WebCAD</td>
-              <td class="col-hl">10 verified WebCAD platforms built in</td>
-              <td class="col-dim">Limited native browser support</td>
-            </tr>
-            <tr>
-              <td>Software &amp; Privacy</td>
-              <td class="col-hl">Local USB Serial + HID · Zero telemetry</td>
-              <td class="col-dim">Closed commercial driver suite</td>
+              <td class="col-hl">10 verified platforms</td>
+              <td class="col-dim">Limited native support</td>
             </tr>
           </tbody>
         </table>
@@ -1266,377 +285,162 @@
 
       <div class="choice-strip">
         <div class="choice-box">
-          <div>
-            <span class="choice-label">Available now</span>
-            <h3 style="margin-top:6px;">Build it this weekend (~$20)</h3>
-            <p style="margin-top:6px;">Grab the 8 off-the-shelf parts, print the enclosure, flash the <code>.uf2</code>, and you're navigating in 6-DOF.</p>
-          </div>
-          <a href="#bom" class="text-link">See the parts list &rarr;</a>
+          <h3>Build it today (around $20)</h3>
+          <p>Free firmware, installers, and a clear 10-step build roadmap.</p>
+          <a href="start.html" class="text-link">Where to Start &rarr;</a>
         </div>
-
         <div class="choice-box">
-          <div>
-            <span class="choice-label">Coming soon</span>
-            <h3 style="margin-top:6px;">Rather skip the soldering?</h3>
-            <p style="margin-top:6px;">Pre-assembled units and complete hardware kits are in the works. Leave your email and I'll let you know when the first batch opens.</p>
-          </div>
-          <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="text-link">Join the pre-assembled &amp; kit waitlist &rarr;</a>
+          <h3>Want it ready-made?</h3>
+          <p>Pre-assembled units and DIY hardware kits are planned.</p>
+          <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="text-link">Join the waitlist &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- 6. Interactive 3D Assembly & Wiring Manual -->
-    <section id="manual">
-      <div class="sec-intro">
-        <div>
-          <span class="eyebrow">Interactive 3D manual</span>
-          <h2>Inspect every part and wire before you build.</h2>
-          <p>Orbit the exploded assembly, step through every stage, test the LED ring modes, and trace every pin on the RP2040-Zero.</p>
-        </div>
-        <a href="NaviGo_3D_Manual.html" target="_blank" rel="noopener" class="btn btn-secondary">Open fullscreen &nearr;</a>
-      </div>
-
-      <div class="manual-shell">
-        <div class="manual-bar">
-          <span>Drag to orbit · Scroll to zoom · Use the sidebar inside the viewer for steps &amp; pinouts</span>
-          <a href="NaviGo_3D_Manual.html" class="text-link" style="font-size:0.8rem;">Standalone view &rarr;</a>
-        </div>
-        <iframe
-          class="manual-iframe"
-          src="NaviGo_3D_Manual.html"
-          title="NaviGo Interactive 3D Assembly & Wiring Manual"
-          loading="lazy"
-        ></iframe>
-      </div>
-    </section>
-
-    <!-- 7. Parts List (BOM) -->
-    <section id="bom">
-      <div class="sec-intro">
-        <div>
-          <span class="eyebrow">Bill of materials</span>
-          <h2>Everything you need (~$15 – $20).</h2>
-          <p>Standard modules you can source anywhere. No custom PCBs, no special bearings, no exotic fasteners.</p>
-        </div>
-      </div>
-
-      <div class="bom-layout">
-        <div>
-          <table class="bom-table">
-            <tbody>
-              <tr>
-                <td class="bom-name"><a href="https://s.click.aliexpress.com/e/_c3Foye7n" target="_blank" rel="noopener nofollow sponsored">Waveshare RP2040-Zero (USB-C)</a></td>
-                <td class="bom-qty">1×</td>
-                <td class="bom-price">~$4</td>
-                <td class="bom-link-col"><a href="https://s.click.aliexpress.com/e/_c3Foye7n" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="bom-name"><a href="https://s.click.aliexpress.com/e/_c4rP6EZx" target="_blank" rel="noopener nofollow sponsored">MPU6050 (I2C) or ADXL335 / Supported IMU</a></td>
-                <td class="bom-qty">1×</td>
-                <td class="bom-price">~$2</td>
-                <td class="bom-link-col"><a href="https://s.click.aliexpress.com/e/_c4rP6EZx" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="bom-name"><a href="https://s.click.aliexpress.com/e/_c3W2TFY9" target="_blank" rel="noopener nofollow sponsored">WS2812B 16-LED Ring (ID ≥ 42mm, OD ≤ 70mm)</a></td>
-                <td class="bom-qty">1×</td>
-                <td class="bom-price">~$2</td>
-                <td class="bom-link-col"><a href="https://s.click.aliexpress.com/e/_c3W2TFY9" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="bom-name"><a href="https://s.click.aliexpress.com/e/_c4WOUYpj" target="_blank" rel="noopener nofollow sponsored">TTP223 Compact Capacitive Touch Modules</a></td>
-                <td class="bom-qty">3×</td>
-                <td class="bom-price">~$1</td>
-                <td class="bom-link-col"><a href="https://s.click.aliexpress.com/e/_c4WOUYpj" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="bom-name"><a href="https://s.click.aliexpress.com/e/_c3atk3mh" target="_blank" rel="noopener nofollow sponsored">2×6 Hole Stripboard Power Rail</a></td>
-                <td class="bom-qty">1×</td>
-                <td class="bom-price">~$1</td>
-                <td class="bom-link-col"><a href="https://s.click.aliexpress.com/e/_c3atk3mh" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="bom-name"><a href="https://s.click.aliexpress.com/e/_c3qhGXT7" target="_blank" rel="noopener nofollow sponsored">4-Wire RGB Ribbon / 22 AWG Wire</a></td>
-                <td class="bom-qty">1×</td>
-                <td class="bom-price">~$2</td>
-                <td class="bom-link-col"><a href="https://s.click.aliexpress.com/e/_c3qhGXT7" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="bom-name"><a href="https://s.click.aliexpress.com/e/_c3IFz2Yh" target="_blank" rel="noopener nofollow sponsored">M3 × 8mm Screws</a></td>
-                <td class="bom-qty">16×</td>
-                <td class="bom-price">~$2</td>
-                <td class="bom-link-col"><a href="https://s.click.aliexpress.com/e/_c3IFz2Yh" target="_blank" rel="noopener nofollow sponsored">AliExpress &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="bom-name">Translucent Diffuser Sheet</td>
-                <td class="bom-qty">10cm × 10cm</td>
-                <td class="bom-price">~$1</td>
-                <td class="bom-link-col"><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text-muted);">Local</span></td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="bom-total">
-            <span>Estimated parts total (excl. shipping)</span>
-            <span>~$15 – $20</span>
-          </div>
-          <p class="bom-footnote">Some links above are AliExpress affiliate links, which help support Eslam's Lab at no extra cost to you.</p>
-        </div>
-
-        <div class="bom-aside">
-          <div class="aside-block">
-            <h3>Build files &amp; community</h3>
-            <ul class="resource-list">
-              <li><a href="https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/" target="_blank" rel="noopener">Instructables Build Guide &amp; STLs <span>Free &nearr;</span></a></li>
-              <li><a href="https://hackaday.io/project/207454-navigo-v21-diy-6-dof-3d-navigation-controller" target="_blank" rel="noopener">Hackaday.io Build Logs <span>Logs &nearr;</span></a></li>
-              <li><a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Discord Builder Community <span>Help &nearr;</span></a></li>
-              <li><a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener">Pre-Assembled Unit / Kit Waitlist <span>Notify &nearr;</span></a></li>
-            </ul>
-          </div>
-
-          <div class="aside-block">
-            <h3>What's free &amp; how it's licensed</h3>
-            <p><strong style="color:var(--text);">Free to download:</strong> Firmware (<code>.uf2</code>), desktop installers, CAD add-ins, WebCAD extension, and the 3D manual (PolyForm Strict 1.0.0).</p>
-            <p><strong style="color:var(--text);">STL / 3MF files:</strong> Licensed for personal DIY builds under the NaviGo Personal DIY Licence v1.0 build as many for yourself as you want, just no commercial resale or kit production.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Downloads & Clean Release Notes -->
-    <section id="downloads">
-      <div class="sec-intro">
-        <div>
-          <span class="eyebrow">Software &amp; firmware <span id="dlVersionBadge"></span></span>
-          <h2>Downloads</h2>
-          <p>Synced directly with GitHub Releases. Automatically grabs the active <code>.uf2</code> firmware even when only desktop installers changed.</p>
-        </div>
-        <a href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases" target="_blank" rel="noopener" class="text-link">All releases &amp; checksums &rarr;</a>
-      </div>
-
-      <div class="dl-grid">
-        <!-- Windows -->
-        <div class="dl-card">
-          <div>
-            <div class="dl-head">
-              <div class="os-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M2 3.5L10.5 2.3V11.2H2V3.5ZM11.7 2.1L22 0.7V11.2H11.7V2.1ZM2 12.4H10.5V21.3L2 20.1V12.4ZM11.7 12.4H22V22.9L11.7 21.5V12.4Z"/></svg>
-              </div>
-              <div>
-                <div class="dl-sub">Windows 10 / 11</div>
-                <h3>Windows</h3>
-              </div>
-            </div>
-            <div class="dl-meta" id="winMeta">Fetching latest .exe...</div>
-          </div>
-          <div class="dl-actions">
-            <a id="winBtn" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" class="btn btn-primary">Download .exe</a>
-          </div>
-        </div>
-
-        <!-- Linux -->
-        <div class="dl-card">
-          <div>
-            <div class="dl-head">
-              <div class="os-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 2C9.8 2 8.2 3.8 8.2 6.3c0 1.4.4 2.7.1 3.9-.5 1.8-2.3 3.4-2.8 5.5-.4 1.8.3 3.6 1.8 4.6 1.1.7 2.7 1.1 4.7 1.1s3.6-.4 4.7-1.1c1.5-1 2.2-2.8 1.8-4.6-.5-2.1-2.3-3.7-2.8-5.5-.3-1.2.1-2.5.1-3.9C15.8 3.8 14.2 2 12 2zm-1.6 4.5c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zm3.2 0c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zM12 10.3c1.3 0 2.5.6 2.5 1.2 0 .6-1.2 1.1-2.5 1.1s-2.5-.5-2.5-1.1c0-.6 1.2-1.2 2.5-1.2z"/></svg>
-              </div>
-              <div>
-                <div class="dl-sub">Linux x86_64</div>
-                <h3>Linux</h3>
-              </div>
-            </div>
-            <div class="dl-meta" id="linuxMeta">Fetching latest .AppImage...</div>
-          </div>
-          <div class="dl-actions">
-            <a id="linuxBtn" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" class="btn btn-secondary">Download .AppImage</a>
-            <a id="linuxTarLink" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" class="alt-link" style="display:none;">Alternative: .tar.gz</a>
-          </div>
-        </div>
-
-        <!-- macOS -->
-        <div class="dl-card">
-          <div>
-            <div class="dl-head">
-              <div class="os-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
-              </div>
-              <div>
-                <div class="dl-sub">Apple Silicon &amp; Intel</div>
-                <h3>macOS</h3>
-              </div>
-            </div>
-            <div class="dl-meta" id="macMeta">Checking latest .dmg...</div>
-          </div>
-          <div class="dl-actions">
-            <a id="macBtn" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" class="btn btn-secondary">Download .dmg</a>
-          </div>
-        </div>
-
-        <!-- Firmware -->
-        <div class="dl-card">
-          <div>
-            <div class="dl-head">
-              <div class="os-icon fw" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M9 2v2H7a2 2 0 0 0-2 2v2H3v2h2v4H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-4h2V8h-2V6a2 2 0 0 0-2-2h-2V2h-2v2h-2V2H9zm-2 4h10v12H7V6zm2 2v8h6V8H9z"/></svg>
-              </div>
-              <div>
-                <div class="dl-sub">RP2040-Zero</div>
-                <h3>Firmware</h3>
-              </div>
-            </div>
-            <div class="dl-meta" id="fwMeta">Checking latest .uf2...</div>
-          </div>
-          <div class="dl-actions">
-            <a id="fwBtn" href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest" class="btn btn-secondary">Download .uf2</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Compact Release Summary + Expandable Full Changelog -->
-      <div class="release-box">
-        <div class="release-top">
-          <h3 id="rnTitle">Latest release notes</h3>
-          <span class="release-date" id="rnDate">Synced from GitHub</span>
-        </div>
-
-        <ul class="rn-summary" id="rnSummary">
-          <li>Loading release highlights from GitHub...</li>
-        </ul>
-
-        <details class="rn-details" id="rnDetailsBox" style="display:none;">
-          <summary>Read full changelog, known issues &amp; SolidCraft notes</summary>
-          <div class="rn-content" id="rnFullBody"></div>
-        </details>
-      </div>
-    </section>
-
-    <!-- 9. Silicon-Verified Builders Registry -->
+    <!-- 6. Verified Builders Registry -->
     <section id="registry">
       <div class="sec-intro">
         <div>
-          <span class="eyebrow">Builders registry</span>
-          <h2>Built one? Claim your serial number.</h2>
-          <p>Plug your finished NaviGo in over USB to verify the RP2040 hardware and add your build to the public registry.</p>
+          <span class="eyebrow">Registry</span>
+          <h2>Silicon-verified builds.</h2>
         </div>
-        <a href="certificate.html" class="btn btn-secondary">Verify &amp; issue certificate &rarr;</a>
+        <a href="certificate.html" class="btn btn-secondary">Issue certificate &rarr;</a>
       </div>
 
       <div class="builders-grid" id="recentBuildersGrid">
         <div class="builder-chip">
-          <span class="b-serial">Loading registry...</span>
+          <span class="b-serial">Loading...</span>
           <span class="b-name">Fetching verified builds</span>
-          <span class="b-meta">Hardware Registry</span>
         </div>
       </div>
     </section>
 
-    <!-- 10. Who's Behind NaviGo -->
+    <!-- 7. Maker Bio -->
     <section id="about">
-      <div class="sec-intro">
-        <div>
-          <span class="eyebrow">Who's behind this</span>
-          <h2>Built on a workbench, not in a boardroom.</h2>
-        </div>
-      </div>
-
-      <div class="maker-grid">
+      <div class="maker-mini">
         <div class="maker-photo">
           <img
             src="eslam.jpg"
-            alt="Eslam Eldeknawy , Eslam's Lab"
+            alt="Eslam Eldeknawy"
             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.classList.add('fallback-logo');this.src='navigo-logo.png';}"
           />
         </div>
-        <div class="maker-story">
+        <div>
           <p>
-            I'm <strong style="color:var(--text);">Eslam Eldeknawy</strong>, an electrical technician and maker running Eslam's Lab in Port Said, Egypt. I've spent years working on industrial electrical maintenance by day and building 3D printers, CNC routers, and embedded hardware projects by night.
-          </p>
-          <p>
-            NaviGo started because I wanted smooth two-handed navigation in Fusion 360 and Blender, but spending $200+ on a closed commercial controller felt out of reach for most students and hobbyists. I wanted to see how far a $4 RP2040-Zero, a $2 IMU, and a 3D-printed PETG flexure spring could go without requiring anyone to order a custom PCB or write a line of code.
-          </p>
-          <p>
-            If you build one, hit a snag, or want to see your favorite CAD app supported, drop into the Discord I'm in there every day.
+            <strong style="color:var(--text);">Eslam Eldeknawy</strong> is an electrical technician based in Port Said, Egypt, and the founder of Eslam's Lab and Portsaid HackerSpace. With hands-on experience in industrial electrical maintenance, 3D printing, and CNC building, he created NaviGo to give makers and students an approachable 6-DOF CAD controller built from off-the-shelf parts.
           </p>
           <div class="maker-links">
             <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Discord</a>
             <a href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller" target="_blank" rel="noopener">GitHub</a>
             <a href="https://youtu.be/Sm0FoQflIkc" target="_blank" rel="noopener">YouTube</a>
-            <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener">Support on Gumroad</a>
+            <a href="faq.html">FAQ</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 11. FAQ (Loaded from FAQ.md   Bold questions, normal answers) -->
-    <section id="faq">
-      <div class="sec-intro">
-        <div>
-          <span class="eyebrow">FAQ</span>
-          <h2>Common questions</h2>
-        </div>
-      </div>
-
-      <div class="faq-list" id="faqList">
-        <details class="faq-item">
-          <summary>What is free vs. licensed for personal DIY builds?</summary>
-          <div class="faq-body">
-            <p>Firmware binaries (<code>.uf2</code>), desktop installers, and CAD add-ins are free to download from GitHub under PolyForm Strict 1.0.0. Design files (STL/3MF) and build guides follow the NaviGo Personal DIY Licence v1.0 for personal builds no commercial resale or kit production.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Do I need a custom PCB or coding skills?</summary>
-          <div class="faq-body">
-            <p>No. NaviGo uses off-the-shelf 3.3V modules wired point-to-point on a small 2×6 stripboard rail. Just drag and drop the ready-made <code>.uf2</code> file onto the Waveshare RP2040-Zero and run the installer.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Will there be a pre-assembled version or hardware kit?</summary>
-          <div class="faq-body">
-            <p>Yes pre-assembled units and DIY hardware kits are planned. You can <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener">join the waitlist here</a> to get notified when the first batch opens.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Where can I see Known Issues or SolidCraft axis setup?</summary>
-          <div class="faq-body">
-            <p>Expand <strong>Read full changelog, known issues &amp; SolidCraft notes</strong> in the Downloads section above, or browse <a href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>How do I get help or contact you?</summary>
-          <div class="faq-body">
-            <p>The fastest way is the <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">NaviGo Discord server</a> great for build troubleshooting, sensor questions, and app integration requests.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- 12. Footer -->
+    <!-- Unified Footer -->
     <footer>
       <div class="footer-top">
         <div class="footer-links">
-          <a href="#action">Demos</a>
-          <a href="#manual">3D Manual</a>
-          <a href="#bom">BOM</a>
-          <a href="#downloads">Downloads</a>
+          <a href="start.html">Where to Start</a>
+          <a href="build.html">Parts</a>
+          <a href="NaviGo_3D_Manual.html">3D Manual</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="specs.html">Specs</a>
           <a href="certificate.html">Registry</a>
-          <a href="https://github.com/EslamEldeknawy/NaviGo-3D-Controller" target="_blank" rel="noopener">GitHub</a>
+          <a href="faq.html">FAQ</a>
           <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Contact Us (Discord)</a>
         </div>
-        <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="text-link">&hearts; Support Eslam's Lab</a>
+        <div class="footer-actions">
+          <button type="button" class="btn-share" id="shareBtn">Share NaviGo</button>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+        </div>
       </div>
       <p class="footer-legal">
-        Designed and maintained by Eslam Eldeknawy (Eslam's Lab) in Port Said, Egypt. &copy; 2026.<br />
-        Design files and guides are licensed under the NaviGo Personal DIY Licence v1.0 (personal build and individual CAD/3D work; no resale, kit production, or redistribution). Firmware, installers, and add-ins are provided under PolyForm Strict 1.0.0. Zero telemetry.
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry.
       </p>
     </footer>
   </main>
 
-  <script>
-    const GITHUB_RELEASES_API = "https://api.github.com/repos/EslamEldeknawy/NaviGo-3D-Controller/releases?per_page=10";
-    const FALLBACK_RELEASES_URL = "https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest";
-    const WORKER_URL = "https://navigo-cert.sallosallo.workers.dev";
+  <!-- Share Modal -->
+  <div class="share-overlay" id="shareOverlay" aria-hidden="true">
+    <div class="share-modal" role="dialog" aria-labelledby="shareTitle">
+      <div class="share-head">
+        <h3 id="shareTitle">Share NaviGo</h3>
+        <button type="button" class="share-close" id="shareClose" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-soft);">Can't donate right now? Sharing NaviGo helps just as much.</p>
+      <div class="share-grid">
+        <button type="button" id="copyLinkBtn">Copy link</button>
+        <a id="shareX" target="_blank" rel="noopener">Share on X</a>
+        <a id="shareReddit" target="_blank" rel="noopener">Share on Reddit</a>
+        <a id="shareLinkedIn" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <a id="shareWhatsApp" target="_blank" rel="noopener" style="grid-column: span 2;">Share on WhatsApp</a>
+      </div>
+    </div>
+  </div>
 
-    // Demo video switcher
+  <script>
+    const GITHUB_REPO_API = "https://api.github.com/repos/EslamEldeknawy/NaviGo-3D-Controller";
+    const GITHUB_RELEASES_API = "https://api.github.com/repos/EslamEldeknawy/NaviGo-3D-Controller/releases?per_page=1";
+    const WORKER_URL = "https://navigo-cert.sallosallo.workers.dev";
+    const SITE_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/";
+    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller for CAD, around $20 in electronics (no custom PCB).";
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Vertical tabbed showcase switcher with smooth fade + keyboard arrows
+    const scTabs = Array.from(document.querySelectorAll(".sc-tab"));
+    const scVideo = document.getElementById("scVideo");
+    const scSource = document.getElementById("scSource");
+    const scMeta = document.getElementById("scMeta");
+    const scDesc = document.getElementById("scDesc");
+
+    function activateTab(tab) {
+      scTabs.forEach(t => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+
+      const nextSrc = tab.dataset.src;
+      if (scSource.getAttribute("src") !== nextSrc) {
+        scVideo.classList.add("is-switching");
+        setTimeout(() => {
+          scSource.setAttribute("src", nextSrc);
+          scVideo.load();
+          scVideo.play().catch(() => {});
+          scVideo.classList.remove("is-switching");
+        }, 120);
+      }
+      scMeta.textContent = tab.dataset.meta;
+      scDesc.textContent = tab.dataset.desc;
+    }
+
+    scTabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = scTabs[(idx + 1) % scTabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = scTabs[(idx - 1 + scTabs.length) % scTabs.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+
+    // YouTube walkthrough switcher
     document.querySelectorAll(".demo-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".demo-tab").forEach(b => b.classList.remove("active"));
@@ -1648,340 +452,58 @@
       });
     });
 
-    function formatBytes(bytes) {
-      if (!bytes || isNaN(bytes)) return "";
-      const mb = bytes / (1024 * 1024);
-      return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function isSafeUrl(url) {
-      if (!url) return false;
-      const trimmed = url.trim();
-      if (/^(javascript|data|vbscript):/i.test(trimmed)) return false;
-      return /^(https?:\/\/|\/|\.\/|\.\.\/|[a-zA-Z0-9_-]+([/#?].*)?$)/i.test(trimmed);
-    }
-
-    function isVideoUrl(url) {
-      return /\.(mp4|webm|ogg|mov|m4v)(\?|#|$)/i.test(url || "");
-    }
-
-    function renderMediaElement(src, altText) {
-      if (!isSafeUrl(src)) return escapeHtml(src || "");
-      const safeSrc = escapeHtml(src.trim());
-      const safeAlt = escapeHtml((altText || "Release media").trim());
-      if (isVideoUrl(src)) {
-        return `<video class="rn-media-video" controls preload="metadata" playsinline src="${safeSrc}" title="${safeAlt}"></video>`;
-      }
-      return `<img class="rn-media-img" src="${safeSrc}" alt="${safeAlt}" title="${safeAlt}" loading="lazy" />`;
-    }
-
-    function renderUniversalMarkdown(rawText) {
-      if (!rawText || !rawText.trim()) return "<p>See full release notes on GitHub.</p>";
-
-      const tokens = [];
-      const stash = (html) => {
-        const key = `@@NVG_TOK_${tokens.length}@@`;
-        tokens.push(html);
-        return key;
-      };
-
-      let text = rawText.replace(/\r\n?/g, "\n");
-
-      text = text.replace(/(`{3,}|~{3,})([^\n]*)\n([\s\S]*?)\1/g, (_, _fence, lang, code) => {
-        const langClass = lang.trim() ? ` class="language-${escapeHtml(lang.trim().split(/\s+/)[0])}"` : "";
-        return stash(`<pre><code${langClass}>${escapeHtml(code.replace(/\n$/, ""))}</code></pre>`);
-      });
-
-      text = text.replace(/`([^`\n]+)`/g, (_, code) => stash(`<code>${escapeHtml(code)}</code>`));
-
-      text = text.replace(/<img\b[^>]*>/gi, (tag) => {
-        const srcMatch = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i);
-        const altMatch = tag.match(/\balt\s*=\s*["']([^"']*)["']/i);
-        if (srcMatch && isSafeUrl(srcMatch[1])) {
-          return `\n${stash(renderMediaElement(srcMatch[1], altMatch ? altMatch[1] : ""))}\n`;
-        }
-        return stash(escapeHtml(tag));
-      });
-
-      text = text.replace(/<video\b[^>]*>([\s\S]*?)<\/video>/gi, (tag, inner) => {
-        let srcMatch = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i);
-        if (!srcMatch && inner) srcMatch = inner.match(/<source\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
-        if (srcMatch && isSafeUrl(srcMatch[1])) {
-          return `\n${stash(renderMediaElement(srcMatch[1], "Release video"))}\n`;
-        }
-        return stash(escapeHtml(tag));
-      });
-
-      text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, src, title) => {
-        return `\n${stash(renderMediaElement(src, title || alt))}\n`;
-      });
-
-      text = text.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, label, href, title) => {
-        if (!isSafeUrl(href)) return escapeHtml(`[${label}](${href})`);
-        const titleAttr = title ? ` title="${escapeHtml(title)}"` : "";
-        return stash(`<a href="${escapeHtml(href.trim())}" target="_blank" rel="noopener"${titleAttr}>${escapeHtml(label)}</a>`);
-      });
-
-      text = text.replace(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
-        if (!isSafeUrl(href)) return escapeHtml(inner);
-        return stash(`<a href="${escapeHtml(href.trim())}" target="_blank" rel="noopener">${escapeHtml(inner.replace(/<[^>]+>/g, "").trim() || href)}</a>`);
-      });
-
-      text = text.replace(/^(https?:\/\/\S+\.(?:png|jpe?g|gif|webp|avif|svg|bmp|ico|mp4|webm|ogg|mov|m4v)(?:\?\S*)?)$/gim, (url) => {
-        return stash(renderMediaElement(url.trim(), "Release attachment"));
-      });
-
-      text = text.replace(/(^|[\s(])(https?:\/\/[^\s)<>"']+)/g, (m, pre, url) => {
-        if (!isSafeUrl(url)) return m;
-        return `${pre}${stash(`<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(url)}</a>`)}`;
-      });
-
-      const lines = text.split("\n");
-      let html = "";
-      let inUl = false;
-      let inOl = false;
-      let inTable = false;
-      let tableRows = [];
-
-      const closeUl = () => { if (inUl) { html += "</ul>"; inUl = false; } };
-      const closeOl = () => { if (inOl) { html += "</ol>"; inOl = false; } };
-      const isTableSep = (line) => /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/.test(line.trim());
-      const splitRow = (line) => {
-        let t = line.trim();
-        if (t.startsWith("|")) t = t.slice(1);
-        if (t.endsWith("|")) t = t.slice(0, -1);
-        return t.split("|").map(c => formatInline(c.trim()));
-      };
-      const flushTable = () => {
-        if (inTable && tableRows.length > 0) {
-          const [head, ...body] = tableRows;
-          html += `<table><thead><tr>${head.map(c => `<th>${c}</th>`).join("")}</tr></thead>`;
-          if (body.length) html += `<tbody>${body.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
-          html += "</table>";
-        }
-        inTable = false;
-        tableRows = [];
-      };
-      const closeAll = (keepTable = false) => { closeUl(); closeOl(); if (!keepTable) flushTable(); };
-
-      const formatInline = (str) => {
-        let s = escapeHtml(str);
-        s = s.replace(/\*\*\*([^*\n]+?)\*\*\*/g, "<strong><em>$1</em></strong>");
-        s = s.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
-        s = s.replace(/(^|[\s(>])\*([^*\n]+?)\*(?=[\s.,!?;:)<]|$)/g, "$1<em>$2</em>");
-        s = s.replace(/@@NVG_TOK_(\d+)@@/g, (_, idx) => tokens[Number(idx)] ?? "");
-        return s;
-      };
-
-      for (let i = 0; i < lines.length; i++) {
-        const trimmed = lines[i].trim();
-        const standalone = trimmed.match(/^@@NVG_TOK_(\d+)@@$/);
-        if (standalone) {
-          const tok = tokens[Number(standalone[1])] || "";
-          if (/^<(pre|img|video)\b/i.test(tok)) { closeAll(false); html += tok; continue; }
-        }
-        if (!trimmed) { closeAll(false); continue; }
-        if (/^([-*_])\1{2,}\s*$/.test(trimmed)) { closeAll(false); html += "<hr />"; continue; }
-
-        if (trimmed.includes("|")) {
-          const next = (lines[i + 1] || "").trim();
-          if (!inTable && isTableSep(next)) {
-            closeAll(true); inTable = true; tableRows = [splitRow(trimmed)]; i++; continue;
-          } else if (inTable) {
-            if (isTableSep(trimmed)) continue;
-            tableRows.push(splitRow(trimmed)); continue;
-          }
-        } else if (inTable) { flushTable(); }
-
-        const hMatch = trimmed.match(/^(#{1,6})\s+(.+)$/);
-        if (hMatch) {
-          closeAll(false);
-          const tag = hMatch[1].length <= 2 ? "h4" : "h5";
-          html += `<${tag}>${formatInline(hMatch[2].replace(/\s+#+\s*$/, ""))}</${tag}>`;
-          continue;
-        }
-
-        const ulMatch = trimmed.match(/^[-*+]\s+(.+)$/);
-        if (ulMatch) {
-          closeOl(); if (inTable) flushTable();
-          if (!inUl) { html += "<ul>"; inUl = true; }
-          html += `<li>${formatInline(ulMatch[1])}</li>`;
-          continue;
-        } else if (inUl) { closeUl(); }
-
-        const olMatch = trimmed.match(/^\d+[.)]\s+(.+)$/);
-        if (olMatch) {
-          closeUl(); if (inTable) flushTable();
-          if (!inOl) { html += "<ol>"; inOl = true; }
-          html += `<li>${formatInline(olMatch[1])}</li>`;
-          continue;
-        } else if (inOl) { closeOl(); }
-
-        html += `<p>${formatInline(trimmed)}</p>`;
-      }
-      closeAll(false);
-      return html || "<p>See full release notes on GitHub.</p>";
-    }
-
-    function buildReleaseSummaryHtml(rawText) {
-      if (!rawText || !rawText.trim()) {
-        return `<li>See full release notes on <a class="text-link" href="${FALLBACK_RELEASES_URL}" target="_blank" rel="noopener">GitHub Releases</a>.</li>`;
-      }
-      const beforeKnown = rawText.replace(/\r\n?/g, "\n").split(/^#{1,6}\s*known\s+issues\b/im)[0];
-      const lines = beforeKnown.split("\n").map(l => l.trim()).filter(Boolean);
-      const bullets = [];
-      for (const line of lines) {
-        if (/^<img\b|^!\[|^([-*_])\1{2,}$/i.test(line)) continue;
-        const m = line.match(/^[-*+]\s+(.+)$/);
-        if (m) {
-          const clean = m[1].replace(/<img\b[^>]*>/gi, "").replace(/!\[[^\]]*\]\([^)]+\)/g, "").trim();
-          if (clean.length > 8) {
-            bullets.push(clean);
-            if (bullets.length >= 4) break;
-          }
-        }
-      }
-      if (!bullets.length) {
-        for (const line of lines) {
-          if (/^#|^<img\b|^!\[|^([-*_])\1{2,}$/i.test(line)) continue;
-          bullets.push(line);
-          if (bullets.length >= 3) break;
-        }
-      }
-      return bullets.map(b => {
-        const formatted = escapeHtml(b)
-          .replace(/`([^`\n]+)`/g, "<code>$1</code>")
-          .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
-          .replace(/(^|[\s(>])\*([^*\n]+?)\*(?=[\s.,!?;:)<]|$)/g, "$1<em>$2</em>");
-        return `<li>${formatted}</li>`;
-      }).join("");
-    }
-
-    async function loadFaqMd() {
-      try {
-        const res = await fetch(`FAQ.md?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const md = await res.text();
-        const blocks = md.split(/^##\s+/m).map(b => b.trim()).filter(Boolean);
-        const items = blocks.map(b => {
-          const nl = b.indexOf("\n");
-          const q = nl >= 0 ? b.slice(0, nl).trim() : b;
-          const a = nl >= 0 ? b.slice(nl + 1).trim() : "";
-          if (!q) return "";
-          return `<details class="faq-item"><summary>${escapeHtml(q)}</summary><div class="faq-body">${renderUniversalMarkdown(a)}</div></details>`;
-        }).filter(Boolean);
-        if (items.length) document.getElementById("faqList").innerHTML = items.join("");
-      } catch (_) {}
-    }
-
-    async function loadSupportedApps() {
-      try {
-        const res = await fetch(`supported_apps.txt?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const items = (await res.text()).split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
-        if (items.length) {
-          document.getElementById("supportedAppsStrip").textContent = `Verified list: ${items.join(" · ")}`;
-        }
-      } catch (_) {}
-    }
-
-    function findAssetAcrossReleases(releases, predicate) {
-      for (const rel of releases) {
-        const assets = Array.isArray(rel.assets) ? rel.assets : [];
-        const match = assets.find(predicate);
-        if (match) return { asset: match, tag: rel.tag_name || "" };
-      }
-      return null;
-    }
-
-    async function loadReleases() {
+    // Latest release pill
+    async function loadLatestTag() {
       try {
         const res = await fetch(GITHUB_RELEASES_API, { cache: "no-store" });
-        if (!res.ok) throw new Error();
-        const releases = (await res.json()).filter(r => !r.draft);
-        if (!releases.length) throw new Error();
-
-        const latest = releases[0];
-        const tag = latest.tag_name || "Latest";
-        const pubDate = latest.published_at ? latest.published_at.slice(0, 10) : "";
-
-        document.getElementById("heroReleasePill").textContent = `${tag} · Free firmware & installers`;
-        document.getElementById("dlVersionBadge").textContent = `· ${tag}`;
-        document.getElementById("rnTitle").textContent = latest.name || `What's new in ${tag}`;
-        if (pubDate) document.getElementById("rnDate").textContent = `Released ${pubDate}`;
-
-        document.getElementById("rnSummary").innerHTML = buildReleaseSummaryHtml(latest.body);
-        document.getElementById("rnFullBody").innerHTML = renderUniversalMarkdown(latest.body);
-        document.getElementById("rnDetailsBox").style.display = "block";
-
-        const win = findAssetAcrossReleases(releases, a => a.name.toLowerCase().endsWith(".exe"));
-        if (win) {
-          document.getElementById("winBtn").href = win.asset.browser_download_url;
-          document.getElementById("winBtn").textContent = `Download ${win.tag} (.exe)`;
-          document.getElementById("winMeta").textContent = `${win.asset.name} · ${formatBytes(win.asset.size)}`;
+        if (!res.ok) return;
+        const list = await res.json();
+        if (Array.isArray(list) && list[0] && list[0].tag_name) {
+          document.getElementById("heroReleasePill").textContent = `${list[0].tag_name} · Free firmware and installers`;
         }
-
-        const appImg = findAssetAcrossReleases(releases, a => a.name.toLowerCase().endsWith(".appimage"));
-        const tar = findAssetAcrossReleases(releases, a => a.name.toLowerCase().endsWith(".tar.gz"));
-        if (appImg) {
-          document.getElementById("linuxBtn").href = appImg.asset.browser_download_url;
-          document.getElementById("linuxBtn").textContent = `Download ${appImg.tag} (.AppImage)`;
-          document.getElementById("linuxMeta").textContent = `${appImg.asset.name} · ${formatBytes(appImg.asset.size)}`;
-        } else if (tar) {
-          document.getElementById("linuxBtn").href = tar.asset.browser_download_url;
-          document.getElementById("linuxBtn").textContent = `Download ${tar.tag} (.tar.gz)`;
-          document.getElementById("linuxMeta").textContent = `${tar.asset.name} · ${formatBytes(tar.asset.size)}`;
-        }
-        if (appImg && tar) {
-          const tarLink = document.getElementById("linuxTarLink");
-          tarLink.href = tar.asset.browser_download_url;
-          tarLink.textContent = `Alternative: ${tar.asset.name} (${formatBytes(tar.asset.size)})`;
-          tarLink.style.display = "block";
-        }
-
-        const mac = findAssetAcrossReleases(releases, a => a.name.toLowerCase().endsWith(".dmg"));
-        if (mac) {
-          document.getElementById("macBtn").href = mac.asset.browser_download_url;
-          document.getElementById("macBtn").textContent = `Download ${mac.tag} (.dmg)`;
-          document.getElementById("macMeta").textContent = `${mac.asset.name} · ${formatBytes(mac.asset.size)}`;
-        } else {
-          document.getElementById("macMeta").textContent = "macOS .dmg on GitHub Releases";
-        }
-
-        const uf2 = findAssetAcrossReleases(releases, a => a.name.toLowerCase().endsWith(".uf2"));
-        if (uf2) {
-          document.getElementById("fwBtn").href = uf2.asset.browser_download_url;
-          document.getElementById("fwBtn").textContent = `Download ${uf2.tag} (.uf2)`;
-          const note = uf2.tag !== tag ? ` (Active for ${tag})` : "";
-          document.getElementById("fwMeta").textContent = `${uf2.asset.name} · ${formatBytes(uf2.asset.size)}${note}`;
-        }
-      } catch (_) {
-        document.getElementById("heroReleasePill").textContent = "Free firmware & installers";
-        document.getElementById("winMeta").textContent = "Windows installer (.exe) on GitHub";
-        document.getElementById("linuxMeta").textContent = "AppImage & .tar.gz on GitHub";
-        document.getElementById("macMeta").textContent = "macOS .dmg on GitHub";
-        document.getElementById("fwMeta").textContent = "RP2040-Zero .uf2 on GitHub";
-        document.getElementById("rnSummary").innerHTML = `<li>View the latest installers, firmware, and changelog on <a class="text-link" href="${FALLBACK_RELEASES_URL}" target="_blank" rel="noopener">GitHub Releases</a>.</li>`;
-      }
+      } catch (_) {}
     }
 
-    async function loadRecentBuilders() {
+    // GitHub stars with 1-hour localStorage cache + static fallback (102)
+    async function loadStars() {
+      const el = document.getElementById("trustStars");
+      const cacheKey = "navigo_gh_stars";
+      try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+        if (cached && Date.now() - cached.ts < 3600000 && typeof cached.count === "number") {
+          el.textContent = cached.count;
+          return;
+        }
+      } catch (_) {}
+      try {
+        const res = await fetch(GITHUB_REPO_API);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.stargazers_count === "number") {
+          el.textContent = data.stargazers_count;
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify({ count: data.stargazers_count, ts: Date.now() }));
+          } catch (_) {}
+        }
+      } catch (_) {}
+    }
+
+    // Registry cards + auto-update trust bar counts
+    async function loadBuilders() {
       const grid = document.getElementById("recentBuildersGrid");
       try {
         const res = await fetch(`${WORKER_URL}/builders`, { cache: "no-store" });
         if (!res.ok) throw new Error();
         const parsed = await res.json();
         const list = Array.isArray(parsed) ? parsed : (parsed.builders || []);
-        if (!list.length) {
-          grid.innerHTML = `<a href="certificate.html" class="builder-chip"><span class="b-serial">NVG-0001 · Open slot</span><span class="b-name">Be the first verified builder</span><span class="b-meta">Genesis Batch #001–#100</span></a>`;
-          return;
+        if (!list.length) return;
+
+        document.getElementById("trustBuilders").textContent = list.length;
+        const countries = new Set(list.map(b => (b.country || "").trim()).filter(Boolean));
+        if (countries.size > 0) {
+          document.getElementById("trustCountries").textContent = countries.size;
         }
+
         grid.innerHTML = list.slice(-3).reverse().map(b => `
           <a href="certificate.html?id=${encodeURIComponent(b.serial)}" class="builder-chip">
             <span class="b-serial">${escapeHtml(b.serial)}${b.batch ? ` · ${escapeHtml(b.batch)}` : ""}</span>
@@ -1990,14 +512,57 @@
           </a>
         `).join("");
       } catch (_) {
-        grid.innerHTML = `<a href="certificate.html" class="builder-chip"><span class="b-serial">Official Registry</span><span class="b-name">View verified NaviGo builders</span><span class="b-meta">Hardware certificates</span></a>`;
+        grid.innerHTML = `
+          <a href="certificate.html" class="builder-chip">
+            <span class="b-serial">Official Registry</span>
+            <span class="b-name">View verified NaviGo builders</span>
+            <span class="b-meta">Hardware certificates</span>
+          </a>
+        `;
       }
     }
 
-    loadFaqMd();
-    loadSupportedApps();
-    loadReleases();
-    loadRecentBuilders();
+    // Share NaviGo button + modal
+    const shareOverlay = document.getElementById("shareOverlay");
+    const encUrl = encodeURIComponent(SITE_URL);
+    const encText = encodeURIComponent(SHARE_TEXT);
+    document.getElementById("shareX").href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    document.getElementById("shareReddit").href = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
+    document.getElementById("shareLinkedIn").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+    document.getElementById("shareWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + " " + SITE_URL)}`;
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "NaviGo 6-DOF Controller", text: SHARE_TEXT, url: SITE_URL });
+          return;
+        } catch (_) {}
+      }
+      shareOverlay.classList.add("open");
+      shareOverlay.setAttribute("aria-hidden", "false");
+    });
+
+    function closeShare() {
+      shareOverlay.classList.remove("open");
+      shareOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("shareClose").addEventListener("click", closeShare);
+    shareOverlay.addEventListener("click", (e) => {
+      if (e.target === shareOverlay) closeShare();
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(SITE_URL);
+        e.target.textContent = "Link copied!";
+        setTimeout(() => { e.target.textContent = "Copy link"; }, 1800);
+      } catch (_) {}
+    });
+
+    loadLatestTag();
+    loadStars();
+    loadBuilders();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b95b6597484247939c008d704163369b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

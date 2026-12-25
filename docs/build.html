@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parts &amp; BOM: NaviGo 6-DOF Controller</title>
+  <meta name="description" content="Complete Bill of Materials (around $20 in electronics) with AliExpress links, 9 printed parts, licensing clarity, and build guide links for NaviGo." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .split-head {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .split-head {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    .exploded-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 12px;
+    }
+
+    .exploded-wrap::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 168, 92, 0.16) 0%, rgba(201, 168, 92, 0) 70%);
+      pointer-events: none;
+    }
+
+    .exploded-wrap img {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55));
+    }
+
+    .buy-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--brass);
+      background: var(--brass-soft);
+      border: 1px solid rgba(201, 168, 92, 0.35);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .buy-link:hover {
+      border-color: var(--brass);
+      background: rgba(201, 168, 92, 0.2);
+    }
+
+    .bom-disclosure {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Unified Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="navigo-logo.png" alt="NaviGo" onerror="this.style.display='none'" />
+        NaviGo <small>by Eslam's Lab</small>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="start.html">Start</a>
+        <a href="NaviGo_3D_Manual.html">3D Manual</a>
+        <a href="build.html" class="active">Parts</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="certificate.html">Registry</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          Join Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <div class="split-head">
+        <div>
+          <span class="eyebrow">Bill of materials</span>
+          <h1>Parts &amp; build files.</h1>
+          <p class="lead" style="margin-top:12px;">
+            Everything you need runs off-the-shelf at 3.3V, around $20 total in electronics. Pick any one of the 8 supported IMU sensors; firmware auto-detects it on boot.
+          </p>
+          <div class="hero-actions" style="margin-top:20px;">
+            <a href="#files" class="btn btn-primary">Get STL files &darr;</a>
+            <a href="NaviGo_3D_Manual.html" class="btn btn-secondary">Inspect in 3D Manual &rarr;</a>
+          </div>
+        </div>
+        <div class="exploded-wrap">
+          <img
+            src="navigo_hero.webp"
+            alt="NaviGo 6-DOF Controller exploded view showing 9 printed parts and internal electronics"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Full BOM Table -->
+    <section style="padding-top:20px;">
+      <div class="sec-intro">
+        <div>
+          <h2>Electronics &amp; hardware</h2>
+          <p>Approximate pricing depends on seller and shipping to your region.</p>
+        </div>
+        <a href="specs.html" class="text-link">Technical specs &rarr;</a>
+      </div>
+
+      <div class="table-scroll">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th class="col-hl">Specification</th>
+              <th>Qty</th>
+              <th>Notes</th>
+              <th>Buy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Microcontroller</td>
+              <td class="col-hl">Waveshare RP2040-Zero (USB-C)</td>
+              <td>1</td>
+              <td class="col-dim">Composite USB Serial + HID</td>
+              <td><a href="https://s.click.aliexpress.com/e/_c3Foye7n" target="_blank" rel="noopener sponsored" class="buy-link">AliExpress &nearr;</a></td>
+            </tr>
+            <tr>
+              <td>IMU Sensor (choose 1)</td>
+              <td class="col-hl">MPU6050 (I2C) or ADXL335 (Analog) / MPU6500 / MPU9250 / ADXL345 / LIS3DH / MMA8452Q / BMI160</td>
+              <td>1</td>
+              <td class="col-dim">Auto-detected on boot (8 supported)</td>
+              <td><a href="https://s.click.aliexpress.com/e/_c4rP6EZx" target="_blank" rel="noopener sponsored" class="buy-link">AliExpress &nearr;</a></td>
+            </tr>
+            <tr>
+              <td>LED Ring</td>
+              <td class="col-hl">WS2812B 16-LED Ring</td>
+              <td>1</td>
+              <td class="col-dim">ID &ge; 42 mm, OD &le; 70 mm</td>
+              <td><a href="https://s.click.aliexpress.com/e/_c3W2TFY9" target="_blank" rel="noopener sponsored" class="buy-link">AliExpress &nearr;</a></td>
+            </tr>
+            <tr>
+              <td>Touch Sensors</td>
+              <td class="col-hl">TTP223 capacitive touch module (Red)</td>
+              <td>3</td>
+              <td class="col-dim">Mode and action controls</td>
+              <td><a href="https://s.click.aliexpress.com/e/_c4WOUYpj" target="_blank" rel="noopener sponsored" class="buy-link">AliExpress &nearr;</a></td>
+            </tr>
+            <tr>
+              <td>Power Rail</td>
+              <td class="col-hl">2x6 hole prototype stripboard</td>
+              <td>1</td>
+              <td class="col-dim">3.3V and GND distribution, no custom PCB</td>
+              <td><a href="https://s.click.aliexpress.com/e/_c3atk3mh" target="_blank" rel="noopener sponsored" class="buy-link">AliExpress &nearr;</a></td>
+            </tr>
+            <tr>
+              <td>Wiring</td>
+              <td class="col-hl">4-wire RGB ribbon / 22 AWG flexible wire</td>
+              <td>1 set</td>
+              <td class="col-dim">Keep slack so spring moves freely</td>
+              <td><a href="https://s.click.aliexpress.com/e/_c3qhGXT7" target="_blank" rel="noopener sponsored" class="buy-link">AliExpress &nearr;</a></td>
+            </tr>
+            <tr>
+              <td>Fasteners</td>
+              <td class="col-hl">M3 x 8 mm screws</td>
+              <td>16</td>
+              <td class="col-dim">Base, cap, and flexure mounts</td>
+              <td><a href="https://s.click.aliexpress.com/e/_c3IFz2Yh" target="_blank" rel="noopener sponsored" class="buy-link">AliExpress &nearr;</a></td>
+            </tr>
+            <tr>
+              <td>Diffuser Sheet</td>
+              <td class="col-hl">Translucent diffuser sheet (10 cm x 10 cm)</td>
+              <td>1</td>
+              <td class="col-dim">Softens LED ring glow (or print in translucent filament)</td>
+              <td class="col-dim">Local / Print</td>
+            </tr>
+            <tr>
+              <td>Printed Enclosure</td>
+              <td class="col-hl">9 printed parts (Parts 0 to 7 + Diffuser)</td>
+              <td>1 set</td>
+              <td class="col-dim">PETG recommended for the flexure spring</td>
+              <td><a href="#files" class="text-link" style="font-size:0.78rem;">STLs &darr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="bom-disclosure">
+        Disclosure: Some links above are AliExpress affiliate links, which help support Eslam's Lab at no extra cost to you.
+      </p>
+    </section>
+
+    <!-- Build Files & Guides -->
+    <section id="files">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Files &amp; guides</span>
+          <h2>Download the STLs and follow along.</h2>
+        </div>
+      </div>
+
+      <div class="choice-strip" style="margin-top:0;">
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">Free option</span>
+            <h3 style="margin-top:6px;">Instructables build guide</h3>
+            <p style="margin-top:6px;">Free STL files for the 9 printed parts plus the written assembly walkthrough.</p>
+          </div>
+          <a href="https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/" target="_blank" rel="noopener" class="text-link">Open Instructables &nearr;</a>
+        </div>
+
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">All-in-one bundle</span>
+            <h3 style="margin-top:6px;">Complete bundle on Gumroad</h3>
+            <p style="margin-top:6px;">Grab everything in one package with extras while supporting Eslam's Lab directly.</p>
+          </div>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="text-link">Get bundle on Gumroad &nearr;</a>
+        </div>
+      </div>
+
+      <div class="hero-actions" style="margin-top:22px;">
+        <a href="NaviGo_3D_Manual.html" class="btn btn-primary">Open 3D Manual &rarr;</a>
+        <a href="https://youtu.be/Sm0FoQflIkc" target="_blank" rel="noopener" class="btn btn-secondary">Watch V2.1 Assembly Video &nearr;</a>
+        <a href="https://hackaday.io/project/207454-navigo-v21-diy-6-dof-3d-navigation-controller" target="_blank" rel="noopener" class="btn btn-secondary">Hackaday.io Logs &nearr;</a>
+        <a href="start.html" class="btn btn-secondary">Step-by-step checklist &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Licensing Clarity -->
+    <section id="license">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Licensing</span>
+          <h2>Simple, honest terms.</h2>
+        </div>
+      </div>
+
+      <div class="apps-ledger">
+        <div class="app-row">
+          <div class="app-cat">Firmware &amp; Apps</div>
+          <div class="app-items">
+            Free to download and use (<code>.uf2</code> firmware, Windows/Linux/macOS installers, CAD plugins).<br />
+            <small>Licensed under PolyForm Strict 1.0.0.</small>
+          </div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">STL / 3MF &amp; Guides</div>
+          <div class="app-items">
+            For personal DIY builds and individual CAD/3D work.<br />
+            <small>NaviGo Personal DIY Licence v1.0. No commercial resale, kit production, or redistribution.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unified Footer -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="start.html">Where to Start</a>
+          <a href="build.html">Parts</a>
+          <a href="NaviGo_3D_Manual.html">3D Manual</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="specs.html">Specs</a>
+          <a href="certificate.html">Registry</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Contact Us (Discord)</a>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn-share" id="shareBtn">Share NaviGo</button>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Share Modal -->
+  <div class="share-overlay" id="shareOverlay" aria-hidden="true">
+    <div class="share-modal" role="dialog" aria-labelledby="shareTitle">
+      <div class="share-head">
+        <h3 id="shareTitle">Share NaviGo</h3>
+        <button type="button" class="share-close" id="shareClose" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-soft);">Can't donate right now? Sharing NaviGo helps just as much.</p>
+      <div class="share-grid">
+        <button type="button" id="copyLinkBtn">Copy link</button>
+        <a id="shareX" target="_blank" rel="noopener">Share on X</a>
+        <a id="shareReddit" target="_blank" rel="noopener">Share on Reddit</a>
+        <a id="shareLinkedIn" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <a id="shareWhatsApp" target="_blank" rel="noopener" style="grid-column: span 2;">Share on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SITE_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/";
+    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller for CAD, around $20 in electronics (no custom PCB).";
+    const shareOverlay = document.getElementById("shareOverlay");
+    const encUrl = encodeURIComponent(SITE_URL);
+    const encText = encodeURIComponent(SHARE_TEXT);
+    document.getElementById("shareX").href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    document.getElementById("shareReddit").href = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
+    document.getElementById("shareLinkedIn").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+    document.getElementById("shareWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + " " + SITE_URL)}`;
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "NaviGo 6-DOF Controller", text: SHARE_TEXT, url: SITE_URL });
+          return;
+        } catch (_) {}
+      }
+      shareOverlay.classList.add("open");
+      shareOverlay.setAttribute("aria-hidden", "false");
+    });
+
+    function closeShare() {
+      shareOverlay.classList.remove("open");
+      shareOverlay.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("shareClose").addEventListener("click", closeShare);
+    shareOverlay.addEventListener("click", (e) => { if (e.target === shareOverlay) closeShare(); });
+    document.getElementById("copyLinkBtn").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(SITE_URL);
+        e.target.textContent = "Link copied!";
+        setTimeout(() => { e.target.textContent = "Copy link"; }, 1800);
+      } catch (_) {}
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b95b6597484247939c008d704163369b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
