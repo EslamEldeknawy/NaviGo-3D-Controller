@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eslameldeknawy.github.io/NaviGo-3D-Controller/sitemap.xml

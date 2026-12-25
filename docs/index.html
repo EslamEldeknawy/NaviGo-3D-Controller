@@ -3,30 +3,141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NaviGo: DIY 6-DOF 3D Navigation Controller</title>
-  <meta name="description" content="DIY 3D navigation controller for CAD, around $20 in electronics. 9 printed parts, 8 auto-detected IMU sensors, desktop CAD and 10 verified WebCAD platforms." />
-  <meta property="og:title" content="NaviGo: Tilt the cap. Orbit the model." />
-  <meta property="og:description" content="DIY 3D navigation controller for CAD, around $20 in electronics. By Eslam's Lab." />
+  <title>NaviGo: DIY 3D Navigation Controller &amp; SpaceMouse Alternative</title>
+  <meta name="description" content="Build a DIY SpaceMouse alternative for CAD: SOLIDWORKS, Rhino, FreeCAD, Blender &amp; 10 WebCAD apps. Around $20 in electronics, no custom PCB, no coding." />
+  <link rel="canonical" href="https://eslameldeknawy.github.io/NaviGo-3D-Controller/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+  <meta property="og:title" content="NaviGo: DIY 3D Navigation Controller &amp; SpaceMouse Alternative" />
+  <meta property="og:description" content="Build a DIY SpaceMouse alternative for CAD around $20 in electronics. SOLIDWORKS, Rhino, FreeCAD, Blender, and 10 WebCAD platforms. No custom PCB, no coding." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/" />
   <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+  <meta property="og:image:alt" content="NaviGo DIY 3D navigation controller and SpaceMouse alternative" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NaviGo: DIY 3D Navigation Controller &amp; SpaceMouse Alternative" />
+  <meta name="twitter:description" content="Around $20 in electronics, no custom PCB, no coding. Works with SOLIDWORKS, Rhino, FreeCAD, Blender, and 10 WebCAD platforms." />
+  <meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data (JSON-LD) for Google & AI Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/#website",
+        "name": "NaviGo by Eslam's Lab",
+        "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/",
+        "description": "DIY 3D navigation controller and budget SpaceMouse alternative built with off-the-shelf 3.3V electronics."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/#creator",
+        "name": "Eslam Eldeknawy",
+        "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/",
+        "jobTitle": "Electrical Technician and Hardware Maker",
+        "sameAs": [
+          "https://github.com/EslamEldeknawy/NaviGo-3D-Controller",
+          "https://www.youtube.com/c/EslamsLab"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/#software",
+        "name": "NaviGo 3D Navigation Controller Firmware & MultiCAD Bridge",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Windows 10, Windows 11, Linux x86_64, macOS",
+        "softwareVersion": "2.1.4",
+        "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/downloads.html",
+        "downloadUrl": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/downloads.html",
+        "author": {
+          "@id": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/#creator"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free firmware, desktop installers, and MultiCAD Bridge for the NaviGo DIY 3D mouse supporting SOLIDWORKS, Rhino 7/8/9, FreeCAD, Inventor, AutoCAD, Blender, and 10 WebCAD platforms."
+      },
+      {
+        "@type": "VideoObject",
+        "name": "NaviGo 8-Platform Live CAD and WebCAD Demo",
+        "description": "Uncut live demonstration of the NaviGo DIY 3D navigation controller operating across desktop CAD applications and WebCAD platforms.",
+        "thumbnailUrl": "https://i.ytimg.com/vi/HrUuJDkjKqE/hqdefault.jpg",
+        "uploadDate": "2026-11-01T00:00:00Z",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/HrUuJDkjKqE",
+        "contentUrl": "https://youtu.be/HrUuJDkjKqE"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is NaviGo a SpaceMouse alternative?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, as a budget DIY alternative, not a copy. Commercial 3D mice use a proprietary 6-axis optical sensor and offer the best factory-calibrated feel. NaviGo uses a different principle: tilt and capacitive touch with an off-the-shelf IMU sensor, around $20 in electronics, with free personal DIY files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does it cost to build NaviGo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Around $20 in off-the-shelf electronics (an RP2040-Zero, a supported IMU sensor, three TTP223 touch sensors, and an optional 16-LED ring) plus 9 small 3D-printed parts. No custom PCB is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does NaviGo work with SOLIDWORKS, Rhino, FreeCAD, Blender, and Onshape?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Verified desktop applications in v2.1.4 include SOLIDWORKS, Autodesk Inventor, AutoCAD, Rhino 7/8/9, FreeCAD, SolidCraft, and Blender across Windows, Linux, and macOS. It also supports 10 WebCAD platforms including Onshape, Tinkercad, and SketchUp Web for Pan, Orbit, and Zoom."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to code to build or set up NaviGo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Firmware is provided as a ready-to-flash UF2 file and desktop setup uses one installer for Windows, Linux, or macOS. Sensitivity, deadzone, and axis directions are adjusted inside the built-in NaviGo Tuner without writing code."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is NaviGo open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The 3D-printable STL files and build guides are released under the NaviGo Personal DIY Licence v1.0, meaning they are free to download and build for yourself, not for commercial resale. Firmware, installers, and add-ins are published under PolyForm Strict 1.0.0 with zero telemetry."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
   <!-- Unified Navbar -->
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img src="navigo-logo.png" alt="NaviGo" onerror="this.style.display='none'" />
+      <a class="brand" href="./">
+        <img src="navigo-logo.png" alt="NaviGo DIY 3D navigation controller logo" width="26" height="26" onerror="this.style.display='none'" />
         NaviGo <small>by Eslam's Lab</small>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html" class="active">Home</a>
+        <a href="./" class="active">Home</a>
         <a href="start.html">Start</a>
         <a href="NaviGo_3D_Manual.html">3D Manual</a>
         <a href="build.html">Parts</a>
@@ -42,14 +153,17 @@
   </header>
 
   <main class="wrap">
-    <!-- 1. Hero: Video Showcase First -->
+    <!-- 1. Hero: Clear Search Identity + Honest Bridge + Video Showcase -->
     <section class="hero-showcase">
       <div class="version-meta">
         <span class="version-dot"></span>
         <span id="heroReleasePill">Free firmware and installers</span>
       </div>
-      <h1>Tilt the cap. Orbit the model.</h1>
-      <p class="lead">DIY 3D navigation controller for CAD, around $20 in electronics.</p>
+      <h1>DIY 3D Navigation Controller &amp; SpaceMouse Alternative</h1>
+      <p class="hero-tagline">Tilt the cap. Orbit the model.</p>
+      <p class="hero-bridge">
+        Looking for a SpaceMouse alternative you can build yourself? NaviGo is not a copy. It is a different principle: tilt and touch instead of a 6-axis sensor, around $20 in electronics, files free.
+      </p>
 
       <div class="hero-actions">
         <a href="start.html" class="btn btn-primary">Where to start &rarr;</a>
@@ -60,13 +174,13 @@
       </div>
 
       <div class="hero-stage">
-        <video autoplay loop muted playsinline poster="navigo-logo.png">
+        <video autoplay loop muted playsinline poster="navigo-logo.png" aria-label="NaviGo DIY 3D mouse orbiting a 3D CAD model">
           <source src="navigo-hero.mp4" type="video/mp4" />
         </video>
       </div>
 
       <div class="stat-line">
-        <span>9 printed parts · 8 auto-detected IMUs · No custom PCB</span>
+        <span>9 printed parts · 8 auto-detected IMUs · No custom PCB · No coding</span>
         <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener">Pre-assembled units &amp; kits waitlist &rarr;</a>
       </div>
 
@@ -154,7 +268,7 @@
 
         <div class="sc-stage">
           <div class="sc-frame">
-            <video id="scVideo" autoplay loop muted playsinline preload="metadata" poster="navigo-logo.png">
+            <video id="scVideo" autoplay loop muted playsinline preload="metadata" poster="navigo-logo.png" aria-label="NaviGo 3D navigation mode demonstration">
               <source id="scSource" src="demo-orbit.mp4" type="video/mp4" />
             </video>
           </div>
@@ -164,34 +278,39 @@
       </div>
     </section>
 
-    <!-- 3. Full YouTube Demos -->
+    <!-- 3. Full YouTube Demos (Lightweight Click-to-Load Facade) -->
     <section id="action">
       <div class="sec-intro">
         <div>
           <span class="eyebrow">Full walkthroughs</span>
           <h2>Real hardware. Uncut demos.</h2>
         </div>
-        <a href="NaviGo_3D_Manual.html" class="text-link">Interactive 3D Manual &rarr;</a>
+        <a href="NaviGo_3D_Manual.html" class="text-link">Interactive 3D assembly manual &rarr;</a>
       </div>
 
       <div class="demo-tabs" role="tablist">
-        <button class="demo-tab active" type="button" data-video="HrUuJDkjKqE" data-caption="8-Platform live CAD and WebCAD demo.">
+        <button class="demo-tab active" type="button" data-video="HrUuJDkjKqE" data-title="NaviGo 8-Platform Live CAD and WebCAD Demo" data-caption="8-Platform live CAD and WebCAD demo.">
           8-Platform CAD Demo
         </button>
-        <button class="demo-tab" type="button" data-video="Sm0FoQflIkc" data-caption="V2.1 assembly and wiring walkthrough.">
+        <button class="demo-tab" type="button" data-video="Sm0FoQflIkc" data-title="NaviGo V2.1 DIY 3D Mouse Assembly and Wiring Walkthrough" data-caption="V2.1 assembly and wiring walkthrough.">
           V2.1 Assembly Video
         </button>
       </div>
 
-      <div class="video-stage">
-        <iframe
-          id="demoFrame"
-          src="https://www.youtube-nocookie.com/embed/HrUuJDkjKqE?rel=0"
-          title="NaviGo 6-DOF Demo"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+      <div class="video-stage" id="videoStage">
+        <button type="button" class="yt-facade" id="ytFacade" aria-label="Play NaviGo 8-Platform Live CAD and WebCAD Demo on YouTube">
+          <img
+            id="ytThumb"
+            src="https://i.ytimg.com/vi/HrUuJDkjKqE/hqdefault.jpg"
+            alt="NaviGo DIY SpaceMouse alternative 8-platform CAD demo video thumbnail"
+            width="480"
+            height="360"
+            loading="lazy"
+          />
+          <span class="yt-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
       </div>
 
       <div class="demo-note">
@@ -207,7 +326,7 @@
           <span class="eyebrow">Compatibility</span>
           <h2>Desktop CAD &amp; 10 WebCAD platforms.</h2>
         </div>
-        <a href="specs.html" class="text-link">Full specs &rarr;</a>
+        <a href="specs.html" class="text-link">Full technical specs &rarr;</a>
       </div>
 
       <div class="apps-ledger">
@@ -240,12 +359,13 @@
       </div>
     </section>
 
-    <!-- 5. At-a-Glance Comparison -->
+    <!-- 5. Honest At-a-Glance Comparison -->
     <section id="compare">
       <div class="sec-intro">
         <div>
-          <span class="eyebrow">Comparison</span>
-          <h2>An approachable way to try 6-DOF.</h2>
+          <span class="eyebrow">Honest Comparison</span>
+          <h2>NaviGo vs. Commercial 3D Mice.</h2>
+          <p>Commercial hardware feels better out of the box. NaviGo gives makers and students a genuinely useful 3D navigation controller you can print and build for around $20.</p>
         </div>
       </div>
 
@@ -253,8 +373,8 @@
         <table class="clean-table">
           <thead>
             <tr>
-              <th></th>
-              <th class="col-hl">NaviGo 6-DOF</th>
+              <th>Feature</th>
+              <th class="col-hl">NaviGo (DIY)</th>
               <th>Commercial SpaceMouse</th>
             </tr>
           </thead>
@@ -265,19 +385,29 @@
               <td class="col-dim">$150 to $400+</td>
             </tr>
             <tr>
-              <td>Sensors</td>
-              <td class="col-hl">8 auto-detected IMUs + PETG flexure</td>
-              <td class="col-dim">Proprietary optical / Hall module</td>
+              <td>Principle &amp; Sensors</td>
+              <td class="col-hl">Tilt + capacitive touch (8 auto-detected IMUs + PETG flexure)</td>
+              <td class="col-dim">Proprietary 6-axis optical / Hall sensor</td>
             </tr>
             <tr>
-              <td>Setup</td>
-              <td class="col-hl">DIY today · Kits &amp; ready-made coming soon</td>
-              <td class="col-dim">Plug and play</td>
+              <td>Feel &amp; Precision</td>
+              <td class="col-hl">Smooth after a short learning curve (high value for $20)</td>
+              <td class="col-dim"><strong>Best feel out of the box</strong> (factory-calibrated)</td>
+            </tr>
+            <tr>
+              <td>Desktop CAD &amp; OS</td>
+              <td class="col-hl">SOLIDWORKS, Rhino, FreeCAD, Inventor, AutoCAD, Blender (Win, Linux, macOS)</td>
+              <td class="col-dim">Broad native CAD support (strongest on Windows)</td>
             </tr>
             <tr>
               <td>WebCAD</td>
-              <td class="col-hl">10 verified platforms</td>
-              <td class="col-dim">Limited native support</td>
+              <td class="col-hl">10 verified browser platforms (Onshape, Tinkercad, SketchUp Web, and more)</td>
+              <td class="col-dim">Limited native browser support</td>
+            </tr>
+            <tr>
+              <td>Setup &amp; Build</td>
+              <td class="col-hl">DIY build today, no custom PCB, no coding (kits planned)</td>
+              <td class="col-dim">Plug and play</td>
             </tr>
           </tbody>
         </table>
@@ -287,17 +417,65 @@
         <div class="choice-box">
           <h3>Build it today (around $20)</h3>
           <p>Free firmware, installers, and a clear 10-step build roadmap.</p>
-          <a href="start.html" class="text-link">Where to Start &rarr;</a>
+          <a href="start.html" class="text-link">Follow the 10-step build guide &rarr;</a>
         </div>
         <div class="choice-box">
           <h3>Want it ready-made?</h3>
           <p>Pre-assembled units and DIY hardware kits are planned.</p>
-          <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="text-link">Join the waitlist &rarr;</a>
+          <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="text-link">Join the hardware waitlist &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- 6. Verified Builders Registry -->
+    <!-- 6. Crawlable Quick FAQ -->
+    <section id="faq">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Quick Answers</span>
+          <h2>Common questions before you build.</h2>
+        </div>
+        <a href="faq.html" class="text-link">Read full FAQ &rarr;</a>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Is NaviGo a SpaceMouse alternative?</summary>
+          <div class="faq-body">
+            <p>Yes, as a budget DIY alternative, not a copy. Commercial 3D mice use a proprietary 6-axis optical sensor and offer the best factory-calibrated feel. NaviGo uses a different principle: tilt and capacitive touch with an off-the-shelf IMU sensor, around $20 in electronics, with free personal DIY files.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How much does it cost to build NaviGo?</summary>
+          <div class="faq-body">
+            <p>Around $20 in off-the-shelf electronics (an RP2040-Zero, a supported IMU sensor, three TTP223 touch sensors, and an optional 16-LED ring) plus 9 small 3D-printed parts. No custom PCB is required. See the full <a href="build.html">NaviGo parts list and BOM</a>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Does NaviGo work with SOLIDWORKS, Rhino, FreeCAD, Blender, and Onshape?</summary>
+          <div class="faq-body">
+            <p>Yes. Verified desktop applications in v2.1.4 include SOLIDWORKS, Autodesk Inventor, AutoCAD, Rhino 7/8/9, FreeCAD, SolidCraft, and Blender across Windows, Linux, and macOS. It also supports 10 WebCAD platforms including Onshape, Tinkercad, and SketchUp Web for Pan, Orbit, and Zoom. Check the <a href="specs.html">full compatibility specs</a>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do I need to code to build or set up NaviGo?</summary>
+          <div class="faq-body">
+            <p>No. Firmware is provided as a ready-to-flash UF2 file and desktop setup uses one installer for Windows, Linux, or macOS. Sensitivity, deadzone, and axis directions are adjusted inside the built-in NaviGo Tuner without writing code. Go to <a href="downloads.html">NaviGo firmware and installers</a> or the <a href="start.html">Where to Start guide</a>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is NaviGo open source?</summary>
+          <div class="faq-body">
+            <p>No. The 3D-printable STL files and build guides are released under the NaviGo Personal DIY Licence v1.0, meaning they are free to download and build for yourself, not for commercial resale. Firmware, installers, and add-ins are published under PolyForm Strict 1.0.0 with zero telemetry.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 7. Verified Builders Registry -->
     <section id="registry">
       <div class="sec-intro">
         <div>
@@ -315,13 +493,16 @@
       </div>
     </section>
 
-    <!-- 7. Maker Bio -->
+    <!-- 8. Maker Bio -->
     <section id="about">
       <div class="maker-mini">
         <div class="maker-photo">
           <img
             src="eslam.jpg"
-            alt="Eslam Eldeknawy"
+            alt="Eslam Eldeknawy, electrical technician and creator of the NaviGo DIY 3D mouse"
+            width="96"
+            height="96"
+            loading="lazy"
             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.classList.add('fallback-logo');this.src='navigo-logo.png';}"
           />
         </div>
@@ -354,11 +535,11 @@
         </div>
         <div class="footer-actions">
           <button type="button" class="btn-share" id="shareBtn">Share NaviGo</button>
-          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=homepage&amp;utm_campaign=footer_support" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
         </div>
       </div>
       <p class="footer-legal">
-        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry.
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry. SpaceMouse is a registered trademark of 3Dconnexion. NaviGo is an independent DIY project not affiliated with 3Dconnexion.
       </p>
     </footer>
   </main>
@@ -386,7 +567,7 @@
     const GITHUB_RELEASES_API = "https://api.github.com/repos/EslamEldeknawy/NaviGo-3D-Controller/releases?per_page=1";
     const WORKER_URL = "https://navigo-cert.sallosallo.workers.dev";
     const SITE_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/";
-    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller for CAD, around $20 in electronics (no custom PCB).";
+    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller and SpaceMouse alternative for CAD, around $20 in electronics (no custom PCB).";
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({
@@ -440,15 +621,53 @@
       });
     });
 
-    // YouTube walkthrough switcher
+    // Lightweight YouTube Facade + Walkthrough Switcher
+    const videoStage = document.getElementById("videoStage");
+    let currentVideoId = "HrUuJDkjKqE";
+    let currentVideoTitle = "NaviGo 8-Platform Live CAD and WebCAD Demo";
+    let iframeLoaded = false;
+
+    function mountYouTubeIframe(vid, title, autoplay) {
+      const iframe = document.createElement("iframe");
+      iframe.id = "demoFrame";
+      iframe.src = `https://www.youtube-nocookie.com/embed/${vid}?rel=0${autoplay ? "&autoplay=1" : ""}`;
+      iframe.title = title;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      videoStage.innerHTML = "";
+      videoStage.appendChild(iframe);
+      iframeLoaded = true;
+    }
+
+    const ytFacade = document.getElementById("ytFacade");
+    if (ytFacade) {
+      ytFacade.addEventListener("click", () => {
+        mountYouTubeIframe(currentVideoId, currentVideoTitle, true);
+      });
+    }
+
     document.querySelectorAll(".demo-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".demo-tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const vid = btn.dataset.video;
-        document.getElementById("demoFrame").src = `https://www.youtube-nocookie.com/embed/${vid}?rel=0`;
+        currentVideoId = btn.dataset.video;
+        currentVideoTitle = btn.dataset.title || "NaviGo 6-DOF Demo";
         document.getElementById("demoCaption").textContent = btn.dataset.caption;
-        document.getElementById("demoYtLink").href = `https://youtu.be/${vid}`;
+        document.getElementById("demoYtLink").href = `https://youtu.be/${currentVideoId}`;
+
+        if (iframeLoaded) {
+          mountYouTubeIframe(currentVideoId, currentVideoTitle, false);
+        } else {
+          const thumb = document.getElementById("ytThumb");
+          const facade = document.getElementById("ytFacade");
+          if (thumb) {
+            thumb.src = `https://i.ytimg.com/vi/${currentVideoId}/hqdefault.jpg`;
+            thumb.alt = `${currentVideoTitle} video thumbnail`;
+          }
+          if (facade) {
+            facade.setAttribute("aria-label", `Play ${currentVideoTitle} on YouTube`);
+          }
+        }
       });
     });
 
