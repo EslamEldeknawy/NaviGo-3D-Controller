@@ -1001,10 +1001,23 @@
 
     async function loadRegistry() {
       try {
-        const res = await fetch(`${RAW_REGISTRY_URL}?t=${Date.now()}`);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!Array.isArray(data)) return;
+        let data = [];
+        try {
+          const workerRes = await fetch(`${WORKER_URL}/builders`, { cache: "no-store" });
+          if (workerRes.ok) {
+            const parsed = await workerRes.json();
+            data = Array.isArray(parsed) ? parsed : (parsed.builders || []);
+          }
+        } catch (_) {}
+
+        if (!data.length) {
+          const rawRes = await fetch(`${RAW_REGISTRY_URL}?t=${Date.now()}`, { cache: "no-store" });
+          if (rawRes.ok) {
+            const parsedRaw = await rawRes.json();
+            if (Array.isArray(parsedRaw)) data = parsedRaw;
+          }
+        }
+        if (!Array.isArray(data) || !data.length) return;
 
         allBuilders = data;
         document.getElementById("builderCount").textContent = `${data.length} Registered Unit${data.length === 1 ? "" : "s"}`;
@@ -1016,9 +1029,9 @@
               <td class="mono col-hl" style="color: var(--brass); font-weight: 700;">${escapeHtml(b.serial)}</td>
               <td style="font-weight: 600; color: var(--text);">${escapeHtml(b.builderName)}</td>
               <td>${escapeHtml(b.country || "Global")}</td>
-              <td class="mono">${escapeHtml(b.sensor)}</td>
-              <td>${escapeHtml(b.batch)}</td>
-              <td class="mono">${escapeHtml(b.issuedAt)}</td>
+              <td class="mono">${escapeHtml(b.sensor || "")}</td>
+              <td>${escapeHtml(b.batch || "")}</td>
+              <td class="mono">${escapeHtml(b.issuedAt || "")}</td>
             </tr>
           `).join("");
 
