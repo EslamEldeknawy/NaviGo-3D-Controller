@@ -3,8 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Where to Start: NaviGo 6-DOF Controller</title>
-  <meta name="description" content="Step-by-step roadmap to build your own NaviGo 6-DOF 3D navigation controller, from downloading the 9 printed parts to flashing firmware and tuning." />
+  <title>How to Build a DIY 3D Mouse (10-Step Guide): NaviGo</title>
+  <meta name="description" content="10-step DIY SpaceMouse alternative build guide: print 9 parts, wire ~$20 RP2040 electronics with no custom PCB, flash UF2 firmware, and tune for CAD." />
+  <link rel="canonical" href="https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+  <meta property="og:title" content="How to Build NaviGo: 10-Step DIY 3D Mouse Guide" />
+  <meta property="og:description" content="Follow the 10-step build roadmap to print, wire, flash, and tune your ~$20 DIY SpaceMouse alternative with no custom PCB and no coding." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html" />
+  <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+  <meta property="og:image:alt" content="NaviGo 10-step DIY 3D navigation controller build roadmap" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Build a DIY 3D Mouse (10-Step Guide): NaviGo" />
+  <meta name="twitter:description" content="10-step DIY SpaceMouse alternative build guide: print 9 parts, wire ~$20 RP2040 electronics with no custom PCB, flash UF2 firmware, and tune for CAD." />
+  <meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,18 +40,148 @@
     .choice-head { display: flex; align-items: center; gap: 9px; }
     .choice-head svg { width: 18px; height: 18px; color: var(--brass); flex-shrink: 0; }
   </style>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "NaviGo Home",
+            "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Where to Start (10-Step Build Guide)",
+            "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html"
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Build a DIY 3D Mouse (NaviGo SpaceMouse Alternative)",
+        "description": "Complete 10-step build guide for the NaviGo DIY 3D navigation controller using around $20 in off-the-shelf 3.3V electronics, 9 printed parts, and no custom PCB.",
+        "estimatedCost": {
+          "@type": "MonetaryAmount",
+          "currency": "USD",
+          "value": "20"
+        },
+        "supply": [
+          {
+            "@type": "HowToSupply",
+            "name": "Waveshare RP2040-Zero microcontroller"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "1 supported IMU sensor (ADXL335, MPU6050, MPU6500, MPU9250, ADXL345, LIS3DH, MMA8452Q, or BMI160)"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "3x TTP223 capacitive touch modules"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "WS2812B 16-LED ring"
+          },
+          {
+            "@type": "HowToSupply",
+            "name": "9 3D-printed enclosure parts (PETG recommended for the flexure spring)"
+          }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Get the files",
+            "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html#step-01",
+            "text": "Download the free STL files from Instructables, or grab the complete bundle with extras on Gumroad."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Print the 9 parts",
+            "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html#step-02",
+            "text": "Slice and print Parts 0 through 7 plus the Diffuser. Use PETG for the flexure spring so it self-centers smoothly."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Check or buy the BOM",
+            "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html#step-03",
+            "text": "Gather around $20 in off-the-shelf electronics: RP2040-Zero, any of the 8 supported IMUs, 16-LED ring, 3 touch modules, screws, and wires."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Check assembly order in 3D",
+            "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html#step-04",
+            "text": "Rotate the interactive 3D manual to inspect how every part stacks before assembly."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "Follow the wiring and soldering guide",
+            "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html#step-05",
+            "text": "Wire the RP2040-Zero, IMU, 3 TTP223 touch pads, and WS2812B ring over a compact 2x6 stripboard power rail."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 6,
+            "name": "Assemble parts and electronics",
+            "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html#step-06",
+            "text": "Seat the electronics inside the printed base, route flexible 22 AWG wires with slack for the flexure spring, and fasten with M3x8mm screws."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 7,
+            "name": "Watch the assembly video if needed",
+            "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html#step-07",
+            "text": "Use the V2.1 assembly and wiring walkthrough video on YouTube as a visual reference for any mechanical step."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 8,
+            "name": "Connect USB before closing the base, then flash",
+            "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html#step-08",
+            "text": "Plug in USB-C before sealing the bottom cover, run the NaviGo installer, or hold BOOT and drag NaviGo.uf2 onto the drive."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 9,
+            "name": "Launch your unit and claim your certificate",
+            "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html#step-09",
+            "text": "Start the MultiCAD Bridge, test NaviGo in your CAD app, and verify your RP2040 over USB to issue your official build certificate."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 10,
+            "name": "Dial it in with the Tuner",
+            "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/start.html#step-10",
+            "text": "Open the built-in NaviGo Tuner to adjust sensitivity, deadzone, and axis directions for your hand."
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
   <!-- Unified Navbar -->
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img src="navigo-logo.png" alt="NaviGo" onerror="this.style.display='none'" />
+      <a class="brand" href="./">
+        <img src="navigo-logo.png" alt="NaviGo DIY 3D navigation controller logo" width="26" height="26" onerror="this.style.display='none'" />
         NaviGo <small>by Eslam's Lab</small>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+        <a href="./">Home</a>
         <a href="start.html" class="active">Start</a>
         <a href="NaviGo_3D_Manual.html">3D Manual</a>
         <a href="build.html">Parts</a>
@@ -54,7 +199,7 @@
   <main class="wrap">
     <section class="page-head">
       <span class="eyebrow">Builder roadmap</span>
-      <h1>Where to start.</h1>
+      <h1>How to build NaviGo: 10-step guide.</h1>
       <p class="lead" style="margin-top:12px;">
         Follow these 10 steps in order to build your NaviGo from scratch, around $20 in electronics and no custom PCB.
       </p>
@@ -74,7 +219,7 @@
             <p>Download the free STL files from Instructables, or grab the complete bundle with extras on Gumroad if you want everything in one package.</p>
             <div class="step-actions">
               <a href="https://www.instructables.com/NaviGo-PCB-Free-DIY-3D-Navigation-CAD-Mouse-Under-/" target="_blank" rel="noopener" class="text-link">Free STLs on Instructables &nearr;</a>
-              <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="text-link">Complete bundle on Gumroad &nearr;</a>
+              <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=start_page&amp;utm_campaign=step01_bundle" target="_blank" rel="noopener" class="text-link">Complete bundle on Gumroad &nearr;</a>
             </div>
           </div>
         </div>
@@ -176,7 +321,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15l-3.5-3.5a5 5 0 1 1 7 0L12 15z"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.11"/></svg>
               <h3>Launch your unit and claim your certificate</h3>
             </div>
-            <p>Start the Multi-CAD Bridge, test it in your favorite CAD app, then verify your RP2040 hardware over USB to issue your official build certificate.</p>
+            <p>Start the Multi-CAD Bridge, test it in <a href="solidworks.html" class="app-inline-link">SOLIDWORKS</a>, <a href="freecad.html" class="app-inline-link">FreeCAD</a>, <a href="rhino.html" class="app-inline-link">Rhino</a>, <a href="blender.html" class="app-inline-link">Blender</a>, or <a href="onshape.html" class="app-inline-link">Onshape</a>, then verify your RP2040 hardware over USB to issue your official build certificate.</p>
             <div class="step-actions">
               <a href="certificate.html" class="text-link">Issue hardware certificate &rarr;</a>
             </div>
@@ -222,6 +367,7 @@
     <footer>
       <div class="footer-top">
         <div class="footer-links">
+          <a href="./">Home</a>
           <a href="start.html">Where to Start</a>
           <a href="build.html">Parts</a>
           <a href="NaviGo_3D_Manual.html">3D Manual</a>
@@ -233,11 +379,11 @@
         </div>
         <div class="footer-actions">
           <button type="button" class="btn-share" id="shareBtn">Share NaviGo</button>
-          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=start_page&amp;utm_campaign=footer_support" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
         </div>
       </div>
       <p class="footer-legal">
-        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry.
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry. SpaceMouse is a registered trademark of 3Dconnexion. NaviGo is an independent DIY project not affiliated with 3Dconnexion.
       </p>
     </footer>
   </main>
@@ -328,7 +474,7 @@
     loadChecklistState();
 
     const SITE_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/";
-    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller for CAD, around $20 in electronics (no custom PCB).";
+    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller and SpaceMouse alternative for CAD, around $20 in electronics (no custom PCB).";
     const shareOverlay = document.getElementById("shareOverlay");
     const encUrl = encodeURIComponent(SITE_URL);
     const encText = encodeURIComponent(SHARE_TEXT);

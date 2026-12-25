@@ -3,8 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parts &amp; BOM: NaviGo 6-DOF Controller</title>
-  <meta name="description" content="Complete Bill of Materials (around $20 in electronics) with AliExpress links, 9 printed parts, licensing clarity, and build guide links for NaviGo." />
+  <title>Parts &amp; BOM (~$20): NaviGo DIY SpaceMouse Alternative</title>
+  <meta name="description" content="Complete ~$20 BOM for the NaviGo DIY SpaceMouse alternative: RP2040-Zero, 8 auto-detected IMUs, TTP223 touch sensors, 9 printed parts, no custom PCB." />
+  <link rel="canonical" href="https://eslameldeknawy.github.io/NaviGo-3D-Controller/build.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+  <meta property="og:title" content="Parts &amp; BOM (~$20): NaviGo DIY 3D Mouse" />
+  <meta property="og:description" content="Off-the-shelf 3.3V electronics list (~$20 total), 8 auto-detected IMU options, 9 printed parts, and free personal DIY STL files." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/build.html" />
+  <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+  <meta property="og:image:alt" content="NaviGo DIY 3D mouse exploded view showing 9 printed parts and RP2040 electronics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Parts &amp; BOM (~$20): NaviGo DIY SpaceMouse Alternative" />
+  <meta name="twitter:description" content="Complete ~$20 BOM for the NaviGo DIY SpaceMouse alternative: RP2040-Zero, 8 auto-detected IMUs, TTP223 touch sensors, 9 printed parts, no custom PCB." />
+  <meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,18 +97,97 @@
       line-height: 1.6;
     }
   </style>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "NaviGo Home",
+            "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Parts & BOM",
+            "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/build.html"
+          }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "NaviGo DIY 3D Mouse Bill of Materials (~$20 Electronics)",
+        "description": "Off-the-shelf 3.3V electronics and 9 printed parts required to build the NaviGo DIY SpaceMouse alternative with no custom PCB.",
+        "numberOfItems": 9,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Waveshare RP2040-Zero (USB-C microcontroller)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "1 of 8 auto-detected IMU sensors (MPU6050, ADXL335, MPU6500, MPU9250, ADXL345, LIS3DH, MMA8452Q, or BMI160)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "WS2812B 16-LED Ring (ID >= 42 mm, OD <= 70 mm)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "3x TTP223 capacitive touch modules (Red)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "2x6 hole prototype stripboard (3.3V and GND power rail, no custom PCB)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "4-wire RGB ribbon or 22 AWG flexible wire"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "16x M3 x 8 mm screws"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "Translucent diffuser sheet (10 cm x 10 cm)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "9 3D-printed parts (Parts 0 to 7 plus Diffuser, PETG recommended for flexure spring)"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
   <!-- Unified Navbar -->
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img src="navigo-logo.png" alt="NaviGo" onerror="this.style.display='none'" />
+      <a class="brand" href="./">
+        <img src="navigo-logo.png" alt="NaviGo DIY 3D navigation controller logo" width="26" height="26" onerror="this.style.display='none'" />
         NaviGo <small>by Eslam's Lab</small>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+        <a href="./">Home</a>
         <a href="start.html">Start</a>
         <a href="NaviGo_3D_Manual.html">3D Manual</a>
         <a href="build.html" class="active">Parts</a>
@@ -113,7 +207,7 @@
       <div class="split-head">
         <div>
           <span class="eyebrow">Bill of materials</span>
-          <h1>Parts &amp; build files.</h1>
+          <h1>DIY 3D Mouse Parts &amp; BOM (~$20).</h1>
           <p class="lead" style="margin-top:12px;">
             Everything you need runs off-the-shelf at 3.3V, around $20 total in electronics. Pick any one of the 8 supported IMU sensors; firmware auto-detects it on boot.
           </p>
@@ -251,7 +345,7 @@
             <h3 style="margin-top:6px;">Complete bundle on Gumroad</h3>
             <p style="margin-top:6px;">Grab everything in one package with extras while supporting Eslam's Lab directly.</p>
           </div>
-          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="text-link">Get bundle on Gumroad &nearr;</a>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=build_page&amp;utm_campaign=bom_bundle" target="_blank" rel="noopener" class="text-link">Get bundle on Gumroad &nearr;</a>
         </div>
       </div>
 
@@ -290,10 +384,29 @@
       </div>
     </section>
 
+    <!-- Dedicated CAD Guides -->
+    <section id="cad-guides">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">CAD Setup Guides</span>
+          <h2>Dedicated guides by CAD platform.</h2>
+        </div>
+        <a href="specs.html" class="text-link">Full compatibility specs &rarr;</a>
+      </div>
+      <div class="cad-crosslinks">
+        <a href="solidworks.html" class="cad-pill">SOLIDWORKS Guide &rarr;</a>
+        <a href="freecad.html" class="cad-pill">FreeCAD Guide &rarr;</a>
+        <a href="rhino.html" class="cad-pill">Rhino 7/8/9 Guide &rarr;</a>
+        <a href="blender.html" class="cad-pill">Blender Guide &rarr;</a>
+        <a href="onshape.html" class="cad-pill">Onshape &amp; WebCAD Guide &rarr;</a>
+      </div>
+    </section>
+
     <!-- Unified Footer -->
     <footer>
       <div class="footer-top">
         <div class="footer-links">
+          <a href="./">Home</a>
           <a href="start.html">Where to Start</a>
           <a href="build.html">Parts</a>
           <a href="NaviGo_3D_Manual.html">3D Manual</a>
@@ -305,11 +418,11 @@
         </div>
         <div class="footer-actions">
           <button type="button" class="btn-share" id="shareBtn">Share NaviGo</button>
-          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=build_page&amp;utm_campaign=footer_support" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
         </div>
       </div>
       <p class="footer-legal">
-        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry.
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry. SpaceMouse is a registered trademark of 3Dconnexion. NaviGo is an independent DIY project not affiliated with 3Dconnexion.
       </p>
     </footer>
   </main>
@@ -334,7 +447,7 @@
 
   <script>
     const SITE_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/";
-    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller for CAD, around $20 in electronics (no custom PCB).";
+    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller and SpaceMouse alternative for CAD, around $20 in electronics (no custom PCB).";
     const shareOverlay = document.getElementById("shareOverlay");
     const encUrl = encodeURIComponent(SITE_URL);
     const encText = encodeURIComponent(SHARE_TEXT);

@@ -3,8 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Technical Specs: NaviGo 6-DOF Controller</title>
-  <meta name="description" content="Hardware architecture, 8 supported IMU sensors, 9 printed parts, USB protocol, and compatibility details for NaviGo." />
+  <title>Technical Specs &amp; Compatibility: NaviGo DIY 3D Mouse</title>
+  <meta name="description" content="Full technical specs for the NaviGo DIY 3D navigation controller: RP2040-Zero, 8 auto-detected IMUs, 9 printed parts, desktop CAD, and 10 WebCAD platforms." />
+  <link rel="canonical" href="https://eslameldeknawy.github.io/NaviGo-3D-Controller/specs.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+  <meta property="og:title" content="Technical Specs &amp; Compatibility: NaviGo DIY 3D Mouse" />
+  <meta property="og:description" content="Hardware architecture, 8 auto-detected IMU sensors, Windows/Linux/macOS support, desktop CAD bridge modes, and 10 verified WebCAD platforms." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/specs.html" />
+  <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+  <meta property="og:image:alt" content="NaviGo DIY 3D mouse hardware specifications and CAD compatibility" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Technical Specs &amp; Compatibility: NaviGo DIY 3D Mouse" />
+  <meta name="twitter:description" content="Full technical specs for the NaviGo DIY 3D navigation controller: RP2040-Zero, 8 auto-detected IMUs, 9 printed parts, desktop CAD, and 10 WebCAD platforms." />
+  <meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,18 +38,54 @@
       flex-shrink: 0;
     }
   </style>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "NaviGo Home",
+            "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Technical Specifications",
+            "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/specs.html"
+          }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "NaviGo DIY 3D Navigation Controller Technical Specifications & Compatibility",
+        "description": "Complete hardware architecture, 8 auto-detected IMU sensors, RP2040-Zero USB protocol, desktop CAD MultiCAD Bridge modes, and 10 verified WebCAD platforms.",
+        "author": {
+          "@type": "Person",
+          "name": "Eslam Eldeknawy"
+        },
+        "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/specs.html"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
   <!-- Unified Navbar -->
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img src="navigo-logo.png" alt="NaviGo" onerror="this.style.display='none'" />
+      <a class="brand" href="./">
+        <img src="navigo-logo.png" alt="NaviGo DIY 3D navigation controller logo" width="26" height="26" onerror="this.style.display='none'" />
         NaviGo <small>by Eslam's Lab</small>
       </a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="start.html">Start</a>
         <a href="NaviGo_3D_Manual.html">3D Manual</a>
         <a href="build.html">Parts</a>
@@ -42,7 +93,7 @@
         <a href="certificate.html">Registry</a>
         <a href="faq.html">FAQ</a>
         <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
-          <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
           Join Discord
         </a>
       </nav>
@@ -161,13 +212,13 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>SOLIDWORKS</td><td class="col-hl">COM Direct</td><td>Verified</td><td>Full 6-DOF control</td></tr>
+            <tr><td><a href="solidworks.html" class="app-inline-link">SOLIDWORKS</a></td><td class="col-hl">COM Direct</td><td>Verified</td><td>Full 6-DOF control</td></tr>
             <tr><td>Autodesk Inventor</td><td class="col-hl">COM Direct (InventorAdapter)</td><td>Verified</td><td>Full 6-DOF control</td></tr>
             <tr><td>AutoCAD</td><td class="col-hl">Native Plugin</td><td>Verified</td><td>Native plugin in payload\AutoCAD</td></tr>
-            <tr><td>Rhino 7 / 8 / 9</td><td class="col-hl">UDP Listener (:19742)</td><td>Verified</td><td>Auto profile switching and presets</td></tr>
+            <tr><td><a href="rhino.html" class="app-inline-link">Rhino 7 / 8 / 9</a></td><td class="col-hl">UDP Listener (:19742)</td><td>Verified</td><td>Auto profile switching and presets</td></tr>
             <tr><td>SolidCraft</td><td class="col-hl">USB HID</td><td>Verified</td><td>Automatic serial release</td></tr>
-            <tr><td>Blender</td><td class="col-hl">Plugin</td><td>Verified</td><td>Automatic serial release</td></tr>
-            <tr><td>FreeCAD</td><td class="col-hl">Workbench / Plugin</td><td>Verified</td><td>Verified on macOS Monterey and Linux</td></tr>
+            <tr><td><a href="blender.html" class="app-inline-link">Blender</a></td><td class="col-hl">Plugin</td><td>Verified</td><td>Automatic serial release</td></tr>
+            <tr><td><a href="freecad.html" class="app-inline-link">FreeCAD</a></td><td class="col-hl">Workbench / Plugin</td><td>Verified</td><td>Verified on macOS Monterey and Linux</td></tr>
             <tr><td>Solid Edge</td><td class="col-hl">COM Direct</td><td>Pending testing</td><td>Added in v2.1.4</td></tr>
             <tr><td>CATIA</td><td class="col-hl">COM Direct</td><td>Pending testing</td><td>Added in v2.1.4</td></tr>
             <tr><td>Cura / OrcaSlicer</td><td class="col-hl">USB HID</td><td>Pending testing</td><td>Added in v2.1.4</td></tr>
@@ -194,7 +245,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td class="col-hl">Onshape</td><td>Pan / Orbit / Zoom</td></tr>
+            <tr><td>1</td><td class="col-hl"><a href="onshape.html" class="app-inline-link">Onshape</a></td><td>Pan / Orbit / Zoom</td></tr>
             <tr><td>2</td><td class="col-hl">Tinkercad</td><td>Pan / Orbit / Zoom</td></tr>
             <tr><td>3</td><td class="col-hl">SketchUp Web</td><td>Pan / Orbit / Zoom</td></tr>
             <tr><td>4</td><td class="col-hl">Layerling</td><td>Pan / Orbit / Zoom</td></tr>
@@ -227,10 +278,29 @@
       </div>
     </section>
 
+    <!-- Dedicated CAD Guides -->
+    <section id="cad-guides">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">CAD Setup Guides</span>
+          <h2>Dedicated guides by CAD platform.</h2>
+        </div>
+        <a href="specs.html" class="text-link">Full compatibility specs &rarr;</a>
+      </div>
+      <div class="cad-crosslinks">
+        <a href="solidworks.html" class="cad-pill">SOLIDWORKS Guide &rarr;</a>
+        <a href="freecad.html" class="cad-pill">FreeCAD Guide &rarr;</a>
+        <a href="rhino.html" class="cad-pill">Rhino 7/8/9 Guide &rarr;</a>
+        <a href="blender.html" class="cad-pill">Blender Guide &rarr;</a>
+        <a href="onshape.html" class="cad-pill">Onshape &amp; WebCAD Guide &rarr;</a>
+      </div>
+    </section>
+
     <!-- Unified Footer -->
     <footer>
       <div class="footer-top">
         <div class="footer-links">
+          <a href="./">Home</a>
           <a href="start.html">Where to Start</a>
           <a href="build.html">Parts</a>
           <a href="NaviGo_3D_Manual.html">3D Manual</a>
@@ -242,11 +312,11 @@
         </div>
         <div class="footer-actions">
           <button type="button" class="btn-share" id="shareBtn">Share NaviGo</button>
-          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=specs_page&amp;utm_campaign=footer_support" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
         </div>
       </div>
       <p class="footer-legal">
-        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry.
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry. SpaceMouse is a registered trademark of 3Dconnexion. NaviGo is an independent DIY project not affiliated with 3Dconnexion.
       </p>
     </footer>
   </main>
@@ -271,7 +341,7 @@
 
   <script>
     const SITE_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/";
-    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller for CAD, around $20 in electronics (no custom PCB).";
+    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller and SpaceMouse alternative for CAD, around $20 in electronics (no custom PCB).";
     const shareOverlay = document.getElementById("shareOverlay");
     const encUrl = encodeURIComponent(SITE_URL);
     const encText = encodeURIComponent(SHARE_TEXT);

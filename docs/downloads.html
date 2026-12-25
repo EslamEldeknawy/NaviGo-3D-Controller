@@ -3,8 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Downloads: NaviGo 6-DOF Controller</title>
-  <meta name="description" content="Download NaviGo firmware (.uf2) and desktop Multi-CAD Bridge installers for Windows, Linux, and macOS." />
+  <title>Downloads: NaviGo DIY 3D Mouse Firmware &amp; Installers</title>
+  <meta name="description" content="Download free NaviGo v2.1.4 RP2040 UF2 firmware and MultiCAD Bridge installers for Windows, Linux (AppImage), and macOS (.dmg). Zero telemetry, no coding." />
+  <link rel="canonical" href="https://eslameldeknawy.github.io/NaviGo-3D-Controller/downloads.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+  <meta property="og:title" content="Downloads: NaviGo v2.1.4 Firmware &amp; MultiCAD Bridge" />
+  <meta property="og:description" content="Free RP2040 UF2 firmware and Windows, Linux, and macOS installers for the NaviGo DIY 3D navigation controller." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/downloads.html" />
+  <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+  <meta property="og:image:alt" content="NaviGo DIY 3D mouse firmware and desktop installers" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Downloads: NaviGo DIY 3D Mouse Firmware &amp; Installers" />
+  <meta name="twitter:description" content="Download free NaviGo v2.1.4 RP2040 UF2 firmware and MultiCAD Bridge installers for Windows, Linux (AppImage), and macOS (.dmg). Zero telemetry, no coding." />
+  <meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -375,18 +390,59 @@
       flex-shrink: 0;
     }
   </style>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "NaviGo Home",
+            "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Downloads",
+            "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/downloads.html"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "NaviGo Firmware & MultiCAD Bridge",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Windows 10, Windows 11, Linux x86_64, macOS",
+        "softwareVersion": "2.1.4",
+        "url": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/downloads.html",
+        "downloadUrl": "https://github.com/EslamEldeknawy/NaviGo-3D-Controller/releases/latest",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free RP2040-Zero UF2 firmware and cross-platform MultiCAD Bridge installers for Windows, Linux, and macOS with zero telemetry."
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
   <!-- Unified Navbar -->
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img src="navigo-logo.png" alt="NaviGo" onerror="this.style.display='none'" />
+      <a class="brand" href="./">
+        <img src="navigo-logo.png" alt="NaviGo DIY 3D navigation controller logo" width="26" height="26" onerror="this.style.display='none'" />
         NaviGo <small>by Eslam's Lab</small>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+        <a href="./">Home</a>
         <a href="start.html">Start</a>
         <a href="NaviGo_3D_Manual.html">3D Manual</a>
         <a href="build.html">Parts</a>
@@ -404,7 +460,7 @@
   <main class="wrap">
     <section class="page-head">
       <span class="eyebrow" id="releaseTag">Latest release: v2.1.4</span>
-      <h1>Downloads.</h1>
+      <h1>Downloads: Firmware &amp; Installers.</h1>
       <p class="lead" style="margin-top:12px;">
         Free firmware and Multi-CAD Bridge installers synced with GitHub Releases. Runs locally on your machine with zero telemetry.
       </p>
@@ -629,6 +685,50 @@
       <pre class="app-pre" id="supportedAppsPre">Loading supported_apps.txt...</pre>
     </section>
 
+    <!-- CAD Guides & All-in-One Bundle -->
+    <section id="cad-guides">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Setup Guides &amp; Files</span>
+          <h2>Need CAD setup steps or the printable STLs?</h2>
+        </div>
+      </div>
+
+      <div class="cad-crosslinks" style="margin-bottom:24px;">
+        <a href="solidworks.html" class="cad-pill">SOLIDWORKS Guide &rarr;</a>
+        <a href="freecad.html" class="cad-pill">FreeCAD Guide &rarr;</a>
+        <a href="rhino.html" class="cad-pill">Rhino 7/8/9 Guide &rarr;</a>
+        <a href="blender.html" class="cad-pill">Blender Guide &rarr;</a>
+        <a href="onshape.html" class="cad-pill">Onshape &amp; WebCAD Guide &rarr;</a>
+      </div>
+
+      <div class="choice-strip" style="margin-top:0;">
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">Free Personal DIY</span>
+            <h3 style="margin-top:6px;">Free STLs, BOM &amp; 10-step guide</h3>
+            <p style="margin-top:6px;">All firmware and installers above are free. Grab the 9 printable parts on Instructables and follow the 10-step build roadmap.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:8px;">
+            <a href="start.html" class="text-link">10-step build guide &rarr;</a>
+            <a href="build.html" class="text-link">Parts &amp; BOM &rarr;</a>
+          </div>
+        </div>
+
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">All-in-One Bundle</span>
+            <h3 style="margin-top:6px;">Complete Gumroad Pack</h3>
+            <p style="margin-top:6px;">Get every printable file and guide in one download while directly supporting ongoing NaviGo CAD and firmware updates.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:8px;">
+            <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=downloads_page&amp;utm_campaign=downloads_bundle" target="_blank" rel="noopener" class="btn btn-secondary">&hearts; Get bundle on Gumroad</a>
+            <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="text-link">Kit waitlist &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Changelog & Known Issues -->
     <section id="notes">
       <div class="sec-intro">
@@ -702,6 +802,7 @@
     <footer>
       <div class="footer-top">
         <div class="footer-links">
+          <a href="./">Home</a>
           <a href="start.html">Where to Start</a>
           <a href="build.html">Parts</a>
           <a href="NaviGo_3D_Manual.html">3D Manual</a>
@@ -713,11 +814,11 @@
         </div>
         <div class="footer-actions">
           <button type="button" class="btn-share" id="shareBtn">Share NaviGo</button>
-          <a href="https://eslamslab.gumroad.com/l/navigo-v2" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=downloads_page&amp;utm_campaign=footer_support" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
         </div>
       </div>
       <p class="footer-legal">
-        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry.
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry. SpaceMouse is a registered trademark of 3Dconnexion. NaviGo is an independent DIY project not affiliated with 3Dconnexion.
       </p>
     </footer>
   </main>
@@ -995,7 +1096,7 @@
 
     // Share modal
     const SITE_URL = "https://eslameldeknawy.github.io/NaviGo-3D-Controller/";
-    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller for CAD, around $20 in electronics (no custom PCB).";
+    const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller and SpaceMouse alternative for CAD, around $20 in electronics (no custom PCB).";
     const shareOverlay = document.getElementById("shareOverlay");
     const encUrl = encodeURIComponent(SITE_URL);
     const encText = encodeURIComponent(SHARE_TEXT);
