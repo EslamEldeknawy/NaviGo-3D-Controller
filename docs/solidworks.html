@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaviGo for SOLIDWORKS: ~$20 DIY 3D Mouse Alternative</title>
+  <meta name="description" content="Build a cheap DIY SpaceMouse alternative for SOLIDWORKS on Windows 10/11. Around $20 in electronics, one installer, no custom PCB, no coding, zero telemetry." />
+  <link rel="canonical" href="https://eslameldeknawy.github.io/NaviGo-3D-Controller/solidworks.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+  <meta property="og:title" content="NaviGo for SOLIDWORKS: ~$20 DIY 3D Mouse &amp; SpaceMouse Alternative" />
+  <meta property="og:description" content="Print and build a ~$20 DIY 3D navigation controller verified for SOLIDWORKS in v2.1.4. One Windows installer, no custom PCB, free personal DIY files." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/solidworks.html" />
+  <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+  <meta property="og:image:alt" content="NaviGo DIY 3D navigation controller for SOLIDWORKS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NaviGo for SOLIDWORKS: ~$20 DIY 3D Mouse Alternative" />
+  <meta name="twitter:description" content="Build a cheap DIY SpaceMouse alternative for SOLIDWORKS on Windows 10/11. Around $20 in electronics, one installer, no custom PCB, no coding, zero telemetry." />
+  <meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NaviGo Home",
+          "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NaviGo for SOLIDWORKS",
+          "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/solidworks.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to set up NaviGo DIY 3D Mouse with SOLIDWORKS",
+      "description": "Install and configure the NaviGo DIY 3D navigation controller for SOLIDWORKS on Windows 10 or Windows 11 without writing code.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Flash the RP2040-Zero firmware (no coding)",
+          "text": "Hold the BOOT button on your RP2040-Zero, connect it via USB, and copy the free NaviGo.uf2 file onto the drive. Supported IMU sensors are detected automatically."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Run the Windows installer",
+          "text": "Download and run Install_NaviGo.exe from NaviGo v2.1.4 on Windows 10 or Windows 11. It installs the SOLIDWORKS integration and NaviGo Tuner in one step."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Open SOLIDWORKS",
+          "text": "Plug in NaviGo over USB, launch SOLIDWORKS, and open a part or assembly. Tilt the cap with your left hand to orbit while keeping your right hand on the mouse for selecting faces and mates."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Dial in speed and deadzone",
+          "text": "Fine-tune deadzone, tilt speed, and axis directions inside the built-in NaviGo Tuner to match your modeling workflow."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does NaviGo work with SOLIDWORKS parts, assemblies, and sketches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. SOLIDWORKS is a verified desktop CAD platform in NaviGo v2.1.4. You can orbit, pan, zoom, and roll parts and assemblies with your left hand while your right hand selects geometry, adds mates, or edits sketches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need 3Dconnexion drivers to use NaviGo in SOLIDWORKS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. NaviGo does not require commercial 3Dconnexion drivers. Everything needed for SOLIDWORKS is installed by the single free Windows installer (Install_NaviGo.exe) with no coding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does NaviGo compare to a commercial SpaceMouse in SOLIDWORKS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A commercial SpaceMouse uses a proprietary factory-calibrated 6-axis optical sensor and delivers the best out-of-the-box feel. NaviGo is not a copy: it uses tilt and capacitive touch with an off-the-shelf IMU sensor for around $20 in electronics, making two-handed SOLIDWORKS navigation accessible for students and makers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NaviGo work offline with SOLIDWORKS without telemetry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. NaviGo firmware, installers, and CAD integrations run completely offline over USB with zero telemetry, no account login, and no background cloud services."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Unified Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <img src="navigo-logo.png" alt="NaviGo DIY 3D navigation controller logo" width="26" height="26" onerror="this.style.display='none'" />
+        NaviGo <small>by Eslam's Lab</small>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./">Home</a>
+        <a href="start.html">Start</a>
+        <a href="NaviGo_3D_Manual.html">3D Manual</a>
+        <a href="build.html">Parts</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="certificate.html">Registry</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          Join Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. Page Head -->
+    <section class="page-head">
+      <div class="version-meta" style="margin-bottom:14px;">
+        <a href="./" class="text-link">NaviGo Home</a>
+        <span>/</span>
+        <span>SOLIDWORKS</span>
+      </div>
+      <span class="eyebrow">Verified Desktop CAD · Windows 10/11 · v2.1.4</span>
+      <h1>DIY 3D Mouse for SOLIDWORKS</h1>
+      <p class="lead" style="margin-top:14px;max-width:680px;">
+        Want two-handed 3D navigation in SOLIDWORKS without spending $150 to $400+ on a commercial SpaceMouse? NaviGo is not a copy. It is a ~$20 DIY alternative built around tilt and capacitive touch, verified in SOLIDWORKS with one Windows installer, no custom PCB, and free personal DIY files.
+      </p>
+
+      <div class="hero-actions" style="margin-top:24px;">
+        <a href="downloads.html" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download for SOLIDWORKS (v2.1.4)
+        </a>
+        <a href="start.html" class="btn btn-secondary">10-step build guide &rarr;</a>
+        <a href="build.html" class="text-link" style="margin-left:6px;">See ~$20 parts list</a>
+      </div>
+    </section>
+
+    <!-- 2. Workflow & Capabilities -->
+    <section id="how-it-works">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">SOLIDWORKS Workflow</span>
+          <h2>Orbit assemblies with your left hand. Pick faces and mates with your right.</h2>
+          <p>Instead of holding the middle mouse button every few seconds to spin around a part and select a hidden face for a Mate, NaviGo lets your left hand handle the camera smoothly while your right hand stays focused on sketching, constraints, and the FeatureManager tree.</p>
+        </div>
+      </div>
+
+      <div class="apps-ledger">
+        <div class="app-row">
+          <div class="app-cat">Supported Axes</div>
+          <div class="app-items">Orbit, Pan, Zoom, and Roll inside SOLIDWORKS parts, assemblies, and 3D sketches.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Control Principle</div>
+          <div class="app-items">Tilt the cap on its PETG flexure and tap the capacitive touch sensors to switch smoothly between orbit, pan, zoom, and roll. The 16-LED ring shows your active mode at a glance.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Windows Installer</div>
+          <div class="app-items">Verified on Windows 10 and Windows 11 using <code>Install_NaviGo.exe</code> (v2.1.4). No 3Dconnexion drivers and no manual registry or plugin editing.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Privacy &amp; Offline Use</div>
+          <div class="app-items">100% local USB operation with zero telemetry and no login required, ideal for student laptops and workshop workstations.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Honest Trade-Off</div>
+          <div class="app-items">Commercial 3D mice have the best factory-calibrated feel out of the box. NaviGo takes a short adjustment period, but costs around $20 in electronics and requires no custom PCB.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Step-by-Step Setup -->
+    <section id="setup">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Setup</span>
+          <h2>Up and running in SOLIDWORKS in 4 steps.</h2>
+        </div>
+        <a href="NaviGo_3D_Manual.html" class="text-link">Open interactive 3D assembly manual &rarr;</a>
+      </div>
+
+      <div class="step-list">
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Flash the RP2040-Zero firmware (no coding)</h3>
+            <p>Hold the BOOT button on the RP2040-Zero, connect USB, and drag <code>NaviGo.uf2</code> onto the drive. Firmware auto-detects ADXL335 and 7 supported I2C IMU modules automatically.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Run the Windows installer</h3>
+            <p>Download <code>Install_NaviGo.exe</code> (or the portable Windows archive) from the <a href="downloads.html" class="text-link">Downloads page</a> and follow the guided setup.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Open SOLIDWORKS</h3>
+            <p>Plug in your NaviGo controller over USB and open any SOLIDWORKS part or assembly. Tilt the cap to orbit and tap the capacitive sensors to pan, zoom, or roll.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>Dial in speed and deadzone</h3>
+            <p>Use the included NaviGo Tuner to adjust deadzone, sensitivity curves, and axis directions so small assembly adjustments feel controlled and predictable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live Video Demo -->
+    <section id="demo">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Uncut Demo</span>
+          <h2>See real NaviGo hardware running live in CAD.</h2>
+        </div>
+        <a href="specs.html" class="text-link">Full technical specs &rarr;</a>
+      </div>
+
+      <div class="video-stage" id="videoStage">
+        <button type="button" class="yt-facade" id="ytFacade" aria-label="Play NaviGo live CAD and SOLIDWORKS demo on YouTube">
+          <img
+            src="https://i.ytimg.com/vi/HrUuJDkjKqE/hqdefault.jpg"
+            alt="NaviGo DIY SpaceMouse alternative running live in SOLIDWORKS and CAD"
+            width="480"
+            height="360"
+            loading="lazy"
+          />
+          <span class="yt-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="demo-note">
+        <span>8-Platform live CAD and WebCAD demonstration on real NaviGo hardware.</span>
+        <a href="https://youtu.be/HrUuJDkjKqE" target="_blank" rel="noopener" class="text-link">Watch on YouTube &nearr;</a>
+      </div>
+    </section>
+
+    <!-- 5. App-Specific FAQ -->
+    <section id="faq">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">SOLIDWORKS FAQ</span>
+          <h2>Common questions from SOLIDWORKS users.</h2>
+        </div>
+        <a href="faq.html" class="text-link">Read full FAQ &rarr;</a>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Does NaviGo work with SOLIDWORKS parts, assemblies, and sketches?</summary>
+          <div class="faq-body">
+            <p>Yes. SOLIDWORKS is a verified desktop CAD platform in NaviGo v2.1.4. You can orbit, pan, zoom, and roll parts and assemblies with your left hand while your right hand selects geometry, adds mates, or edits sketches.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need 3Dconnexion drivers to use NaviGo in SOLIDWORKS?</summary>
+          <div class="faq-body">
+            <p>No. NaviGo does not require commercial 3Dconnexion drivers. Everything needed for SOLIDWORKS is installed by the single free Windows installer (<code>Install_NaviGo.exe</code>) with no coding.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>How does NaviGo compare to a commercial SpaceMouse in SOLIDWORKS?</summary>
+          <div class="faq-body">
+            <p>A commercial SpaceMouse uses a proprietary factory-calibrated 6-axis optical sensor and delivers the best out-of-the-box feel. NaviGo is not a copy: it uses tilt and capacitive touch with an off-the-shelf IMU sensor for around $20 in electronics, making two-handed SOLIDWORKS navigation accessible for students and makers.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Does NaviGo work offline with SOLIDWORKS without telemetry?</summary>
+          <div class="faq-body">
+            <p>Yes. NaviGo firmware, installers, and CAD integrations run completely offline over USB with zero telemetry, no account login, and no background cloud services.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. Download & Support Strip -->
+    <section id="get-started">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Get Started</span>
+          <h2>Build your SOLIDWORKS 3D controller for around $20.</h2>
+        </div>
+      </div>
+
+      <div class="choice-strip" style="margin-top:0;">
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">Free Personal DIY</span>
+            <h3 style="margin-top:6px;">Download firmware, Windows installer &amp; STLs</h3>
+            <p style="margin-top:6px;">Get <code>Install_NaviGo.exe</code> (v2.1.4), the ready-to-flash RP2040 UF2 firmware, and the 9 3D-printable parts under the Personal DIY Licence.</p>
+          </div>
+          <a href="downloads.html" class="btn btn-primary" style="align-self:flex-start;margin-top:8px;">Go to Downloads &rarr;</a>
+        </div>
+
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">Support Eslam's Lab</span>
+            <h3 style="margin-top:6px;">All-in-One Gumroad Bundle</h3>
+            <p style="margin-top:6px;">Want everything bundled in one download and help support ongoing SOLIDWORKS and MultiCAD updates? Grab it on Gumroad or join the hardware waitlist.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:8px;">
+            <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=cad_page&amp;utm_campaign=solidworks" target="_blank" rel="noopener" class="btn btn-secondary">&hearts; Get on Gumroad</a>
+            <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="text-link">Kit waitlist &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Other Supported CAD Guides (Internal Linking) -->
+    <section id="more-cad">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">More Platforms</span>
+          <h2>Other supported CAD &amp; WebCAD guides.</h2>
+        </div>
+        <a href="./#apps" class="text-link">View all supported apps &rarr;</a>
+      </div>
+      <div class="cad-crosslinks">
+        <a href="freecad.html" class="cad-pill">FreeCAD Guide &rarr;</a>
+        <a href="rhino.html" class="cad-pill">Rhino 7/8/9 Guide &rarr;</a>
+        <a href="blender.html" class="cad-pill">Blender Guide &rarr;</a>
+        <a href="onshape.html" class="cad-pill">Onshape & WebCAD Guide &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Unified Footer -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="./">Home</a>
+          <a href="start.html">Where to Start</a>
+          <a href="build.html">Parts</a>
+          <a href="NaviGo_3D_Manual.html">3D Manual</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="specs.html">Specs</a>
+          <a href="certificate.html">Registry</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Contact Us (Discord)</a>
+        </div>
+        <div class="footer-actions">
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=cad_page&amp;utm_campaign=solidworks_footer" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry. SOLIDWORKS is a registered trademark of Dassault Syst&egrave;mes SolidWorks Corporation. SpaceMouse is a registered trademark of 3Dconnexion. NaviGo is an independent DIY project.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const videoStage = document.getElementById("videoStage");
+    const ytFacade = document.getElementById("ytFacade");
+    if (ytFacade) {
+      ytFacade.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/HrUuJDkjKqE?rel=0&autoplay=1";
+        iframe.title = "NaviGo DIY 3D Mouse SOLIDWORKS and Multi-CAD Demo";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        videoStage.innerHTML = "";
+        videoStage.appendChild(iframe);
+      });
+    }
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b95b6597484247939c008d704163369b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

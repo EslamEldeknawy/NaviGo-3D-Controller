@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaviGo for Rhino 7, 8 &amp; 9: DIY 3D Mouse (Win &amp; macOS)</title>
+  <meta name="description" content="Build a ~$20 DIY SpaceMouse alternative for Rhino 7, 8, and 9 on Windows and macOS. Orbit, pan, zoom, and roll NURBS models via MultiCAD Bridge, no coding." />
+  <link rel="canonical" href="https://eslameldeknawy.github.io/NaviGo-3D-Controller/rhino.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+  <meta property="og:title" content="NaviGo for Rhino 7/8/9: ~$20 DIY 3D Mouse &amp; SpaceMouse Alternative" />
+  <meta property="og:description" content="Verified Rhino 7, 8, and 9 support on Windows and macOS via NaviGo v2.1.4 MultiCAD Bridge. Around $20 in electronics, no custom PCB, free personal DIY files." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/rhino.html" />
+  <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+  <meta property="og:image:alt" content="NaviGo DIY 3D mouse for Rhino 7, 8, and 9 on Windows and macOS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NaviGo for Rhino 7, 8 &amp; 9: DIY 3D Mouse (Win &amp; macOS)" />
+  <meta name="twitter:description" content="Build a ~$20 DIY SpaceMouse alternative for Rhino 7, 8, and 9 on Windows and macOS. Orbit, pan, zoom, and roll NURBS models via MultiCAD Bridge, no coding." />
+  <meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NaviGo Home",
+          "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NaviGo for Rhino 7/8/9",
+          "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/rhino.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to set up NaviGo DIY 3D Mouse with Rhino 7, 8, and 9",
+      "description": "Install and connect the NaviGo DIY 3D navigation controller to Rhinoceros 7, 8, or 9 on Windows or macOS using MultiCAD Bridge.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Flash the ready-to-use UF2 firmware",
+          "text": "Hold the BOOT button on your RP2040-Zero, connect USB, and drag NaviGo.uf2 onto the drive. Supported IMU sensors are auto-detected without coding."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Install NaviGo v2.1.4 for Windows or macOS",
+          "text": "Download and install NaviGo v2.1.4 for Windows or macOS from the Downloads page, which includes Rhino 7, 8, and 9 MultiCAD Bridge support."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Launch MultiCAD Bridge and open Rhino",
+          "text": "Connect NaviGo via USB, launch NaviGo MultiCAD Bridge, and open your Rhino 7, 8, or 9 file to control the Perspective viewport."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Tune sensitivity for NURBS and SubD work",
+          "text": "Use NaviGo Tuner to adjust deadzone, sensitivity curves, and axis inversion for smooth NURBS and SubD viewport navigation."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which versions of Rhinoceros 3D are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NaviGo v2.1.4 includes verified MultiCAD Bridge support for Rhino 7, Rhino 8, and Rhino 9 on both Windows 10/11 and macOS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NaviGo work with Rhino on macOS (Apple Silicon)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. NaviGo v2.1.4 ships as a macOS DMG package supporting both Apple Silicon and Intel Macs with zero telemetry and no commercial driver installation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use NaviGo alongside a drawing tablet or regular mouse in Rhino?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. NaviGo works over USB independently of your right-hand pointer, so you can orbit and zoom with your left hand while using a mouse or pen tablet in your right hand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to install commercial SpaceMouse plugins in Rhino?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. NaviGo uses its own MultiCAD Bridge included in the free v2.1.4 installer, with no coding and no 3Dconnexion drivers required."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Unified Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <img src="navigo-logo.png" alt="NaviGo DIY 3D navigation controller logo" width="26" height="26" onerror="this.style.display='none'" />
+        NaviGo <small>by Eslam's Lab</small>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./">Home</a>
+        <a href="start.html">Start</a>
+        <a href="NaviGo_3D_Manual.html">3D Manual</a>
+        <a href="build.html">Parts</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="certificate.html">Registry</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          Join Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. Page Head -->
+    <section class="page-head">
+      <div class="version-meta" style="margin-bottom:14px;">
+        <a href="./" class="text-link">NaviGo Home</a>
+        <span>/</span>
+        <span>Rhino 7/8/9</span>
+      </div>
+      <span class="eyebrow">Verified Desktop CAD · Rhino 7, 8 &amp; 9 · Win &amp; macOS</span>
+      <h1>DIY 3D Mouse for Rhino 7, 8 &amp; 9</h1>
+      <p class="lead" style="margin-top:14px;max-width:680px;">
+        Inspecting NURBS surfaces, jewelry models, or architectural geometry in Rhinoceros 3D is much smoother when your left hand controls the camera. NaviGo is not a SpaceMouse copy: it is a ~$20 DIY tilt-and-touch 3D navigation controller verified with Rhino 7, 8, and 9 on Windows and macOS via the v2.1.4 MultiCAD Bridge.
+      </p>
+
+      <div class="hero-actions" style="margin-top:24px;">
+        <a href="downloads.html" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download for Rhino (v2.1.4)
+        </a>
+        <a href="start.html" class="btn btn-secondary">10-step build guide &rarr;</a>
+        <a href="build.html" class="text-link" style="margin-left:6px;">See ~$20 parts list</a>
+      </div>
+    </section>
+
+    <!-- 2. Workflow & Capabilities -->
+    <section id="how-it-works">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Rhino 3D Workflow</span>
+          <h2>Fluid Perspective viewport control while your right hand draws curves.</h2>
+          <p>Whether you are checking Zebra stripes, refining SubD surfaces, or navigating dense architectural scenes, NaviGo handles orbit, pan, zoom, and roll in Rhino without pulling your right hand away from snaps, Osnaps, or the command line.</p>
+        </div>
+      </div>
+
+      <div class="apps-ledger">
+        <div class="app-row">
+          <div class="app-cat">Rhino Versions</div>
+          <div class="app-items">Verified with Rhino 7, Rhino 8, and Rhino 9 via the NaviGo v2.1.4 MultiCAD Bridge.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Supported Axes</div>
+          <div class="app-items">Orbit, Pan, Zoom, and Roll in Rhino 3D viewports, with smooth deadzone control for inspecting fine NURBS curvature.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Operating Systems</div>
+          <div class="app-items">Works on Windows 10/11 (<code>Install_NaviGo.exe</code>) and macOS Apple Silicon &amp; Intel (<code>NaviGo_macOS_v2.1.4.dmg</code>).</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Control Principle</div>
+          <div class="app-items">Left-hand tilt cap on a 3D-printed PETG flexure paired with 3 capacitive touch sensors and a 16-LED mode ring. No custom PCB.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Honest Comparison</div>
+          <div class="app-items">A commercial SpaceMouse feels better out of the box with its 6-axis optical sensor. NaviGo offers a genuine DIY alternative for ~$20 in parts, ideal for students, architects, and industrial designers testing 3D navigation.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Step-by-Step Setup -->
+    <section id="setup">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Setup</span>
+          <h2>Set up NaviGo with Rhino 7, 8, or 9 in 4 steps.</h2>
+        </div>
+        <a href="NaviGo_3D_Manual.html" class="text-link">Open interactive 3D assembly manual &rarr;</a>
+      </div>
+
+      <div class="step-list">
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Flash the ready-to-use UF2 firmware</h3>
+            <p>Hold the BOOT button on your RP2040-Zero, connect USB, and drag <code>NaviGo.uf2</code> onto the drive. All 8 supported IMU sensors (ADXL335 plus 7 I2C IMUs) are detected automatically.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Install NaviGo v2.1.4 for Windows or macOS</h3>
+            <p>Download the Windows installer or macOS <code>.dmg</code> from the <a href="downloads.html" class="text-link">Downloads page</a>. Rhino 7/8/9 MultiCAD Bridge support is built into v2.1.4.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Launch MultiCAD Bridge and open Rhino</h3>
+            <p>Connect NaviGo over USB, start MultiCAD Bridge, and open any Rhino 7, 8, or 9 project. Click into the Perspective viewport and tilt the cap to orbit smoothly.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>Tune sensitivity for NURBS and SubD work</h3>
+            <p>Open NaviGo Tuner to soften the tilt curve and set a comfortable deadzone for close-up surface inspection and fine SubD vertex edits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live Video Demo -->
+    <section id="demo">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Uncut Demo</span>
+          <h2>See NaviGo running live across desktop CAD tools.</h2>
+        </div>
+        <a href="specs.html" class="text-link">Full technical specs &rarr;</a>
+      </div>
+
+      <div class="video-stage" id="videoStage">
+        <button type="button" class="yt-facade" id="ytFacade" aria-label="Play NaviGo live CAD and Rhino demo on YouTube">
+          <img
+            src="https://i.ytimg.com/vi/HrUuJDkjKqE/hqdefault.jpg"
+            alt="NaviGo DIY 3D navigation controller running across CAD platforms including Rhino"
+            width="480"
+            height="360"
+            loading="lazy"
+          />
+          <span class="yt-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="demo-note">
+        <span>8-Platform live CAD and WebCAD demonstration on real NaviGo hardware.</span>
+        <a href="https://youtu.be/HrUuJDkjKqE" target="_blank" rel="noopener" class="text-link">Watch on YouTube &nearr;</a>
+      </div>
+    </section>
+
+    <!-- 5. App-Specific FAQ -->
+    <section id="faq">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Rhino FAQ</span>
+          <h2>Common questions from Rhino 7, 8 &amp; 9 users.</h2>
+        </div>
+        <a href="faq.html" class="text-link">Read full FAQ &rarr;</a>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Which versions of Rhinoceros 3D are supported?</summary>
+          <div class="faq-body">
+            <p>NaviGo v2.1.4 includes verified MultiCAD Bridge support for Rhino 7, Rhino 8, and Rhino 9 on both Windows 10/11 and macOS.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Does NaviGo work with Rhino on macOS (Apple Silicon)?</summary>
+          <div class="faq-body">
+            <p>Yes. NaviGo v2.1.4 ships as a native macOS <code>.dmg</code> package supporting both Apple Silicon and Intel Macs with zero telemetry and no commercial driver installation.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use NaviGo alongside a drawing tablet or regular mouse in Rhino?</summary>
+          <div class="faq-body">
+            <p>Yes. Because NaviGo works over USB independently of your right-hand pointer, you can orbit and zoom smoothly with your left hand while using a standard mouse, trackball, or pen tablet in your right hand.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need to install commercial SpaceMouse plugins in Rhino?</summary>
+          <div class="faq-body">
+            <p>No. NaviGo uses its own MultiCAD Bridge included in the free v2.1.4 installer, with no coding and no 3Dconnexion drivers required.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. Download & Support Strip -->
+    <section id="get-started">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Get Started</span>
+          <h2>Build your Rhino 3D controller for around $20.</h2>
+        </div>
+      </div>
+
+      <div class="choice-strip" style="margin-top:0;">
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">Free Personal DIY</span>
+            <h3 style="margin-top:6px;">Download firmware, Win/macOS installers &amp; STLs</h3>
+            <p style="margin-top:6px;">Get the free v2.1.4 MultiCAD Bridge packages for Windows and macOS, the RP2040 UF2 firmware, and the 9 3D-printable parts.</p>
+          </div>
+          <a href="downloads.html" class="btn btn-primary" style="align-self:flex-start;margin-top:8px;">Go to Downloads &rarr;</a>
+        </div>
+
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">Support Eslam's Lab</span>
+            <h3 style="margin-top:6px;">All-in-One Gumroad Bundle</h3>
+            <p style="margin-top:6px;">Want everything in one bundle and support ongoing Rhino and macOS updates? Grab the pack on Gumroad or join the ready-made hardware waitlist.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:8px;">
+            <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=cad_page&amp;utm_campaign=rhino" target="_blank" rel="noopener" class="btn btn-secondary">&hearts; Get on Gumroad</a>
+            <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="text-link">Kit waitlist &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Other Supported CAD Guides (Internal Linking) -->
+    <section id="more-cad">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">More Platforms</span>
+          <h2>Other supported CAD &amp; WebCAD guides.</h2>
+        </div>
+        <a href="./#apps" class="text-link">View all supported apps &rarr;</a>
+      </div>
+      <div class="cad-crosslinks">
+        <a href="solidworks.html" class="cad-pill">SOLIDWORKS Guide &rarr;</a>
+        <a href="freecad.html" class="cad-pill">FreeCAD Guide &rarr;</a>
+        <a href="blender.html" class="cad-pill">Blender Guide &rarr;</a>
+        <a href="onshape.html" class="cad-pill">Onshape & WebCAD Guide &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Unified Footer -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="./">Home</a>
+          <a href="start.html">Where to Start</a>
+          <a href="build.html">Parts</a>
+          <a href="NaviGo_3D_Manual.html">3D Manual</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="specs.html">Specs</a>
+          <a href="certificate.html">Registry</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Contact Us (Discord)</a>
+        </div>
+        <div class="footer-actions">
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=cad_page&amp;utm_campaign=rhino_footer" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry. Rhino and Rhinoceros are registered trademarks of Robert McNeel &amp; Associates. SpaceMouse is a registered trademark of 3Dconnexion. NaviGo is an independent DIY project.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const videoStage = document.getElementById("videoStage");
+    const ytFacade = document.getElementById("ytFacade");
+    if (ytFacade) {
+      ytFacade.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/HrUuJDkjKqE?rel=0&autoplay=1";
+        iframe.title = "NaviGo DIY 3D Mouse Rhino and Multi-CAD Demo";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        videoStage.innerHTML = "";
+        videoStage.appendChild(iframe);
+      });
+    }
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b95b6597484247939c008d704163369b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

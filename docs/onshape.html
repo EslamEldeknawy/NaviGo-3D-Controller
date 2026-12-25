@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaviGo for Onshape &amp; WebCAD: ~$20 DIY 3D Mouse</title>
+  <meta name="description" content="Build a ~$20 DIY 3D mouse for Onshape, Tinkercad, SketchUp Web, and 7 more browser WebCAD platforms. Orbit, pan, and zoom smoothly on Win, Linux, and macOS." />
+  <link rel="canonical" href="https://eslameldeknawy.github.io/NaviGo-3D-Controller/onshape.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+  <meta property="og:title" content="NaviGo for Onshape &amp; 10 WebCAD Platforms: DIY 3D Mouse" />
+  <meta property="og:description" content="Verified browser 3D navigation for Onshape, Tinkercad, SketchUp Web, and 7 more WebCAD apps. Around $20 in electronics, no custom PCB, files free." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/onshape.html" />
+  <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+  <meta property="og:image:alt" content="NaviGo DIY 3D mouse controlling Onshape and browser WebCAD platforms" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NaviGo for Onshape &amp; WebCAD: ~$20 DIY 3D Mouse" />
+  <meta name="twitter:description" content="Build a ~$20 DIY 3D mouse for Onshape, Tinkercad, SketchUp Web, and 7 more browser WebCAD platforms. Orbit, pan, and zoom smoothly on Win, Linux, and macOS." />
+  <meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NaviGo Home",
+          "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NaviGo for Onshape & WebCAD",
+          "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/onshape.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to set up NaviGo DIY 3D Mouse with Onshape and WebCAD",
+      "description": "Configure the NaviGo DIY 3D navigation controller for Onshape, Tinkercad, SketchUp Web, and other browser CAD tools.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Flash the RP2040-Zero UF2 firmware",
+          "text": "Hold BOOT on your RP2040-Zero, connect USB, and copy NaviGo.uf2 onto the drive. Supported IMU sensors are auto-detected."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Install NaviGo v2.1.4 for your OS",
+          "text": "Download and install NaviGo v2.1.4 for Windows, Linux, or macOS from the Downloads page."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Open Onshape or any supported WebCAD app",
+          "text": "Connect NaviGo over USB, launch MultiCAD Bridge, and open Onshape, Tinkercad, or another supported WebCAD platform in your browser."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Tune browser orbit and zoom speed",
+          "text": "Use NaviGo Tuner to adjust deadzone, orbit speed, and zoom sensitivity for your browser CAD workflow."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does NaviGo support Roll in Onshape and WebCAD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WebCAD platforms including Onshape support Pan, Orbit, and Zoom only (no Roll). Roll is supported in verified desktop CAD applications."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which browser CAD platforms are verified besides Onshape?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Besides Onshape, NaviGo v2.1.4 is verified on Tinkercad, SketchUp Web, Layerling, Kiri:Moto, SculptGL, OpenJSCAD, OpenSCAD Web, Online 3D Viewer, and Three.js Editor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NaviGo work with Onshape on Linux and macOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. NaviGo v2.1.4 provides packages for Windows 10/11, Linux x86_64, and macOS, so you can use it with Onshape across all three operating systems."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a custom PCB or coding skills to build NaviGo for Onshape?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. NaviGo uses off-the-shelf 3.3V modules, 9 small 3D-printed parts, and ready-to-flash UF2 firmware with no custom PCB and no coding."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Unified Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <img src="navigo-logo.png" alt="NaviGo DIY 3D navigation controller logo" width="26" height="26" onerror="this.style.display='none'" />
+        NaviGo <small>by Eslam's Lab</small>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./">Home</a>
+        <a href="start.html">Start</a>
+        <a href="NaviGo_3D_Manual.html">3D Manual</a>
+        <a href="build.html">Parts</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="certificate.html">Registry</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          Join Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. Page Head -->
+    <section class="page-head">
+      <div class="version-meta" style="margin-bottom:14px;">
+        <a href="./" class="text-link">NaviGo Home</a>
+        <span>/</span>
+        <span>Onshape & WebCAD</span>
+      </div>
+      <span class="eyebrow">Verified Browser CAD · 10 WebCAD Platforms · Win · Linux · macOS</span>
+      <h1>DIY 3D Mouse for Onshape &amp; WebCAD</h1>
+      <p class="lead" style="margin-top:14px;max-width:680px;">
+        Most commercial 3D mice have limited native support inside browser-based CAD tools. NaviGo is a ~$20 DIY tilt-and-touch 3D navigation controller verified across 10 WebCAD platforms including Onshape, Tinkercad, and SketchUp Web, working across Windows, Linux, and macOS with free personal DIY files.
+      </p>
+
+      <div class="hero-actions" style="margin-top:24px;">
+        <a href="downloads.html" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download for Onshape &amp; WebCAD (v2.1.4)
+        </a>
+        <a href="start.html" class="btn btn-secondary">10-step build guide &rarr;</a>
+        <a href="build.html" class="text-link" style="margin-left:6px;">See ~$20 parts list</a>
+      </div>
+    </section>
+
+    <!-- 2. Workflow & Capabilities -->
+    <section id="how-it-works">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Browser CAD Workflow</span>
+          <h2>Smooth two-handed navigation right inside your browser.</h2>
+          <p>Whether you design parametric assemblies in Onshape, teach 3D printing in Tinkercad, or model layouts in SketchUp Web, NaviGo translates tilt and touch into steady browser viewport control so your right hand stays on the mouse.</p>
+        </div>
+      </div>
+
+      <div class="apps-ledger">
+        <div class="app-row">
+          <div class="app-cat">10 Verified WebCAD Apps</div>
+          <div class="app-items">Onshape · Tinkercad · SketchUp Web · Layerling · Kiri:Moto · SculptGL · OpenJSCAD · OpenSCAD Web · Online 3D Viewer · Three.js Editor</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Supported Axes (Honest Note)</div>
+          <div class="app-items"><strong>Orbit, Pan, and Zoom only on WebCAD (no Roll).</strong> Full 4-mode Roll is supported in desktop CAD tools like <a href="solidworks.html" class="app-inline-link">SOLIDWORKS</a>, <a href="freecad.html" class="app-inline-link">FreeCAD</a>, <a href="rhino.html" class="app-inline-link">Rhino</a>, and <a href="blender.html" class="app-inline-link">Blender</a>.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Why It Fits WebCAD</div>
+          <div class="app-items">Onshape and browser CAD users often switch between Windows, Linux, and macOS machines. NaviGo runs locally over USB with zero telemetry and no browser-breaking proprietary driver stack.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Hardware Cost</div>
+          <div class="app-items">Around $20 in off-the-shelf 3.3V electronics (RP2040-Zero, 1 of 8 auto-detected IMUs, 3 TTP223 touch sensors, optional 16-LED ring) + 9 small 3D-printed parts. No custom PCB.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Honest Comparison</div>
+          <div class="app-items">Commercial 3D mice offer the best factory-calibrated sensor feel in desktop CAD, but browser support is often restricted. NaviGo costs around $20 to build and gives makers reliable Orbit, Pan, and Zoom across 10 browser platforms.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Step-by-Step Setup -->
+    <section id="setup">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Setup</span>
+          <h2>Start navigating Onshape and WebCAD in 4 steps.</h2>
+        </div>
+        <a href="NaviGo_3D_Manual.html" class="text-link">Open interactive 3D assembly manual &rarr;</a>
+      </div>
+
+      <div class="step-list">
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Flash the RP2040-Zero UF2 firmware</h3>
+            <p>Hold BOOT on your RP2040-Zero, plug into USB, and drop <code>NaviGo.uf2</code> onto the drive. Supported IMU sensors are auto-detected with zero coding.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Install NaviGo v2.1.4 for your OS</h3>
+            <p>Download the free package for Windows, Linux, or macOS from the <a href="downloads.html" class="text-link">Downloads page</a>.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Open Onshape or any supported WebCAD app</h3>
+            <p>Plug in NaviGo over USB, launch MultiCAD Bridge, and open Onshape, Tinkercad, SketchUp Web, or any of the 10 verified browser platforms. Tilt the cap to orbit and tap the touch sensors to pan or zoom.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>Tune browser orbit and zoom speed</h3>
+            <p>Open NaviGo Tuner to match tilt speed and deadzone to your preferred Onshape camera navigation settings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live Video Demo -->
+    <section id="demo">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Uncut Demo</span>
+          <h2>Watch real NaviGo hardware controlling WebCAD and desktop CAD live.</h2>
+        </div>
+        <a href="specs.html" class="text-link">Full technical specs &rarr;</a>
+      </div>
+
+      <div class="video-stage" id="videoStage">
+        <button type="button" class="yt-facade" id="ytFacade" aria-label="Play NaviGo live WebCAD and Onshape demo on YouTube">
+          <img
+            src="https://i.ytimg.com/vi/HrUuJDkjKqE/hqdefault.jpg"
+            alt="NaviGo DIY 3D mouse controlling Onshape and 10 WebCAD browser platforms"
+            width="480"
+            height="360"
+            loading="lazy"
+          />
+          <span class="yt-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="demo-note">
+        <span>8-Platform live CAD and WebCAD demonstration on real NaviGo hardware.</span>
+        <a href="https://youtu.be/HrUuJDkjKqE" target="_blank" rel="noopener" class="text-link">Watch on YouTube &nearr;</a>
+      </div>
+    </section>
+
+    <!-- 5. App-Specific FAQ -->
+    <section id="faq">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Onshape &amp; WebCAD FAQ</span>
+          <h2>Common questions from Onshape &amp; browser CAD users.</h2>
+        </div>
+        <a href="faq.html" class="text-link">Read full FAQ &rarr;</a>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Does NaviGo support Roll in Onshape and WebCAD?</summary>
+          <div class="faq-body">
+            <p>No. To be completely clear before you build: WebCAD platforms support <strong>Pan, Orbit, and Zoom only (no Roll)</strong> due to browser navigation mechanics. Roll is supported in verified desktop CAD applications.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Which browser CAD platforms are verified besides Onshape?</summary>
+          <div class="faq-body">
+            <p>In addition to Onshape, NaviGo v2.1.4 is verified on Tinkercad, SketchUp Web, Layerling, Kiri:Moto, SculptGL, OpenJSCAD, OpenSCAD Web, Online 3D Viewer, and Three.js Editor.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Does NaviGo work with Onshape on Linux and macOS?</summary>
+          <div class="faq-body">
+            <p>Yes. Because Onshape runs in the browser and NaviGo v2.1.4 provides native packages for Windows 10/11, Linux x86_64, and macOS, you can use the same ~$20 hardware across all three operating systems.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need a custom PCB or coding skills to build NaviGo for Onshape?</summary>
+          <div class="faq-body">
+            <p>No. NaviGo is built from off-the-shelf 3.3V modules with basic soldering, 9 small 3D-printed parts, and ready-to-flash firmware. Check the <a href="start.html">10-step build roadmap</a> to see how simple it is.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. Download & Support Strip -->
+    <section id="get-started">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Get Started</span>
+          <h2>Build your Onshape &amp; WebCAD 3D controller today.</h2>
+        </div>
+      </div>
+
+      <div class="choice-strip" style="margin-top:0;">
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">Free Personal DIY</span>
+            <h3 style="margin-top:6px;">Download firmware, installers &amp; STLs</h3>
+            <p style="margin-top:6px;">Get the free v2.1.4 installers for Windows, Linux, and macOS, the ready-to-flash UF2 firmware, and the 9 3D-printable parts.</p>
+          </div>
+          <a href="downloads.html" class="btn btn-primary" style="align-self:flex-start;margin-top:8px;">Go to Downloads &rarr;</a>
+        </div>
+
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">Support Eslam's Lab</span>
+            <h3 style="margin-top:6px;">All-in-One Gumroad Bundle</h3>
+            <p style="margin-top:6px;">Want the all-in-one bundle and support ongoing WebCAD and desktop CAD updates? Grab it on Gumroad or join the hardware waitlist.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:8px;">
+            <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=cad_page&amp;utm_campaign=onshape" target="_blank" rel="noopener" class="btn btn-secondary">&hearts; Get on Gumroad</a>
+            <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="text-link">Kit waitlist &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Other Supported CAD Guides (Internal Linking) -->
+    <section id="more-cad">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">More Platforms</span>
+          <h2>Other supported CAD &amp; WebCAD guides.</h2>
+        </div>
+        <a href="./#apps" class="text-link">View all supported apps &rarr;</a>
+      </div>
+      <div class="cad-crosslinks">
+        <a href="solidworks.html" class="cad-pill">SOLIDWORKS Guide &rarr;</a>
+        <a href="freecad.html" class="cad-pill">FreeCAD Guide &rarr;</a>
+        <a href="rhino.html" class="cad-pill">Rhino 7/8/9 Guide &rarr;</a>
+        <a href="blender.html" class="cad-pill">Blender Guide &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Unified Footer -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="./">Home</a>
+          <a href="start.html">Where to Start</a>
+          <a href="build.html">Parts</a>
+          <a href="NaviGo_3D_Manual.html">3D Manual</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="specs.html">Specs</a>
+          <a href="certificate.html">Registry</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Contact Us (Discord)</a>
+        </div>
+        <div class="footer-actions">
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=cad_page&amp;utm_campaign=onshape_footer" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry. Onshape is a registered trademark of PTC Inc. Tinkercad is a trademark of Autodesk, Inc. SketchUp is a trademark of Trimble Inc. SpaceMouse is a registered trademark of 3Dconnexion. NaviGo is an independent DIY project.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const videoStage = document.getElementById("videoStage");
+    const ytFacade = document.getElementById("ytFacade");
+    if (ytFacade) {
+      ytFacade.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/HrUuJDkjKqE?rel=0&autoplay=1";
+        iframe.title = "NaviGo DIY 3D Mouse Onshape and WebCAD Demo";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        videoStage.innerHTML = "";
+        videoStage.appendChild(iframe);
+      });
+    }
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b95b6597484247939c008d704163369b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

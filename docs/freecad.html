@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaviGo for FreeCAD: DIY 3D Mouse (Linux, Win, macOS)</title>
+  <meta name="description" content="Build a $20 DIY 3D mouse for FreeCAD on Linux, Windows, and macOS. Orbit, pan, zoom, and roll with one installer, no spacenavd hassle, no custom PCB." />
+  <link rel="canonical" href="https://eslameldeknawy.github.io/NaviGo-3D-Controller/freecad.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+  <meta property="og:title" content="NaviGo for FreeCAD: DIY 3D Mouse &amp; SpaceMouse Alternative" />
+  <meta property="og:description" content="A ~$20 DIY 3D navigation controller verified for FreeCAD on Linux, Windows, and macOS. No custom PCB, no coding, free personal DIY files." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/freecad.html" />
+  <meta property="og:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+  <meta property="og:image:alt" content="NaviGo DIY 3D mouse for FreeCAD on Linux, Windows, and macOS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NaviGo for FreeCAD: DIY 3D Mouse (Linux, Win, macOS)" />
+  <meta name="twitter:description" content="Build a $20 DIY 3D mouse for FreeCAD on Linux, Windows, and macOS. Orbit, pan, zoom, and roll with one installer, no spacenavd hassle, no custom PCB." />
+  <meta name="twitter:image" content="https://eslameldeknawy.github.io/NaviGo-3D-Controller/navigo-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NaviGo Home",
+          "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NaviGo for FreeCAD",
+          "item": "https://eslameldeknawy.github.io/NaviGo-3D-Controller/freecad.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to set up NaviGo DIY 3D Mouse with FreeCAD",
+      "description": "Connect and configure the NaviGo DIY 3D navigation controller in FreeCAD on Windows, Linux, or macOS without writing code.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Flash the UF2 firmware (no coding)",
+          "text": "Hold the BOOT button on the RP2040-Zero, plug it in over USB, and drag the free NaviGo UF2 firmware file onto the drive. Supported IMU sensors are auto-detected."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Install NaviGo v2.1.4 for your OS",
+          "text": "Install NaviGo v2.1.4 using the Windows installer, Linux AppImage or tar.gz package, or macOS DMG."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Start MultiCAD Bridge and open FreeCAD",
+          "text": "Start the NaviGo MultiCAD Bridge, verify USB detection, and open your FreeCAD model or assembly. No manual spacenavd configuration is required on Linux."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Tune deadzone and sensitivity",
+          "text": "Use the built-in Tuner to adjust deadzone, tilt sensitivity, and axis direction to match your preferred FreeCAD navigation style."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does NaviGo work with FreeCAD on Linux without spacenavd?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. NaviGo connects through its own cross-platform MultiCAD Bridge (provided as a Linux AppImage and tar.gz package in v2.1.4), so you do not need proprietary drivers or manual spacenavd daemon setup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NaviGo work with FreeCAD on macOS (Apple Silicon and Intel)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. NaviGo v2.1.4 includes a macOS DMG package verified with FreeCAD on macOS alongside Windows 10/11 and Linux x86_64."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which 3D movements work inside FreeCAD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NaviGo supports orbit, pan, zoom, and roll in FreeCAD using a tilt-and-touch principle. You tilt the cap with your left hand and tap the capacitive touch sensors to switch modes while your right hand stays on the regular mouse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does NaviGo compare to a commercial SpaceMouse for FreeCAD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A commercial SpaceMouse uses a factory-calibrated 6-axis optical sensor and feels better out of the box, though Linux setup can require extra driver work. NaviGo is a ~$20 DIY alternative using tilt and capacitive touch: it has a short learning curve, costs a fraction of the price, and runs natively on Linux, Windows, and macOS."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Unified Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <img src="navigo-logo.png" alt="NaviGo DIY 3D navigation controller logo" width="26" height="26" onerror="this.style.display='none'" />
+        NaviGo <small>by Eslam's Lab</small>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./">Home</a>
+        <a href="start.html">Start</a>
+        <a href="NaviGo_3D_Manual.html">3D Manual</a>
+        <a href="build.html">Parts</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="certificate.html">Registry</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          Join Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. Page Head -->
+    <section class="page-head">
+      <div class="version-meta" style="margin-bottom:14px;">
+        <a href="./" class="text-link">NaviGo Home</a>
+        <span>/</span>
+        <span>FreeCAD</span>
+      </div>
+      <span class="eyebrow">Verified Desktop CAD · Windows · Linux · macOS</span>
+      <h1>DIY 3D Mouse for FreeCAD</h1>
+      <p class="lead" style="margin-top:14px;max-width:680px;">
+        Looking for a cheap SpaceMouse alternative for FreeCAD on Linux, Windows, or macOS? NaviGo is a ~$20 DIY 3D navigation controller built from off-the-shelf 3.3V electronics. It uses tilt and capacitive touch instead of a proprietary 6-axis sensor, runs via a unified cross-platform bridge with no <code>spacenavd</code> setup, and all personal DIY files are free.
+      </p>
+
+      <div class="hero-actions" style="margin-top:24px;">
+        <a href="downloads.html" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download for FreeCAD (v2.1.4)
+        </a>
+        <a href="start.html" class="btn btn-secondary">10-step build guide &rarr;</a>
+        <a href="build.html" class="text-link" style="margin-left:6px;">See ~$20 parts list</a>
+      </div>
+    </section>
+
+    <!-- 2. Workflow & Capabilities -->
+    <section id="how-it-works">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">FreeCAD Workflow</span>
+          <h2>Smooth viewport control while your right hand stays on the mouse.</h2>
+          <p>FreeCAD users on Linux and macOS often run into driver friction with commercial 3D mice. NaviGo talks directly to FreeCAD through the NaviGo MultiCAD Bridge, giving you full viewport navigation without compiling drivers.</p>
+        </div>
+      </div>
+
+      <div class="apps-ledger">
+        <div class="app-row">
+          <div class="app-cat">Supported Axes</div>
+          <div class="app-items">Orbit, Pan, Zoom, and Roll inside FreeCAD Part Design, Sketcher, and Assembly viewports.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Control Method</div>
+          <div class="app-items">Tilt the 3D-printed cap with your left hand and tap the capacitive touch sensors to switch modes, with live mode color feedback on the 16-LED ring.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Linux Support</div>
+          <div class="app-items">Verified on Ubuntu and Debian (x86_64) via AppImage or <code>tar.gz</code>. Plug into USB (<code>/dev/ttyACM0</code>) with no proprietary driver and no <code>spacenavd</code> configuration.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Windows &amp; macOS</div>
+          <div class="app-items">Verified on Windows 10/11 (<code>Install_NaviGo.exe</code>) and macOS Apple Silicon &amp; Intel (<code>.dmg</code>).</div>
+        </div>
+        <div class="app-row">
+          <div class="app-cat">Hardware Cost</div>
+          <div class="app-items">Around $20 in electronics (RP2040-Zero, 1 of 8 auto-detected IMUs, 3 TTP223 touch sensors, optional WS2812B ring) + 9 printed parts. No custom PCB.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Step-by-Step Setup -->
+    <section id="setup">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Setup</span>
+          <h2>From USB plug-in to orbiting in FreeCAD.</h2>
+        </div>
+        <a href="NaviGo_3D_Manual.html" class="text-link">Open interactive 3D assembly manual &rarr;</a>
+      </div>
+
+      <div class="step-list">
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Flash the UF2 firmware (no coding)</h3>
+            <p>Hold the BOOT button on your RP2040-Zero, connect USB, and drop <code>NaviGo.uf2</code> onto the drive. Firmware auto-detects ADXL335 and 7 supported I2C IMU sensors automatically.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Install NaviGo v2.1.4 for your OS</h3>
+            <p>Download the free package for Linux (AppImage or <code>tar.gz</code>), Windows, or macOS from the <a href="downloads.html" class="text-link">Downloads page</a>.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Start MultiCAD Bridge and open FreeCAD</h3>
+            <p>Run the NaviGo MultiCAD Bridge, confirm your controller is detected over USB, and open any FreeCAD part or assembly. Tilt the cap to orbit immediately.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>Tune deadzone and sensitivity</h3>
+            <p>Open the built-in NaviGo Tuner to adjust deadzone, speed curves, and axis inversion so FreeCAD responds cleanly to your hand.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live Video Demo -->
+    <section id="demo">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Uncut Demo</span>
+          <h2>See NaviGo running live across CAD platforms.</h2>
+        </div>
+        <a href="specs.html" class="text-link">Full technical specs &rarr;</a>
+      </div>
+
+      <div class="video-stage" id="videoStage">
+        <button type="button" class="yt-facade" id="ytFacade" aria-label="Play NaviGo live CAD and FreeCAD demo on YouTube">
+          <img
+            src="https://i.ytimg.com/vi/HrUuJDkjKqE/hqdefault.jpg"
+            alt="NaviGo DIY 3D mouse live CAD demonstration including FreeCAD"
+            width="480"
+            height="360"
+            loading="lazy"
+          />
+          <span class="yt-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="demo-note">
+        <span>8-Platform live CAD and WebCAD demonstration on real NaviGo hardware.</span>
+        <a href="https://youtu.be/HrUuJDkjKqE" target="_blank" rel="noopener" class="text-link">Watch on YouTube &nearr;</a>
+      </div>
+    </section>
+
+    <!-- 5. App-Specific FAQ -->
+    <section id="faq">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">FreeCAD FAQ</span>
+          <h2>Common questions from FreeCAD builders.</h2>
+        </div>
+        <a href="faq.html" class="text-link">Read full FAQ &rarr;</a>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Does NaviGo work with FreeCAD on Linux without spacenavd?</summary>
+          <div class="faq-body">
+            <p>Yes. NaviGo connects through its own cross-platform MultiCAD Bridge (provided as a Linux AppImage and <code>tar.gz</code> package in v2.1.4), so you do not need proprietary drivers or manual <code>spacenavd</code> daemon setup.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Does NaviGo work with FreeCAD on macOS (Apple Silicon and Intel)?</summary>
+          <div class="faq-body">
+            <p>Yes. NaviGo v2.1.4 includes a macOS <code>.dmg</code> package verified with FreeCAD on macOS alongside Windows 10/11 and Linux x86_64.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Which 3D movements work inside FreeCAD?</summary>
+          <div class="faq-body">
+            <p>NaviGo supports orbit, pan, zoom, and roll in FreeCAD using a tilt-and-touch principle. You tilt the cap with your left hand and tap the capacitive touch sensors to switch modes while your right hand stays on the regular mouse.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>How does NaviGo compare to a commercial SpaceMouse for FreeCAD?</summary>
+          <div class="faq-body">
+            <p>A commercial SpaceMouse uses a factory-calibrated 6-axis optical sensor and feels better out of the box, though Linux setup can require extra driver work. NaviGo is a ~$20 DIY alternative using tilt and capacitive touch: it has a short learning curve, costs a fraction of the price, and runs natively on Linux, Windows, and macOS.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. Download & Support Strip -->
+    <section id="get-started">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Get Started</span>
+          <h2>Build your FreeCAD 3D controller today.</h2>
+        </div>
+      </div>
+
+      <div class="choice-strip" style="margin-top:0;">
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">Free Personal DIY</span>
+            <h3 style="margin-top:6px;">Download firmware, installers &amp; STLs</h3>
+            <p style="margin-top:6px;">Get the free v2.1.4 installers for Linux, Windows, and macOS, plus the RP2040 UF2 firmware and 3D-printable parts.</p>
+          </div>
+          <a href="downloads.html" class="btn btn-primary" style="align-self:flex-start;margin-top:8px;">Go to Downloads &rarr;</a>
+        </div>
+
+        <div class="choice-box">
+          <div>
+            <span class="choice-label">Support Eslam's Lab</span>
+            <h3 style="margin-top:6px;">All-in-One Gumroad Bundle</h3>
+            <p style="margin-top:6px;">Want the complete package in one click and help fund future NaviGo CAD updates? Grab it on Gumroad or join the hardware waitlist.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:8px;">
+            <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=cad_page&amp;utm_campaign=freecad" target="_blank" rel="noopener" class="btn btn-secondary">&hearts; Get on Gumroad</a>
+            <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="text-link">Kit waitlist &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Other Supported CAD Guides (Internal Linking) -->
+    <section id="more-cad">
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">More Platforms</span>
+          <h2>Other supported CAD &amp; WebCAD guides.</h2>
+        </div>
+        <a href="./#apps" class="text-link">View all supported apps &rarr;</a>
+      </div>
+      <div class="cad-crosslinks">
+        <a href="solidworks.html" class="cad-pill">SOLIDWORKS Guide &rarr;</a>
+        <a href="rhino.html" class="cad-pill">Rhino 7/8/9 Guide &rarr;</a>
+        <a href="blender.html" class="cad-pill">Blender Guide &rarr;</a>
+        <a href="onshape.html" class="cad-pill">Onshape & WebCAD Guide &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Unified Footer -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="./">Home</a>
+          <a href="start.html">Where to Start</a>
+          <a href="build.html">Parts</a>
+          <a href="NaviGo_3D_Manual.html">3D Manual</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="specs.html">Specs</a>
+          <a href="certificate.html">Registry</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Contact Us (Discord)</a>
+        </div>
+        <div class="footer-actions">
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=cad_page&amp;utm_campaign=freecad_footer" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry. FreeCAD is an open-source CAD application. SpaceMouse is a registered trademark of 3Dconnexion. NaviGo is an independent DIY project.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const videoStage = document.getElementById("videoStage");
+    const ytFacade = document.getElementById("ytFacade");
+    if (ytFacade) {
+      ytFacade.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/HrUuJDkjKqE?rel=0&autoplay=1";
+        iframe.title = "NaviGo DIY 3D Mouse FreeCAD and Multi-CAD Demo";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        videoStage.innerHTML = "";
+        videoStage.appendChild(iframe);
+      });
+    }
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b95b6597484247939c008d704163369b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
