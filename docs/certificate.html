@@ -26,6 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 
   <style>
     /* Original Certificate Theme Variables (Unchanged) */
@@ -597,44 +598,215 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Print / Save as PDF Rules (Preserved) */
+    /* Certificate Quick Action Bar (Below Certificate) */
+    .cert-action-bar {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cert-action-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cert-action-meta strong {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .cert-action-meta span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .cert-action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cert-action-btns .btn {
+      padding: 8px 13px;
+      font-size: 0.81rem;
+    }
+
+    /* Enhanced Global Share Modal */
+    .share-modal {
+      max-width: 520px !important;
+      width: 94% !important;
+    }
+
+    .share-url-preview {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--surface-deep);
+      border: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--brass);
+      word-break: break-all;
+    }
+
+    .share-grid-global {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .share-grid-global {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .share-grid-global a,
+    .share-grid-global button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-deep);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .share-grid-global a:hover,
+    .share-grid-global button:hover {
+      border-color: var(--brass);
+      background: rgba(201, 168, 92, 0.1);
+      color: #fff;
+    }
+
+    .share-grid-global svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .share-utility-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .share-utility-row button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .share-utility-row button:hover {
+      border-color: var(--brass);
+      background: rgba(201, 168, 92, 0.12);
+    }
+
+    .share-utility-row .btn-gold-util {
+      background: var(--brass-soft);
+      border-color: rgba(201, 168, 92, 0.45);
+      color: #f3d78f;
+    }
+
+    .share-feedback {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      display: none;
+    }
+
+    .share-feedback.show {
+      display: block;
+    }
+
+    /* Print / Save as PDF Rules (Auto-fits 1 A4 Landscape Page) */
     @media print {
       @page {
         size: A4 landscape;
         margin: 0;
       }
-      body {
+      html, body {
+        width: 100% !important;
+        height: 100% !important;
         background: none !important;
         padding: 0 !important;
         margin: 0 !important;
         display: block !important;
+        overflow: hidden !important;
       }
       .navbar,
       .page-head,
       .control-section,
+      .cert-action-bar,
       .registry-section,
       footer,
       .share-overlay {
         display: none !important;
       }
-      .cert-outer-wrap {
-        max-width: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
+      .cert-outer-wrap,
       .cert-viewport {
+        width: 100% !important;
         max-width: none !important;
+        height: 100% !important;
         overflow: visible !important;
         padding: 0 !important;
+        margin: 0 !important;
         display: block !important;
       }
       .certificate {
-        width: 297mm;
-        min-width: 297mm;
-        height: 210mm;
-        box-shadow: none;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 297mm !important;
+        height: 100vh !important;
+        max-height: 209mm !important;
+        padding: 14px !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+      }
+      .frame-inner {
+        padding: 20px 36px 18px !important;
       }
     }
   </style>
@@ -724,9 +896,17 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
               Copy Link
             </button>
-            <button type="button" class="btn btn-primary" onclick="window.print()">
+            <button type="button" class="btn btn-secondary" onclick="downloadCertificatePng(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PNG
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              Download / Print PDF
+              Print / PDF
+            </button>
+            <button type="button" class="btn btn-primary" onclick="openShareModal('cert')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share Certificate
             </button>
           </div>
         </div>
@@ -874,6 +1054,31 @@
         </div>
       </div>
     </div>
+
+    <div class="cert-action-bar" aria-label="Certificate sharing and export options">
+      <div class="cert-action-meta">
+        <strong>Share or save this certificate</strong>
+        <span id="certActionLabel">NVG-0001 &middot; High-res PNG, Print PDF, or Social Share</span>
+      </div>
+      <div class="cert-action-btns">
+        <button type="button" class="btn btn-primary" onclick="openShareModal('cert')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share Certificate
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="downloadCertificatePng(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print / Save PDF
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="copyVerifyLink()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Copy Link
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- Public Hall of Builders & Unified Footer -->
@@ -937,21 +1142,76 @@
     </footer>
   </div>
 
-  <!-- Share Modal -->
+  <!-- Global Share Modal (Supports both Certificate & Site sharing) -->
   <div class="share-overlay" id="shareOverlay" aria-hidden="true">
     <div class="share-modal" role="dialog" aria-labelledby="shareTitle">
       <div class="share-head">
-        <h3 id="shareTitle">Share NaviGo</h3>
+        <h3 id="shareTitle">Share Certificate</h3>
         <button type="button" class="share-close" id="shareClose" aria-label="Close">&times;</button>
       </div>
-      <p style="font-size:0.84rem;color:var(--text-soft);">Can't donate right now? Sharing NaviGo helps just as much.</p>
-      <div class="share-grid">
-        <button type="button" id="copyLinkBtn">Copy link</button>
-        <a id="shareX" target="_blank" rel="noopener">Share on X</a>
-        <a id="shareReddit" target="_blank" rel="noopener">Share on Reddit</a>
-        <a id="shareLinkedIn" target="_blank" rel="noopener">Share on LinkedIn</a>
-        <a id="shareWhatsApp" target="_blank" rel="noopener" style="grid-column: span 2;">Share on WhatsApp</a>
+      <p id="shareSubtitle" style="font-size:0.84rem;color:var(--text-soft);">Share your verified NaviGo hardware build certificate on any platform.</p>
+      <div class="share-url-preview" id="shareUrlPreview">https://navigo.eslamslab.com/certificate.html?id=NVG-0001</div>
+
+      <div class="share-grid-global">
+        <a id="shareFacebook" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.6v3h2.7v8h3.2z"/></svg>
+          Facebook
+        </a>
+        <a id="shareX" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2h3.3l-7.2 8.2L22.8 22h-6.6l-5.2-6.8L5 22H1.7l7.7-8.8L1.2 2h6.8l4.7 6.2L18.2 2zm-1.2 18h1.8L7.1 3.9H5.1L17 20z"/></svg>
+          X / Twitter
+        </a>
+        <a id="shareLinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.5H3.6V19h3.3V8.5zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 12.8c0-3.1-1.7-4.6-3.9-4.6-1.8 0-2.6 1-3 1.7V8.5h-3.3V19h3.3v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.7 1.8 3V19h3v-6.2z"/></svg>
+          LinkedIn
+        </a>
+        <a id="shareReddit" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-1.1-.9-2-2-2-.5 0-1 .2-1.4.6-1.4-1-3.3-1.6-5.4-1.7l1-4.3 3 .7a1.5 1.5 0 1 0 .3-1.2l-3.6-.8a.6.6 0 0 0-.7.4l-1.2 5.2c-2.2.1-4.1.7-5.6 1.7-.4-.4-.9-.6-1.4-.6-1.1 0-2 .9-2 2 0 .8.5 1.5 1.2 1.8-.1.3-.1.6-.1 1 0 3.2 3.6 5.7 8 5.7s8-2.6 8-5.7c0-.3 0-.7-.1-1 .7-.3 1.1-1 1.1-1.8zM8.5 13.5a1.3 1.3 0 1 1 2.6 0 1.3 1.3 0 0 1-2.6 0zm7.3 3.4c-.9.9-2.5 1.3-3.8 1.3s-2.9-.4-3.8-1.3a.5.5 0 1 1 .7-.7c.6.6 1.9 1 3.1 1s2.5-.4 3.1-1a.5.5 0 0 1 .7.7zm-.3-2.1a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg>
+          Reddit
+        </a>
+        <a id="shareWhatsApp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.3.6.9 2.2 1 2.3.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.3.4-.5.6-.2.2-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.5-.2.8-.1.3.1 2 .9 2.3 1.1.3.2.6.2.7.4.1.2.1.9-.1 1.5z"/></svg>
+          WhatsApp
+        </a>
+        <a id="shareTelegram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.2-.9-.6-1.6-1.4-1.3L2.8 9.8c-.9.4-.9 1.7.1 2l4.5 1.4 1.7 5.5c.2.7 1.1.9 1.6.4l2.5-2.4 4.6 3.4c.7.5 1.7.1 1.9-.8l2.2-15.1zM9.7 14.3l8.1-6.5-6.5 7.9-.3 2.7-1.3-4.1z"/></svg>
+          Telegram
+        </a>
+        <a id="shareThreads" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-2.5 5.4"/><path d="M15.5 12c0-2.2-1.4-3.5-3.5-3.5s-3.5 1.3-3.5 3.5 1.4 3.5 3.5 3.5c2 0 3.5-1.2 3.5-3.5V9.5c0-2.5 1.5-4 3.5-3.5"/></svg>
+          Threads
+        </a>
+        <a id="shareBluesky" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.8c-1.1-2.2-4.2-6.2-7-7.8C2.4 1.5 2 3.1 2 4.3c0 1.2.7 7.1 1.1 8.2 1.3 3.7 4.9 4.5 7.9 3.9-3.6.7-6.7 2.2-2.6 5.6 4.4 3.6 3.6-1.9 3.6-3.7 0 1.8-.8 7.3 3.6 3.7 4.1-3.4 1-4.9-2.6-5.6 3 .6 6.6-.2 7.9-3.9.4-1.1 1.1-7 1.1-8.2 0-1.2-.4-2.8-3-1.3-2.8 1.6-5.9 5.6-7 7.8z"/></svg>
+          Bluesky
+        </a>
+        <a id="sharePinterest" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.1-2 .1-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 2 1.6 2 1.9 0 3.4-2 3.4-4.9 0-2.6-1.9-4.4-4.5-4.4-3.1 0-4.9 2.3-4.9 4.7 0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c-.1.2-.2.3-.4.2-1.4-.6-2.2-2.7-2.2-4.3 0-3.5 2.5-6.7 7.3-6.7 3.8 0 6.8 2.7 6.8 6.4 0 3.8-2.4 6.9-5.8 6.9-1.1 0-2.2-.6-2.6-1.3l-.7 2.7c-.2.9-.9 2.1-1.3 2.8A10 10 0 1 0 12 2z"/></svg>
+          Pinterest
+        </a>
+        <button type="button" id="shareInstagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </button>
+        <button type="button" id="shareYouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1C.5 9 .5 12 .5 12s0 3 .5 4.9a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.9.5-4.9s0-3-.5-4.9zM9.7 15.3V8.7l5.8 3.3-5.8 3.3z"/></svg>
+          YouTube
+        </button>
+        <a id="shareEmail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </a>
       </div>
+
+      <div class="share-utility-row">
+        <button type="button" id="copyLinkBtn">Copy link</button>
+        <button type="button" id="copyCaptionBtn">Copy caption</button>
+        <button type="button" id="modalDownloadPngBtn" class="btn-gold-util">Download PNG</button>
+        <button type="button" id="modalPrintPdfBtn" class="btn-gold-util">Print / Save PDF</button>
+        <button type="button" id="nativeShareBtn" style="grid-column: span 2; display: none;">Share via Device (Mobile / OS)</button>
+      </div>
+
+      <div class="share-feedback" id="shareFeedback"></div>
     </div>
   </div>
 
@@ -963,6 +1223,8 @@
     const SHARE_TEXT = "Check out NaviGo: a DIY 3D navigation controller and SpaceMouse alternative for CAD, around $20 in electronics (no custom PCB).";
 
     let currentSerial = "NVG-0001";
+    let currentBuilderName = "Your Name Here";
+    let currentShareMode = "cert";
     let allBuilders = [];
 
     function fallbackLogo(img) {
@@ -993,6 +1255,11 @@
 
     function displayCertificate(cert, isVerified = true) {
       currentSerial = cert.serial;
+      currentBuilderName = cert.builderName || "NaviGo Builder";
+      const actionLabel = document.getElementById("certActionLabel");
+      if (actionLabel) {
+        actionLabel.textContent = `${cert.serial} \u00b7 ${currentBuilderName} \u00b7 PNG, PDF & Social Share`;
+      }
       document.getElementById("certSerial").textContent = cert.serial;
       document.getElementById("certName").textContent = cert.builderName;
       document.getElementById("certOrigin").textContent = cert.country ? cert.country.toUpperCase() : "GLOBAL MAKER COMMUNITY";
@@ -1233,41 +1500,201 @@
       }
     }
 
-    // Share modal
-    const shareOverlay = document.getElementById("shareOverlay");
-    const encUrl = encodeURIComponent(SITE_URL);
-    const encText = encodeURIComponent(SHARE_TEXT);
-    document.getElementById("shareX").href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
-    document.getElementById("shareReddit").href = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
-    document.getElementById("shareLinkedIn").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
-    document.getElementById("shareWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + " " + SITE_URL)}`;
-
-    document.getElementById("shareBtn").addEventListener("click", async () => {
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "NaviGo 6-DOF Controller", text: SHARE_TEXT, url: SITE_URL });
-          return;
-        } catch (_) {}
+    // High-resolution PNG export for social sharing & saving
+    async function renderCertificateCanvas() {
+      if (typeof html2canvas === "undefined") {
+        throw new Error("PNG export library is still loading. Please try again in a moment or use Print / Save PDF.");
       }
+      const sheet = document.getElementById("certificateSheet");
+      return await html2canvas(sheet, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: null,
+        logging: false
+      });
+    }
+
+    async function downloadCertificatePng(triggerBtn) {
+      const origHtml = triggerBtn ? triggerBtn.innerHTML : null;
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = "Generating PNG...";
+      }
+      try {
+        const canvas = await renderCertificateCanvas();
+        const dataUrl = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        link.download = `NaviGo-Certificate-${currentSerial}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setBanner("success", `Certificate PNG downloaded: NaviGo-Certificate-${currentSerial}.png`);
+        return true;
+      } catch (err) {
+        setBanner("warning", "Could not export PNG directly (browser security restriction). Use 'Print / Save PDF' instead.");
+        return false;
+      } finally {
+        if (triggerBtn && origHtml !== null) {
+          triggerBtn.disabled = false;
+          triggerBtn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    // Unified Global Share Modal (Certificate + Site)
+    const shareOverlay = document.getElementById("shareOverlay");
+    const shareFeedback = document.getElementById("shareFeedback");
+    const nativeShareBtn = document.getElementById("nativeShareBtn");
+
+    function getSharePayload(mode) {
+      if (mode === "cert") {
+        const url = `${SITE_CERT_URL}?id=${encodeURIComponent(currentSerial)}`;
+        const text = `I just built and silicon-verified my NaviGo DIY 3D CAD controller (${currentSerial})! Check out my official hardware build certificate:`;
+        const caption = `${text} ${url} #NaviGo #DIY3DMouse #SpaceMouseAlternative #3DPrinting #CAD #EslamsLab`;
+        return {
+          title: `Share Certificate (${currentSerial})`,
+          subtitle: "Share your verified NaviGo hardware build certificate on any platform.",
+          url,
+          text,
+          caption
+        };
+      }
+      const caption = `${SHARE_TEXT} ${SITE_URL} #NaviGo #DIY3DMouse #CAD #3DPrinting #EslamsLab`;
+      return {
+        title: "Share NaviGo",
+        subtitle: "Can't donate right now? Sharing NaviGo helps just as much.",
+        url: SITE_URL,
+        text: SHARE_TEXT,
+        caption
+      };
+    }
+
+    function showShareFeedback(msg) {
+      shareFeedback.textContent = msg;
+      shareFeedback.classList.add("show");
+    }
+
+    function openShareModal(mode = "cert") {
+      currentShareMode = mode;
+      const p = getSharePayload(mode);
+      const encUrl = encodeURIComponent(p.url);
+      const encText = encodeURIComponent(p.text);
+      const encCombined = encodeURIComponent(`${p.text} ${p.url}`);
+      const encMedia = encodeURIComponent("https://navigo.eslamslab.com/og-card.jpg");
+
+      document.getElementById("shareTitle").textContent = p.title;
+      document.getElementById("shareSubtitle").textContent = p.subtitle;
+      document.getElementById("shareUrlPreview").textContent = p.url;
+      shareFeedback.classList.remove("show");
+
+      document.getElementById("shareFacebook").href = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}&quote=${encText}`;
+      document.getElementById("shareX").href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+      document.getElementById("shareLinkedIn").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+      document.getElementById("shareReddit").href = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
+      document.getElementById("shareWhatsApp").href = `https://wa.me/?text=${encCombined}`;
+      document.getElementById("shareTelegram").href = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
+      document.getElementById("shareThreads").href = `https://www.threads.net/intent/post?text=${encCombined}`;
+      document.getElementById("shareBluesky").href = `https://bsky.app/intent/compose?text=${encCombined}`;
+      document.getElementById("sharePinterest").href = `https://pinterest.com/pin/create/button/?url=${encUrl}&media=${encMedia}&description=${encText}`;
+      document.getElementById("shareEmail").href = `mailto:?subject=${encodeURIComponent(p.title)}&body=${encCombined}`;
+
+      document.getElementById("modalDownloadPngBtn").style.display = mode === "cert" ? "inline-flex" : "none";
+      document.getElementById("modalPrintPdfBtn").style.display = mode === "cert" ? "inline-flex" : "none";
+      nativeShareBtn.style.display = navigator.share ? "inline-flex" : "none";
+
       shareOverlay.classList.add("open");
       shareOverlay.setAttribute("aria-hidden", "false");
-    });
+    }
 
     function closeShare() {
       shareOverlay.classList.remove("open");
       shareOverlay.setAttribute("aria-hidden", "true");
     }
 
+    document.getElementById("shareBtn").addEventListener("click", () => openShareModal("site"));
     document.getElementById("shareClose").addEventListener("click", closeShare);
     shareOverlay.addEventListener("click", (e) => {
       if (e.target === shareOverlay) closeShare();
     });
 
     document.getElementById("copyLinkBtn").addEventListener("click", async (e) => {
+      const p = getSharePayload(currentShareMode);
       try {
-        await navigator.clipboard.writeText(SITE_URL);
+        await navigator.clipboard.writeText(p.url);
         e.target.textContent = "Link copied!";
+        showShareFeedback("Link copied to clipboard.");
         setTimeout(() => { e.target.textContent = "Copy link"; }, 1800);
+      } catch (_) {}
+    });
+
+    document.getElementById("copyCaptionBtn").addEventListener("click", async (e) => {
+      const p = getSharePayload(currentShareMode);
+      try {
+        await navigator.clipboard.writeText(p.caption);
+        e.target.textContent = "Caption copied!";
+        showShareFeedback("Post caption with link & hashtags copied to clipboard.");
+        setTimeout(() => { e.target.textContent = "Copy caption"; }, 1800);
+      } catch (_) {}
+    });
+
+    document.getElementById("modalDownloadPngBtn").addEventListener("click", async (e) => {
+      const ok = await downloadCertificatePng(e.target);
+      if (ok) {
+        showShareFeedback(`Saved NaviGo-Certificate-${currentSerial}.png. Ready to upload anywhere!`);
+      }
+    });
+
+    document.getElementById("modalPrintPdfBtn").addEventListener("click", () => {
+      closeShare();
+      setTimeout(() => window.print(), 150);
+    });
+
+    async function handleVisualPlatformShare(platformName, openUrl) {
+      const p = getSharePayload(currentShareMode);
+      try {
+        await navigator.clipboard.writeText(p.caption);
+      } catch (_) {}
+      if (currentShareMode === "cert") {
+        const ok = await downloadCertificatePng();
+        if (ok) {
+          showShareFeedback(`Certificate PNG downloaded + caption copied! Upload the image on ${platformName} and paste your caption.`);
+        } else {
+          showShareFeedback(`Caption copied for ${platformName}! Use Print / Save PDF to save your certificate.`);
+        }
+      } else {
+        showShareFeedback(`Caption and link copied for ${platformName}! Paste it in your post or video description.`);
+      }
+      window.open(openUrl, "_blank", "noopener");
+    }
+
+    document.getElementById("shareInstagram").addEventListener("click", () => {
+      handleVisualPlatformShare("Instagram", "https://www.instagram.com/");
+    });
+
+    document.getElementById("shareYouTube").addEventListener("click", () => {
+      handleVisualPlatformShare("YouTube", "https://studio.youtube.com/");
+    });
+
+    nativeShareBtn.addEventListener("click", async () => {
+      const p = getSharePayload(currentShareMode);
+      if (!navigator.share) return;
+      try {
+        if (currentShareMode === "cert" && navigator.canShare) {
+          try {
+            const canvas = await renderCertificateCanvas();
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+            if (blob) {
+              const file = new File([blob], `NaviGo-Certificate-${currentSerial}.png`, { type: "image/png" });
+              if (navigator.canShare({ files: [file] })) {
+                await navigator.share({ title: p.title, text: p.text, url: p.url, files: [file] });
+                return;
+              }
+            }
+          } catch (_) {}
+        }
+        await navigator.share({ title: p.title, text: p.text, url: p.url });
       } catch (_) {}
     });
 
