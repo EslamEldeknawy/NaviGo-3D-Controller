@@ -670,6 +670,8 @@
     ]
   }
   </script>
+  <link rel="icon" type="image/png" href="flatlogo_cmd_led_on.png" />
+  <link rel="apple-touch-icon" href="flatlogo_cmd_led_on.png" />
 </head>
 <body>
 
@@ -782,14 +784,14 @@
                 </div>
                 <div class="brand-tag-text">
                   <span class="project">NAVIGO 6-DOF</span>
-                  <span class="lab">ESLAM'S LAB • HARDWARE REGISTRY</span>
+                  <span class="lab">ESLAM'S LAB &bull; HARDWARE REGISTRY</span>
                 </div>
               </div>
 
               <div class="serial-box">
                 <div class="serial-label">Official Unit Serial</div>
                 <div class="serial-value" id="certSerial">NVG-0001</div>
-                <div class="batch-ribbon" id="certBatch">GENESIS BUILDER • #001–#100</div>
+                <div class="batch-ribbon" id="certBatch">GENESIS BUILDER &bull; #001&ndash;#100</div>
               </div>
             </div>
 
@@ -844,7 +846,7 @@
                 </div>
                 <div class="sig-line">
                   <div class="sig-name">Eslam Eldeknawy</div>
-                  <div class="sig-role">Creator of NaviGo • Founder, Eslam's Lab</div>
+                  <div class="sig-role">Creator of NaviGo &bull; Founder, Eslam's Lab</div>
                 </div>
               </div>
 
@@ -1000,13 +1002,13 @@
       document.getElementById("certDate").textContent = cert.issuedAt;
 
       const batchLabel = cert.batch === "Genesis Builder"
-        ? `GENESIS BUILDER • ${cert.serial}`
-        : `VERIFIED BUILDER • ${cert.serial}`;
+        ? `GENESIS BUILDER \u2022 ${cert.serial}`
+        : `VERIFIED BUILDER \u2022 ${cert.serial}`;
       document.getElementById("certBatch").textContent = batchLabel;
 
       const pill = document.getElementById("verifyStatus");
       if (isVerified) {
-        pill.textContent = `VERIFIED • ${cert.serial}`;
+        pill.textContent = `VERIFIED \u2022 ${cert.serial}`;
         pill.classList.add("verified");
       } else {
         pill.textContent = "SAMPLE PREVIEW";
