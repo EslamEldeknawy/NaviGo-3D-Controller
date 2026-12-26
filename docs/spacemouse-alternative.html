@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaviGo: $20 DIY SpaceMouse Alternative for CAD & 3D</title>
+  <meta name="description" content="Looking for a budget SpaceMouse alternative? Build NaviGo for around $20 in electronics using a 3D-printed PETG flexure, RP2040-Zero, and auto-detected IMU sensors." />
+  <link rel="canonical" href="https://navigo.eslamslab.com/spacemouse-alternative.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <meta property="og:site_name" content="NaviGo by Eslam's Lab" />
+  <meta property="og:title" content="NaviGo: $20 DIY SpaceMouse Alternative for CAD & 3D" />
+  <meta property="og:description" content="Looking for a budget SpaceMouse alternative? Build NaviGo for around $20 in electronics using a 3D-printed PETG flexure, RP2040-Zero, and auto-detected IMU sensors." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://navigo.eslamslab.com/spacemouse-alternative.html" />
+  <meta property="og:image" content="https://navigo.eslamslab.com/navigo-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NaviGo: $20 DIY SpaceMouse Alternative for CAD & 3D" />
+  <meta name="twitter:description" content="Looking for a budget SpaceMouse alternative? Build NaviGo for around $20 in electronics using a 3D-printed PETG flexure, RP2040-Zero, and auto-detected IMU sensors." />
+  <meta name="twitter:image" content="https://navigo.eslamslab.com/navigo-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "NaviGo: $20 DIY SpaceMouse Alternative for CAD & 3D",
+        "description": "Looking for a budget SpaceMouse alternative? Build NaviGo for around $20 in electronics using a 3D-printed PETG flexure, RP2040-Zero, and auto-detected IMU sensors.",
+        "url": "https://navigo.eslamslab.com/spacemouse-alternative.html",
+        "dateModified": "2026-12-26",
+        "author": {
+          "@type": "Person",
+          "name": "Eslam Eldeknawy",
+          "url": "https://navigo.eslamslab.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is NaviGo a clone of a commercial SpaceMouse?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is an independent DIY alternative built around a different principle: tilt and capacitive touch with a 3D-printed PETG flexure and an off-the-shelf IMU sensor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Don't have a 3D printer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can join the hardware waitlist at https://tally.so/r/Yj48Ev for planned DIY kits and pre-assembled units."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Unified Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <img src="navigo-logo.png" alt="NaviGo DIY 3D navigation controller logo" width="26" height="26" onerror="this.style.display='none'" />
+        NaviGo <small>by Eslam's Lab</small>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./">Home</a>
+        <a href="start.html">Start</a>
+        <a href="NaviGo_3D_Manual.html">3D Manual</a>
+        <a href="build.html">Parts</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="certificate.html">Registry</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener" class="nav-discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.7-3.7-13.8zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          Join Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <div class="version-meta">
+        <span class="version-dot"></span>
+        <span>DIY 6-DOF Controller · Around $20 in electronics</span>
+      </div>
+      <div style="margin-top: 14px;">
+        <span class="eyebrow">SpaceMouse Alternative</span>
+        <h1>A practical DIY SpaceMouse alternative for around $20.</h1>
+        <p class="lead" style="margin-top: 14px;">Commercial 3D mice offer the best factory-calibrated feel out of the box, but cost $150 to $400+. NaviGo uses a different principle: tilt and capacitive touch on an RP2040-Zero with no custom PCB and no coding required.</p>
+      </div>
+      <div class="hero-actions" style="margin-top: 24px;">
+        <a href="downloads.html" class="btn btn-primary">Download Installer &rarr;</a>
+        <a href="start.html" class="btn btn-secondary">Build Guide (~$20)</a>
+        <a href="https://tally.so/r/Yj48Ev" target="_blank" rel="noopener" class="btn btn-secondary">Kit Waitlist</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">At a glance</span>
+          <h2>Integration &amp; compatibility details.</h2>
+        </div>
+        <a href="specs.html" class="text-link">Full specs &rarr;</a>
+      </div>
+      <div class="apps-ledger">
+        <div class="app-row"><div class="app-cat">Hardware Cost</div><div class="app-items">Around $20 in off-the-shelf electronics (RP2040-Zero, supported IMU, 3x TTP223 touch pads, optional 16-LED WS2812B ring)</div></div>
+        <div class="app-row"><div class="app-cat">Mechanical Design</div><div class="app-items">9 small 3D-printed parts including a monolithic PETG compliant flexure spring (no metal gimbals)</div></div>
+        <div class="app-row"><div class="app-cat">Supported Sensors</div><div class="app-items">8 auto-detected IMUs: ADXL335 (analog) and MPU6050, MPU6500, MPU9250, ADXL345, LIS3DH, MMA8452Q, BMI160 (I2C)</div></div>
+        <div class="app-row"><div class="app-cat">Desktop CAD</div><div class="app-items">SOLIDWORKS, Autodesk Inventor, AutoCAD, Rhino 7/8/9, FreeCAD, SolidCraft, Blender, plus v2.1.4 Bridge entries</div></div>
+        <div class="app-row"><div class="app-cat">WebCAD Support</div><div class="app-items">10 verified browser platforms (Pan, Orbit, and Zoom only, no Roll)</div></div>
+        <div class="app-row"><div class="app-cat">Operating Systems</div><div class="app-items">Windows 10/11, Linux x86_64, macOS</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Comparison</span>
+          <h2>NaviGo vs. Commercial 3D Mice.</h2>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th class="col-hl">NaviGo (DIY)</th>
+              <th>Commercial SpaceMouse</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Price</td>
+              <td class="col-hl"><strong>Around $20</strong> in electronics</td>
+              <td class="col-dim">$150 to $400+</td>
+            </tr>
+            <tr>
+              <td>Sensor Principle</td>
+              <td class="col-hl">Tilt + capacitive touch + PETG flexure</td>
+              <td class="col-dim">Proprietary 6-axis optical / Hall sensor</td>
+            </tr>
+            <tr>
+              <td>Feel</td>
+              <td class="col-hl">Smooth after a short learning curve</td>
+              <td class="col-dim">Best feel out of the box (factory-calibrated)</td>
+            </tr>
+            <tr>
+              <td>PCB / Coding</td>
+              <td class="col-hl">No custom PCB, no coding (UF2 + installer)</td>
+              <td class="col-dim">Plug and play</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">Setup</span>
+          <h2>How to get started.</h2>
+        </div>
+        <a href="NaviGo_3D_Manual.html" class="text-link">Interactive 3D manual &rarr;</a>
+      </div>
+      <div class="step-list">
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Print the 9 parts</h3>
+            <p>Use PETG for the compliant flexure spring (Part 2) so it recovers reliably under daily desk use.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Gather off-the-shelf electronics</h3>
+            <p>Use a Waveshare RP2040-Zero, any one of the 8 supported IMU sensors, and three TTP223 touch pads on a unified 3.3V rail.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Follow the interactive 3D manual</h3>
+            <p>Open NaviGo_3D_Manual.html for exploded and X-ray views of every screw and wire connection.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>Run the unified installer</h3>
+            <p>Flash NaviGo.uf2 and tune deadzone, sensitivity, and axis directions inside the built-in NaviGo Tuner.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Common questions.</h2>
+        </div>
+        <a href="faq.html" class="text-link">All FAQs &rarr;</a>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Is NaviGo a clone of a commercial SpaceMouse?</summary>
+          <div class="faq-body"><p>No. It is an independent DIY alternative built around a different principle: tilt and capacitive touch with a 3D-printed PETG flexure and an off-the-shelf IMU sensor.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Don't have a 3D printer?</summary>
+          <div class="faq-body"><p>You can join the hardware waitlist at https://tally.so/r/Yj48Ev for planned DIY kits and pre-assembled units.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-intro">
+        <div>
+          <span class="eyebrow">More guides</span>
+          <h2>Explore other CAD &amp; 3D guides.</h2>
+        </div>
+      </div>
+      <div class="cad-crosslinks">
+        <a href="solidworks.html" class="cad-pill">SOLIDWORKS</a>
+        <a href="inventor.html" class="cad-pill">Inventor</a>
+        <a href="autocad.html" class="cad-pill">AutoCAD</a>
+        <a href="fusion360.html" class="cad-pill">Fusion 360</a>
+        <a href="rhino.html" class="cad-pill">Rhino 7/8/9</a>
+        <a href="freecad.html" class="cad-pill">FreeCAD</a>
+        <a href="solidcraft.html" class="cad-pill">SolidCraft</a>
+        <a href="blender.html" class="cad-pill">Blender</a>
+        <a href="3dsmax.html" class="cad-pill">3ds Max</a>
+        <a href="maya.html" class="cad-pill">Maya</a>
+        <a href="unity.html" class="cad-pill">Unity</a>
+        <a href="onshape.html" class="cad-pill">Onshape</a>
+        <a href="webcad.html" class="cad-pill">All 10 WebCAD Apps</a>
+      </div>
+    </section>
+
+    <!-- Unified Footer -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="start.html">Where to Start</a>
+          <a href="build.html">Parts</a>
+          <a href="NaviGo_3D_Manual.html">3D Manual</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="specs.html">Specs</a>
+          <a href="certificate.html">Registry</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://discord.gg/EVMMZKuaEr" target="_blank" rel="noopener">Contact Us (Discord)</a>
+        </div>
+        <div class="footer-actions">
+          <a href="https://eslamslab.gumroad.com/l/navigo-v2?utm_source=portal&amp;utm_medium=cad_guide&amp;utm_campaign=footer_support" target="_blank" rel="noopener" class="btn-support">&hearts; Support Eslam's Lab</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        &copy; 2026 Eslam Eldeknawy (Eslam's Lab). Design files under NaviGo Personal DIY Licence v1.0. Firmware, installers, and add-ins under PolyForm Strict 1.0.0. Zero telemetry. SpaceMouse is a registered trademark of 3Dconnexion. NaviGo is an independent DIY project not affiliated with 3Dconnexion.
+      </p>
+    </footer>
+  </main>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b95b6597484247939c008d704163369b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
