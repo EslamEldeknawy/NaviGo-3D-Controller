@@ -1,4 +1,4 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -782,14 +782,14 @@
                 </div>
                 <div class="brand-tag-text">
                   <span class="project">NAVIGO 6-DOF</span>
-                  <span class="lab">ESLAM'S LAB â€¢ HARDWARE REGISTRY</span>
+                  <span class="lab">ESLAM'S LAB • HARDWARE REGISTRY</span>
                 </div>
               </div>
 
               <div class="serial-box">
                 <div class="serial-label">Official Unit Serial</div>
                 <div class="serial-value" id="certSerial">NVG-0001</div>
-                <div class="batch-ribbon" id="certBatch">GENESIS BUILDER â€¢ #001â€“#100</div>
+                <div class="batch-ribbon" id="certBatch">GENESIS BUILDER • #001–#100</div>
               </div>
             </div>
 
@@ -844,7 +844,7 @@
                 </div>
                 <div class="sig-line">
                   <div class="sig-name">Eslam Eldeknawy</div>
-                  <div class="sig-role">Creator of NaviGo â€¢ Founder, Eslam's Lab</div>
+                  <div class="sig-role">Creator of NaviGo • Founder, Eslam's Lab</div>
                 </div>
               </div>
 
@@ -1000,13 +1000,13 @@
       document.getElementById("certDate").textContent = cert.issuedAt;
 
       const batchLabel = cert.batch === "Genesis Builder"
-        ? `GENESIS BUILDER â€¢ ${cert.serial}`
-        : `VERIFIED BUILDER â€¢ ${cert.serial}`;
+        ? `GENESIS BUILDER • ${cert.serial}`
+        : `VERIFIED BUILDER • ${cert.serial}`;
       document.getElementById("certBatch").textContent = batchLabel;
 
       const pill = document.getElementById("verifyStatus");
       if (isVerified) {
-        pill.textContent = `VERIFIED â€¢ ${cert.serial}`;
+        pill.textContent = `VERIFIED • ${cert.serial}`;
         pill.classList.add("verified");
       } else {
         pill.textContent = "SAMPLE PREVIEW";
